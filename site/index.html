@@ -1175,7 +1175,7 @@
     return metaCache[sourceKey];
   }
   async function fetchLive(sourceKey, config, query, offset, length, timeoutMs) {
-    if (sourceKey === "sharechat" && ["claude","gemini","perplexity"].includes(String(config || ""))) {
+    if (sourceKey === "sharechat" && ["chatgpt","claude","gemini","perplexity"].includes(String(config || ""))) {
       const error = new Error("HTTP 501: ShareChat config unavailable");
       error.status = 501;
       throw error;
