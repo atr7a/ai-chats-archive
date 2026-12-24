@@ -1094,26 +1094,43 @@
   }
   function normalizeRow(raw, sourceKey, config) {
     const r = raw.row || raw;
-    if (sourceKey === "sharechat") {
+    const isShareChatSource = sourceKey === "sharechat" || sourceKey === "sharechat_open";
+    if (isShareChatSource) {
       const role = String(r.role || "assistant").toLowerCase();
-      const text = String(r.plain_text || "");
+      const content = String(r.plain_text || r.text || "");
+      const cid = String(r.conversation_id || (sourceKey === "sharechat_open" ? r.url : "") || r.id || r.content_hash || raw.row_idx || "");
+      const modelField = String(r.model || r.model_name || r.platform || "");
+      const title = deriveConversationTitle([{ role:role, content:content, messageIndex:Number(r.message_index) || 0 }], "");
+      const isPublicMirror = sourceKey === "sharechat_open";
+      const sourceDataset = isPublicMirror ? "anoynsharechat/sharechat" : "sharechat-corpus/ShareChat";
+      const sourcePage = isPublicMirror
+        ? (String(r.url || "").startsWith("https://") ? String(r.url) : "https://huggingface.co/datasets/anoynsharechat/sharechat")
+        : "https://huggingface.co/datasets/sharechat-corpus/ShareChat";
       return {
-        id: "sc:" + config + ":" + (r.conversation_id || raw.row_idx),
-        conversationId: r.conversation_id || "",
-        isShareChat: true,
-        completeMessages: false,
-        sourceKey: "sharechat",
-        config: String(config || ""),
-        title: String(r.title || r.topic || text.slice(0, 88) || "محادثة"),
-        model: String(r.model || r.model_name || ""),
-        language: String(r.detected_language_final || ""),
-        source: SOURCE_LABELS.sharechat + " · " + config,
-        sourceUrl: "https://huggingface.co/datasets/sharechat-corpus/ShareChat",
-        license: "CC BY-NC 4.0",
-        licenseUrl: "https://huggingface.co/datasets/sharechat-corpus/ShareChat",
-        messages: text ? [{ role: role === "user" ? "user" : "assistant", content: text, thinking: r.thinking ? String(r.thinking) : "", messageIndex: Number(r.message_index) || 0, attachments:parseMetadataArray(r.attachments), links:parseMetadataArray(r.links) }] : []
+        id:sourceKey + ":" + config + ":" + cid,
+        conversationId:cid,
+        isShareChat:true,
+        completeMessages:false,
+        sourceKey:sourceKey,
+        config:String(config || r.config || ""),
+        title:title,
+        model:modelField,
+        language:String(r.detected_language_final || r.language || ""),
+        source:sourceDataset,
+        sourceUrl:sourcePage,
+        license:"CC BY-NC 4.0",
+        licenseUrl:"https://huggingface.co/datasets/" + sourceDataset,
+        messages:content ? [{
+          role:role === "user" || role === "human" || role === "prompter" ? "user" : "assistant",
+          content:content,
+          thinking:String(r.thinking || r.analysis || ""),
+          messageIndex:Number(r.message_index) || 0,
+          attachments:parseMetadataArray(r.attachments),
+          links:parseMetadataArray(r.links)
+        }] : []
       };
     }
+
     const srcMeta = Array.isArray(r.sources) ? (r.sources[0] || {}) : {};
     let rawMsgs = r.messages || r.conversation || r.turns || r.chat || [];
     if (typeof rawMsgs === "string") {
@@ -1126,44 +1143,44 @@
     }
     if (!Array.isArray(rawMsgs)) rawMsgs = [];
     const msgs = rawMsgs.map((message, index) => ({
-      role: String(message.role || message.from || "assistant").toLowerCase(),
-      content: String(message.content != null ? message.content : (message.value != null ? message.value : (message.text != null ? message.text : ""))),
-      thinking: message.thinking ? String(message.thinking) : "",
+      role:String(message.role || message.from || "assistant").toLowerCase(),
+      content:String(message.content != null ? message.content : (message.value != null ? message.value : (message.text != null ? message.text : ""))),
+      thinking:message.thinking ? String(message.thinking) : "",
       attachments:parseMetadataArray(message.attachments),
       links:parseMetadataArray(message.links),
-      messageIndex: Number(message.message_index != null ? message.message_index : (message.messageIndex != null ? message.messageIndex : (message.turn != null ? message.turn : index))) || index
+      messageIndex:Number(message.message_index != null ? message.message_index : (message.messageIndex != null ? message.messageIndex : (message.turn != null ? message.turn : index))) || index
     })).filter(message => message.content);
-    if (!msgs.length && sourceKey === "sharechat_open" && (r.plain_text || r.text)) {
-      msgs.push({
-        role: String(r.role || "assistant").toLowerCase(),
-        content: String(r.plain_text || r.text),
-        thinking: String(r.thinking || r.analysis || ""),
-        attachments:parseMetadataArray(r.attachments),
-        links:parseMetadataArray(r.links),
-        messageIndex: Number(r.message_index != null ? r.message_index : (r.turn || 0)) || 0
-      });
-    }
-    const firstUser = msgs.find(message => message.role.includes("user") || message.role === "human" || message.role === "prompter");
-    const title = String(r.title || r.topic || (firstUser ? firstUser.content.slice(0, 88) : "") || "محادثة مفتوحة");
     const dsName = SOURCE_LABELS[sourceKey] || sourceKey;
+    const firstUser = msgs.find(message => /user|human|prompter/.test(message.role)) || msgs[0];
+    const rawTitle = (r.title && !String(r.title).includes("_")) ? r.title : (firstUser ? firstUser.content : "");
+    const title = String(rawTitle || "").replace(/\s+/g, " ").trim().slice(0, 88) || "بدون عنوان";
+    const cid = String(r.conversation_id || r.url || r.id || r.content_hash || raw.row_idx || "");
     return {
-      id: sourceKey + ":" + (r.conversation_id || r.id || r.content_hash || raw.row_idx),
-      sourceKey: sourceKey,
-      isShareChat: sourceKey === "sharechat_open",
-      completeMessages: sourceKey === "sharechat_open" ? false : true,
-      conversationId: String(r.conversation_id || ""),
-      config: String(r.config || (sourceKey === "sharechat_open" ? config : "")),
-      title: title,
-      model: String(r.model || r.model_name || srcMeta.model || (sourceKey === "wildchat" ? "ChatGPT" : "")),
-      language: String(r.language || r.detected_language_final || ""),
-      source: String(srcMeta.dataset || dsName),
-      sourceUrl: ((String(srcMeta.source_url || r.source_url || r.url || "").indexOf("https://") === 0) || (String(srcMeta.source_url || r.source_url || r.url || "").indexOf("http://") === 0)) ? String(srcMeta.source_url || r.source_url || r.url) : ("https://huggingface.co/datasets/" + dsName),
-      license: String(srcMeta.license || r.license || (sourceKey === "sharechat_open" ? "CC BY-NC 4.0" : "راجع المصدر")),
-      licenseUrl: String(srcMeta.license_url || (sourceKey === "sharechat_open" ? "https://huggingface.co/datasets/anoynsharechat/sharechat" : ("https://huggingface.co/datasets/" + dsName))),
-      messages: msgs
+      id:sourceKey + ":" + (r.config || config || "default") + ":" + cid,
+      sourceKey:sourceKey,
+      isShareChat:false,
+      completeMessages:true,
+      conversationId:cid,
+      config:String(r.config || ""),
+      title:title,
+      model:String(r.model || r.model_name || r.platform || srcMeta.model || (sourceKey === "wildchat" ? "ChatGPT" : "")),
+      language:String(r.language || r.detected_language_final || ""),
+      source:String(srcMeta.dataset || dsName),
+      sourceUrl:((String(srcMeta.source_url || r.source_url || r.url || "").indexOf("https://") === 0) || (String(srcMeta.source_url || r.source_url || r.url || "").indexOf("http://") === 0)) ? String(srcMeta.source_url || r.source_url || r.url) : ("https://huggingface.co/datasets/" + dsName),
+      license:String(srcMeta.license || r.license || "راجع المصدر"),
+      licenseUrl:String(srcMeta.license_url || ("https://huggingface.co/datasets/" + dsName)),
+      messages:msgs
     };
   }
 
+  function deriveConversationTitle(messages, preferredTitle) {
+    const list = Array.isArray(messages) ? messages : [];
+    const firstMsg = list.find(message => /user|human|prompter/.test(String(message.role || ""))) || list[0];
+    const candidate = preferredTitle && !String(preferredTitle).includes("_")
+      ? preferredTitle
+      : (firstMsg ? firstMsg.content : "");
+    return String(candidate || "").replace(/\s+/g, " ").trim().slice(0, 88) || "بدون عنوان";
+  }
   async function getSplits(sourceKey) {
     const storageKey = "archive_splits_v6:" + sourceKey;
     if (metaCache[sourceKey]) return metaCache[sourceKey];
@@ -1217,7 +1234,19 @@
         grouped.get(item.id).messages.push(...item.messages);
       });
       items = Array.from(grouped.values());
-      items.forEach(item => item.messages.sort((a, b) => (a.messageIndex || 0) - (b.messageIndex || 0)));
+      items.forEach(item => {
+        const seen = new Set();
+        item.messages = item.messages
+          .sort((a, b) => (a.messageIndex || 0) - (b.messageIndex || 0))
+          .filter(message => {
+            const key = String(message.messageIndex || 0) + ":" + String(message.content || "").slice(0, 80);
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
+        const firstUser = item.messages.find(message => /user|human|prompter/.test(String(message.role || "")));
+        item.title = deriveConversationTitle(item.messages, firstUser ? firstUser.content : item.title);
+      });
     }
     return { items:items, rawCount:rawCount, pageLength:Number(length), total:Number(data.num_rows_total || splitObj.num_rows || 0), config:config, sourceKey:sourceKey };
   }
@@ -1714,7 +1743,10 @@
         chat.completeMessages = reachedEnd || offset >= totalRows;
         rememberSessionChat(chat);
       }
-    } catch (error) {}
+    } catch (error) {
+      console.warn("Unable to load the remaining conversation rows", error);
+      showToast("تعذّر تحميل بقية رسائل المحادثة؛ عُرضت الرسائل المتاحة من المصدر.");
+    }
   }
   /* Edit / Pin / Rename / Color Sheet */
   function openChatEditSheet(chat) {
