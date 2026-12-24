@@ -1181,6 +1181,30 @@
       : (firstMsg ? firstMsg.content : "");
     return String(candidate || "").replace(/\s+/g, " ").trim().slice(0, 88) || "بدون عنوان";
   }
+
+  function groupConversationRows(items) {
+    const grouped = new Map();
+    (Array.isArray(items) ? items : []).forEach(item => {
+      if (!grouped.has(item.id)) grouped.set(item.id, Object.assign({}, item, { messages:[], completeMessages:false }));
+      const target = grouped.get(item.id);
+      target.messages.push(...(item.messages || []));
+      if (!target.sourceUrl && item.sourceUrl) target.sourceUrl = item.sourceUrl;
+    });
+    return Array.from(grouped.values()).map(item => {
+      const seen = new Set();
+      item.messages = item.messages
+        .sort((a, b) => (Number(a.messageIndex) || 0) - (Number(b.messageIndex) || 0))
+        .filter(message => {
+          const key = String(message.messageIndex || 0) + ":" + String(message.content || "").slice(0, 80);
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+      const firstUser = item.messages.find(message => /user|human|prompter/.test(String(message.role || "")));
+      item.title = deriveConversationTitle(item.messages, firstUser ? firstUser.content : "");
+      return item;
+    });
+  }
   async function getSplits(sourceKey) {
     const storageKey = "archive_splits_v6:" + sourceKey;
     if (metaCache[sourceKey]) return metaCache[sourceKey];
@@ -1227,27 +1251,7 @@
     const data = await response.json();
     const rawCount = (data.rows || []).length;
     let items = (data.rows || []).map(row => normalizeRow(row, sourceKey, config));
-    if (sourceKey === "sharechat" || sourceKey === "sharechat_open") {
-      const grouped = new Map();
-      items.forEach(item => {
-        if (!grouped.has(item.id)) grouped.set(item.id, Object.assign({}, item, { messages:[], completeMessages:false }));
-        grouped.get(item.id).messages.push(...item.messages);
-      });
-      items = Array.from(grouped.values());
-      items.forEach(item => {
-        const seen = new Set();
-        item.messages = item.messages
-          .sort((a, b) => (a.messageIndex || 0) - (b.messageIndex || 0))
-          .filter(message => {
-            const key = String(message.messageIndex || 0) + ":" + String(message.content || "").slice(0, 80);
-            if (seen.has(key)) return false;
-            seen.add(key);
-            return true;
-          });
-        const firstUser = item.messages.find(message => /user|human|prompter/.test(String(message.role || "")));
-        item.title = deriveConversationTitle(item.messages, firstUser ? firstUser.content : item.title);
-      });
-    }
+    if (sourceKey === "sharechat" || sourceKey === "sharechat_open") items = groupConversationRows(items);
     return { items:items, rawCount:rawCount, pageLength:Number(length), total:Number(data.num_rows_total || splitObj.num_rows || 0), config:config, sourceKey:sourceKey };
   }
 
