@@ -1,4 +1,3 @@
-```html
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -615,16 +614,20 @@
 
   /* 10 Real Models — 8 live directly from ShareChat v2 (HTTP 200!) + verified fallbacks */
   const MODELS = [
-    { id:"chatgpt", name:"ChatGPT", color:"#10A37F", bg:"rgba(16,163,127,.10)", appUrl:"https://chatgpt.com/", scConfig:"chatgpt", fallbackSource:"wildchat", fallbackQuery:"" },
-    { id:"claude", name:"Claude", color:"#D97757", bg:"rgba(217,119,87,.12)", appUrl:"https://claude.ai/", scConfig:"claude", fallbackSource:"tca004", fallbackQuery:"" },
-    { id:"gemini", name:"Gemini", color:"#1A73E8", bg:"rgba(26,115,232,.10)", appUrl:"https://gemini.google.com/", scConfig:"gemini", fallbackSource:"tca004", fallbackQuery:"Gemini" },
-    { id:"grok", name:"Grok", color:"#111827", bg:"rgba(17,24,39,.08)", appUrl:"https://grok.com/", scConfig:"grok_in_x", fallbackSource:"tca004", fallbackQuery:"Grok" },
-    { id:"deepseek", name:"DeepSeek", color:"#4D6BFE", bg:"rgba(77,107,254,.10)", appUrl:"https://chat.deepseek.com/", scConfig:"deepseek", fallbackSource:"tca004", fallbackQuery:"DeepSeek" },
-    { id:"perplexity", name:"Perplexity", color:"#20808D", bg:"rgba(32,128,141,.10)", appUrl:"https://www.perplexity.ai/", scConfig:"perplexity", fallbackSource:"tca004", fallbackQuery:"Perplexity" },
-    { id:"kimi", name:"Kimi", color:"#111827", bg:"rgba(17,24,39,.08)", appUrl:"https://kimi.moonshot.cn/", scConfig:"kimi", fallbackSource:"tca004", fallbackQuery:"Kimi" },
-    { id:"qwen", name:"Qwen", color:"#615CED", bg:"rgba(97,92,237,.11)", appUrl:"https://chat.qwen.ai/", scConfig:"qwen", fallbackSource:"tca004", fallbackQuery:"Qwen" },
-    { id:"copilot", name:"Copilot", color:"#0F6CBD", bg:"rgba(15,108,189,.10)", appUrl:"https://copilot.microsoft.com/", scConfig:"copilot", fallbackSource:"tca004", fallbackQuery:"Copilot" },
-    { id:"manus", name:"Manus", color:"#2D2B27", bg:"rgba(45,43,39,.09)", appUrl:"https://manus.im/", scConfig:"manus", fallbackSource:"tca004", fallbackQuery:"Manus" }
+    { id:"chatgpt", name:"ChatGPT", color:"#10A37F", bg:"rgba(16,163,127,.10)", appUrl:"https://chatgpt.com/", sourceType:"combined", scConfig:"chatgpt" },
+    { id:"claude", name:"Claude", color:"#D97757", bg:"rgba(217,119,87,.12)", appUrl:"https://claude.ai/", sourceType:"tca004", scConfig:"claude" },
+    { id:"gemini", name:"Gemini", color:"#1A73E8", bg:"rgba(26,115,232,.10)", appUrl:"https://gemini.google.com/", sourceType:"tca004", scConfig:"gemini" },
+    { id:"grok", name:"Grok", color:"#111827", bg:"rgba(17,24,39,.08)", appUrl:"https://grok.com/", sourceType:"sharechat", scConfig:"grok_in_x" },
+    { id:"deepseek", name:"DeepSeek", color:"#4D6BFE", bg:"rgba(77,107,254,.10)", appUrl:"https://chat.deepseek.com/", sourceType:"sharechat", scConfig:"deepseek" },
+    { id:"perplexity", name:"Perplexity", color:"#20808D", bg:"rgba(32,128,141,.10)", appUrl:"https://www.perplexity.ai/", sourceType:"tca004", scConfig:"perplexity" },
+    { id:"kimi", name:"Kimi", color:"#111827", bg:"rgba(17,24,39,.08)", appUrl:"https://kimi.moonshot.cn/", sourceType:"sharechat", scConfig:"kimi" },
+    { id:"qwen", name:"Qwen", color:"#615CED", bg:"rgba(97,92,237,.11)", appUrl:"https://chat.qwen.ai/", sourceType:"sharechat", scConfig:"qwen" },
+    { id:"copilot", name:"Copilot", color:"#0F6CBD", bg:"rgba(15,108,189,.10)", appUrl:"https://copilot.microsoft.com/", sourceType:"sharechat", scConfig:"copilot" },
+    { id:"manus", name:"Manus", color:"#2D2B27", bg:"rgba(45,43,39,.09)", appUrl:"https://manus.im/", sourceType:"sharechat", scConfig:"manus" },
+    { id:"devv", name:"Devv", color:"#2563EB", bg:"rgba(37,99,235,.10)", appUrl:"https://devv.ai/", sourceType:"sharechat", scConfig:"devv" },
+    { id:"vercel_v0", name:"Vercel v0", color:"#111827", bg:"rgba(17,24,39,.08)", appUrl:"https://v0.dev/", sourceType:"sharechat", scConfig:"vercel_v0" },
+    { id:"doubao", name:"Doubao", color:"#2563EB", bg:"rgba(37,99,235,.10)", appUrl:"https://www.doubao.com/", sourceType:"sharechat", scConfig:"doubao" },
+    { id:"zai", name:"Z.ai", color:"#7C3AED", bg:"rgba(124,58,237,.10)", appUrl:"https://chat.z.ai/", sourceType:"sharechat", scConfig:"zai" }
   ];
 
   const LABEL_COLORS = [
@@ -755,11 +758,11 @@
   }
 
   /* Preferences, Favorites, Pins, Custom Meta (Rename/Color) & History */
-  const STORAGE_KEY = "open_archive_v5";
-  const defaultPrefs = { theme:"light", fontSize:"15.5px", showThinking:true, favorites:[], pins:[], chatMeta:{}, history:[] };
+  const STORAGE_KEY = "open_archive_v6";
+  const defaultPrefs = { theme:"light", fontSize:"15.5px", showThinking:true, translationLang:"ar", favorites:[], pins:[], chatMeta:{}, history:[] };
   let prefs = Object.assign({}, defaultPrefs);
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("open_archive_v4") || localStorage.getItem("open_archive_prefs_v3");
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("open_archive_v5") || localStorage.getItem("open_archive_v4") || localStorage.getItem("open_archive_prefs_v3");
     if (raw) {
       const p = JSON.parse(raw);
       prefs = Object.assign({}, defaultPrefs, p);
@@ -998,20 +1001,36 @@
     renderResumeStrip();
   }
 
-  function guessModelId(item) {
-    const t = ((item.model || "") + " " + (item.source || "") + " " + (item.config || "")).toLowerCase();
-    if (t.includes("claude")) return "claude";
-    if (t.includes("gemini")) return "gemini";
-    if (t.includes("grok")) return "grok";
-    if (t.includes("deepseek")) return "deepseek";
-    if (t.includes("perplexity")) return "perplexity";
-    if (t.includes("kimi")) return "kimi";
-    if (t.includes("qwen")) return "qwen";
-    if (t.includes("copilot")) return "copilot";
-    if (t.includes("manus")) return "manus";
-    if (t.includes("gpt") || t.includes("chatgpt") || t.includes("wildchat")) return "chatgpt";
-    return activeModelId || "chatgpt";
+  const MODEL_PATTERNS = {
+    chatgpt: /\bchat[\s._-]?gpt\b|\bgpt[-_. ]?(?:3(?:\.5)?|4(?:o|\.1|\.5)?|5(?:\.\d+)?)\b/i,
+    claude: /\bclaude(?:[-_. ]?\d+(?:[-_.][a-z0-9]+)*)?\b/i,
+    gemini: /\bgemini(?:[-_. ]?\d+(?:[-_.][a-z0-9]+)*)?\b/i,
+    grok: /\bgrok(?:_in_x)?\b/i,
+    deepseek: /\bdeepseek\b/i,
+    perplexity: /\bperplexity\b/i,
+    kimi: /\bkimi\b/i,
+    qwen: /\bqwen\b/i,
+    copilot: /\bcopilot\b/i,
+    manus: /\bmanus\b/i,
+    devv: /\bdevv\b/i,
+    vercel_v0: /\bvercel[_\s-]?v0\b|\bv0\b/i,
+    doubao: /\bdoubao\b/i,
+    zai: /\bz\.?ai\b|\bzai\b|\bglm[-_. ]?\d+\b/i
+  };
+  function matchModelField(value) {
+    const field = String(value || "").trim();
+    if (!field) return "";
+    const matches = Object.keys(MODEL_PATTERNS).filter(id => MODEL_PATTERNS[id].test(field));
+    return matches.length === 1 ? matches[0] : "";
   }
+  function resolveTrueModel(item) {
+    if (!item || typeof item !== "object") return "";
+    const fromModel = matchModelField(item.model);
+    const fromConfig = matchModelField(item.config);
+    if (fromModel && fromConfig && fromModel !== fromConfig) return "";
+    return fromModel || fromConfig || "";
+  }
+  function isTrueModelChat(item, modelId) { return resolveTrueModel(item) === modelId; }
 
   function fetchWithTimeout(url, ms) {
     const ctrl = new AbortController();
@@ -1029,9 +1048,9 @@
         conversationId: r.conversation_id || "",
         isShareChat: true,
         sourceKey: "sharechat",
-        config: config,
+        config: String(config || ""),
         title: String(r.title || r.topic || text.slice(0, 88) || "محادثة"),
-        model: String(r.model || config),
+        model: String(r.model || r.model_name || ""),
         language: String(r.detected_language_final || ""),
         source: SOURCE_LABELS.sharechat + " · " + config,
         sourceUrl: "https://huggingface.co/datasets/sharechat-corpus/ShareChat",
@@ -1053,9 +1072,9 @@
     return {
       id: sourceKey + ":" + (r.conversation_id || r.id || r.content_hash || raw.row_idx),
       sourceKey: sourceKey,
-      config: config || "default",
+      config: String(r.config || ""),
       title: title,
-      model: String(r.model || r.model_name || (sourceKey === "wildchat" ? "ChatGPT" : "")),
+      model: String(r.model || r.model_name || srcMeta.model || (sourceKey === "wildchat" ? "ChatGPT" : "")),
       language: String(r.language || r.detected_language_final || ""),
       source: String(srcMeta.dataset || dsName),
       sourceUrl: String(srcMeta.source_url || r.source_url || ("https://huggingface.co/datasets/" + dsName)),
@@ -1066,71 +1085,90 @@
   }
 
   async function getSplits(sourceKey) {
-    if (!metaCache[sourceKey]) {
-      metaCache[sourceKey] = fetchWithTimeout(API + "?source=" + encodeURIComponent(sourceKey) + "&op=splits", 7000)
-        .then(async r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-    }
+    const storageKey = "archive_splits_v6:" + sourceKey;
+    if (metaCache[sourceKey]) return metaCache[sourceKey];
+    try {
+      const cached = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (cached && cached.savedAt && Date.now() - cached.savedAt < 86400000 && cached.data) {
+        metaCache[sourceKey] = Promise.resolve(cached.data);
+        return metaCache[sourceKey];
+      }
+    } catch (e) {}
+    metaCache[sourceKey] = fetchWithTimeout(API + "?source=" + encodeURIComponent(sourceKey) + "&op=splits", 9000)
+      .then(async response => {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const data = await response.json();
+        try { localStorage.setItem(storageKey, JSON.stringify({ savedAt:Date.now(), data:data })); } catch (e) {}
+        return data;
+      }).catch(error => {
+        delete metaCache[sourceKey];
+        throw error;
+      });
     return metaCache[sourceKey];
   }
-
   async function fetchLive(sourceKey, config, query, offset, length, timeoutMs) {
+    if (sourceKey === "sharechat" && ["claude","gemini","perplexity"].includes(String(config || ""))) {
+      const error = new Error("HTTP 501: ShareChat config unavailable");
+      error.status = 501;
+      throw error;
+    }
     const splitsData = await getSplits(sourceKey);
-    const splitObj = (splitsData.splits || []).find(s => s.split === "train" && (!config || s.config === config))
-      || (splitsData.splits || []).find(s => s.split === "train");
-    if (!splitObj) throw new Error("no split");
-    const cfg = config || splitObj.config;
+    const splits = Array.isArray(splitsData.splits) ? splitsData.splits : [];
+    const splitObj = splits.find(split => split.split === "train" && split.config === config);
+    if (!splitObj) throw new Error("No exact train split for " + sourceKey + "/" + config);
     const params = new URLSearchParams({
-      source: sourceKey,
-      op: query && query.trim().length >= 2 ? "search" : "rows",
-      config: cfg,
-      split: splitObj.split,
-      offset: String(offset),
-      length: String(length)
+      source:sourceKey, op:query && query.trim().length >= 2 ? "search" : "rows",
+      config:config, split:splitObj.split, offset:String(offset), length:String(length)
     });
     if (query && query.trim().length >= 2) params.set("query", query.trim());
-
-    const res = await fetchWithTimeout(API + "?" + params.toString(), timeoutMs || 8500);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
+    const response = await fetchWithTimeout(API + "?" + params.toString(), timeoutMs || 9000);
+    if (!response.ok) {
+      const error = new Error("HTTP " + response.status);
+      error.status = response.status;
+      throw error;
+    }
+    const data = await response.json();
     const rawCount = (data.rows || []).length;
-    let items = (data.rows || []).map(x => normalizeRow(x, sourceKey, cfg));
+    let items = (data.rows || []).map(row => normalizeRow(row, sourceKey, config));
     if (sourceKey === "sharechat") {
       const grouped = new Map();
-      items.forEach(it => {
-        if (!grouped.has(it.id)) grouped.set(it.id, Object.assign({}, it, { messages: [] }));
-        grouped.get(it.id).messages.push(...it.messages);
+      items.forEach(item => {
+        if (!grouped.has(item.id)) grouped.set(item.id, Object.assign({}, item, { messages:[] }));
+        grouped.get(item.id).messages.push(...item.messages);
       });
       items = Array.from(grouped.values());
-      items.forEach(it => it.messages.sort((a, b) => (a.messageIndex || 0) - (b.messageIndex || 0)));
+      items.forEach(item => item.messages.sort((a, b) => (a.messageIndex || 0) - (b.messageIndex || 0)));
     }
-    return {
-      items: items,
-      rawCount: rawCount,
-      total: Number(data.num_rows_total || splitObj.num_rows || 0),
-      config: cfg,
-      sourceKey: sourceKey
-    };
+    return { items:items, rawCount:rawCount, pageLength:Number(length), total:Number(data.num_rows_total || splitObj.num_rows || 0), config:config, sourceKey:sourceKey };
   }
 
-  /* Smart Fetch per Model: ShareChat (batch=100 for multi-chat sidebar!) -> instant fallback */
   async function fetchModelBatch(modelObj, query, offset) {
-    if (workingSC[modelObj.id] !== false) {
-      try {
-        const res = await fetchLive("sharechat", modelObj.scConfig, query, offset, 100, 7500);
-        workingSC[modelObj.id] = true;
-        return res;
-      } catch (e) {
-        workingSC[modelObj.id] = false;
-      }
+    if (modelObj.id === "chatgpt") {
+      const settled = await Promise.allSettled([
+        fetchLive("sharechat", "chatgpt", query, offset, 50, 9000),
+        fetchLive("wildchat", "default", query, offset, 50, 9000)
+      ]);
+      const good = settled.filter(result => result.status === "fulfilled").map(result => result.value);
+      if (!good.length) throw (settled.find(result => result.status === "rejected") || {}).reason || new Error("No live ChatGPT source");
+      const items = [];
+      good.forEach(result => items.push(...result.items));
+      return {
+        items:items.filter(item => isTrueModelChat(item, "chatgpt")),
+        rawCount:Math.max(...good.map(result => result.rawCount || 0)),
+        pageLength:50,
+        total:good.reduce((sum, result) => sum + (result.total || 0), 0),
+        sourceKey:good.some(result => result.sourceKey === "sharechat") ? "sharechat" : "wildchat"
+      };
     }
-    const q = query && query.trim().length >= 2 ? query : (modelObj.fallbackQuery || "");
-    try {
-      return await fetchLive(modelObj.fallbackSource, "default", q, offset, 25, 6500);
-    } catch (e) {
-      return await fetchLive(modelObj.fallbackSource, "default", "", offset, 25, 6500);
+    if (modelObj.sourceType === "tca004") {
+      const result = await fetchLive("tca004", "default", query, offset, 100, 9000);
+      result.items = result.items.filter(item => isTrueModelChat(item, modelObj.id));
+      return result;
     }
+    const result = await fetchLive("sharechat", modelObj.scConfig, query, offset, 100, 9000);
+    result.items = result.items.filter(item => isTrueModelChat(item, modelObj.id));
+    return result;
   }
-
   /* Highlight matched query text safely using DOM text nodes */
   function appendHighlighted(parent, text, query) {
     const s = String(text || "");
@@ -1175,12 +1213,13 @@
   function renderResumeStrip() {
     const sec = document.getElementById("resumeSection");
     const strip = document.getElementById("resumeStrip");
-    const hist = prefs.history || [];
+    const hist = (prefs.history || []).filter(chat => !!resolveTrueModel(chat));
     if (!hist.length) { sec.classList.add("hidden"); return; }
     sec.classList.remove("hidden");
     strip.textContent = "";
     hist.forEach(c => {
-      const mid = guessModelId(c);
+      const mid = resolveTrueModel(c);
+      if (!mid) return;
       const card = document.createElement("button");
       card.type = "button";
       card.className = "resume-card";
@@ -1212,7 +1251,9 @@
     syncHomeMode();
     const base = showOnlyFavs ? (prefs.favorites || []) : searchResults;
     const filtered = base.filter(c => {
-      if (filterModel !== "all" && guessModelId(c) !== filterModel) return false;
+      const actualModel = resolveTrueModel(c);
+      if (!actualModel) return false;
+      if (filterModel !== "all" && actualModel !== filterModel) return false;
       if (!showOnlyFavs && filterNoShort && (c.messages || []).length < 2) return false;
       if (!showOnlyFavs && filterCodeOnly && !hasCode(c)) return false;
       if (!showOnlyFavs && filterLang !== "all" && detectLangBucket(c) !== filterLang) return false;
@@ -1233,7 +1274,8 @@
     }
 
     filtered.forEach(c => {
-      const mid = guessModelId(c);
+      const mid = resolveTrueModel(c);
+      if (!mid) return;
       const mObj = MODELS.find(x => x.id === mid) || MODELS[0];
       const card = document.createElement("button");
       card.type = "button";
@@ -1283,67 +1325,32 @@
 
   /* Fast Multi-Source Search with Smart Fallback (Fixes "Hi" timeouts!) */
   async function runHomeSearch() {
-    const q = (document.getElementById("homeSearch").value || "").trim();
-    if (q.length === 1) { showToast("اكتب حرفين على الأقل"); return; }
+    const query = (document.getElementById("homeSearch").value || "").trim();
+    if (query.length === 1) { showToast("اكتب حرفين على الأقل"); return; }
     showOnlyFavs = false;
     updateFavUI();
-    activeHomeQuery = q;
+    activeHomeQuery = query;
     syncHomeMode();
-    if (!q) return;
-
+    if (!query) return;
     const grid = document.getElementById("homeChatGrid");
     grid.textContent = "";
-    const ld = document.createElement("div");
-    ld.className = "empty-state";
-    ld.appendChild(Object.assign(document.createElement("span"), { className:"loader" }));
-    const lt = document.createElement("div");
-    lt.style.marginTop = "10px";
-    lt.textContent = "جارٍ البحث في النماذج…";
-    ld.appendChild(lt);
-    grid.appendChild(ld);
-
-    const targets = filterModel === "all"
-      ? [
-          () => fetchLive("tca004", "default", q, 0, 20, 4800),
-          () => fetchLive("wildchat", "default", q, 0, 15, 4800),
-          () => fetchLive("sharechat", "deepseek", q, 0, 40, 4800),
-          () => fetchLive("sharechat", "kimi", q, 0, 30, 4800),
-          () => fetchLive("sharechat", "grok_in_x", q, 0, 30, 4800)
-        ]
-      : [() => fetchModelBatch(MODELS.find(m => m.id === filterModel) || MODELS[0], q, 0)];
-
-    const settled = await Promise.allSettled(targets.map(fn => fn()));
-    const map = new Map();
-    settled.forEach(s => {
-      if (s.status === "fulfilled" && s.value && Array.isArray(s.value.items)) {
-        s.value.items.forEach(it => { if (!map.has(it.id)) map.set(it.id, it); });
-      }
-    });
-
-    /* If HF server-side search timed out on a super-common word like "Hi", scan live batches client-side! */
-    if (map.size === 0) {
-      const ql = q.toLowerCase();
-      const fallbacks = await Promise.allSettled([
-        fetchLive("tca004", "default", "", 0, 40, 5000),
-        fetchLive("wildchat", "default", "", 0, 35, 5000),
-        fetchLive("sharechat", "deepseek", "", 0, 80, 5000),
-        fetchLive("sharechat", "qwen", "", 0, 60, 5000),
-        fetchLive("sharechat", "grok_in_x", "", 0, 60, 5000)
-      ]);
-      fallbacks.forEach(s => {
-        if (s.status === "fulfilled" && s.value && Array.isArray(s.value.items)) {
-          s.value.items.forEach(it => {
-            const hay = (it.title + " " + (it.messages || []).map(m => m.content).join(" ")).toLowerCase();
-            if (hay.includes(ql) && !map.has(it.id)) map.set(it.id, it);
-          });
-        }
+    const loading = document.createElement("div");
+    loading.className = "empty-state";
+    loading.textContent = "جارٍ البحث في المصادر الحية المعيّنة لكل نموذج…";
+    grid.appendChild(loading);
+    const targets = filterModel === "all" ? MODELS : MODELS.filter(model => model.id === filterModel);
+    const settled = await Promise.allSettled(targets.map(model => fetchModelBatch(model, query, 0)));
+    const found = new Map();
+    settled.forEach(result => {
+      if (result.status !== "fulfilled" || !Array.isArray(result.value.items)) return;
+      result.value.items.forEach(item => {
+        const actual = resolveTrueModel(item);
+        if (actual && (filterModel === "all" || actual === filterModel) && !found.has(item.id)) found.set(item.id, item);
       });
-    }
-
-    searchResults = Array.from(map.values());
+    });
+    searchResults = Array.from(found.values());
     renderHomeResults();
   }
-
   /* Model Dedicated Workspace with Infinite Scroll Sidebar */
   function openModelWorkspace(modelId, preselectedChat) {
     activeModelId = modelId || "chatgpt";
