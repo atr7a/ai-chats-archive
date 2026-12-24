@@ -634,7 +634,7 @@
     sharechat_open: "anoynsharechat/sharechat"
   };
 
-  /* 10 Real Models — 8 live directly from ShareChat v2 (HTTP 200!) + verified fallbacks */
+  /* Live source registry — each model is bound to an explicit Hugging Face dataset config */
   const MODELS = [
     { id:"chatgpt", name:"ChatGPT", color:"#10A37F", bg:"rgba(16,163,127,.10)", appUrl:"https://chatgpt.com/", sourceType:"combined", scConfig:"chatgpt" },
     { id:"claude", name:"Claude", color:"#D97757", bg:"rgba(217,119,87,.12)", appUrl:"https://claude.ai/", sourceType:"sharechat_open", scConfig:"claude" },
@@ -1108,13 +1108,31 @@
       };
     }
     const srcMeta = Array.isArray(r.sources) ? (r.sources[0] || {}) : {};
-    const rawMsgs = r.messages || r.conversation || r.turns || r.chat || [];
-    const msgs = rawMsgs.map(m => ({
-      role: String(m.role || m.from || "assistant").toLowerCase(),
-      content: String(m.content != null ? m.content : (m.value != null ? m.value : (m.text != null ? m.text : ""))),
-      thinking: m.thinking ? String(m.thinking) : ""
-    })).filter(m => m.content);
-    const firstUser = msgs.find(m => m.role.includes("user") || m.role === "human" || m.role === "prompter");
+    let rawMsgs = r.messages || r.conversation || r.turns || r.chat || [];
+    if (typeof rawMsgs === "string") {
+      try {
+        const parsed = JSON.parse(rawMsgs);
+        rawMsgs = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        rawMsgs = [];
+      }
+    }
+    if (!Array.isArray(rawMsgs)) rawMsgs = [];
+    const msgs = rawMsgs.map((message, index) => ({
+      role: String(message.role || message.from || "assistant").toLowerCase(),
+      content: String(message.content != null ? message.content : (message.value != null ? message.value : (message.text != null ? message.text : ""))),
+      thinking: message.thinking ? String(message.thinking) : "",
+      messageIndex: Number(message.message_index != null ? message.message_index : (message.messageIndex != null ? message.messageIndex : (message.turn != null ? message.turn : index))) || index
+    })).filter(message => message.content);
+    if (!msgs.length && sourceKey === "sharechat_open" && (r.plain_text || r.text)) {
+      msgs.push({
+        role: String(r.role || "assistant").toLowerCase(),
+        content: String(r.plain_text || r.text),
+        thinking: String(r.thinking || r.analysis || ""),
+        messageIndex: Number(r.message_index != null ? r.message_index : (r.turn || 0)) || 0
+      });
+    }
+    const firstUser = msgs.find(message => message.role.includes("user") || message.role === "human" || message.role === "prompter");
     const title = String(r.title || r.topic || (firstUser ? firstUser.content.slice(0, 88) : "") || "محادثة مفتوحة");
     const dsName = SOURCE_LABELS[sourceKey] || sourceKey;
     return {
@@ -1125,7 +1143,7 @@
       model: String(r.model || r.model_name || srcMeta.model || (sourceKey === "wildchat" ? "ChatGPT" : "")),
       language: String(r.language || r.detected_language_final || ""),
       source: String(srcMeta.dataset || dsName),
-      sourceUrl: String(srcMeta.source_url || r.source_url || ("https://huggingface.co/datasets/" + dsName)),
+      sourceUrl: ((String(srcMeta.source_url || r.source_url || r.url || "").indexOf("https://") === 0) || (String(srcMeta.source_url || r.source_url || r.url || "").indexOf("http://") === 0)) ? String(srcMeta.source_url || r.source_url || r.url) : ("https://huggingface.co/datasets/" + dsName),
       license: String(srcMeta.license || r.license || (sourceKey === "sharechat_open" ? "CC BY-NC 4.0" : "راجع المصدر")),
       licenseUrl: String(srcMeta.license_url || (sourceKey === "sharechat_open" ? "https://huggingface.co/datasets/anoynsharechat/sharechat" : ("https://huggingface.co/datasets/" + dsName))),
       messages: msgs
@@ -1178,7 +1196,7 @@
     const data = await response.json();
     const rawCount = (data.rows || []).length;
     let items = (data.rows || []).map(row => normalizeRow(row, sourceKey, config));
-    if (sourceKey === "sharechat") {
+    if (sourceKey === "sharechat" || sourceKey === "sharechat_open") {
       const grouped = new Map();
       items.forEach(item => {
         if (!grouped.has(item.id)) grouped.set(item.id, Object.assign({}, item, { messages:[] }));
