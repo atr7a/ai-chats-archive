@@ -1538,6 +1538,8 @@
           if (!seen.has(k)) { target.messages.push(m); seen.add(k); }
         });
         target.messages.sort((a, b) => (a.messageIndex || 0) - (b.messageIndex || 0));
+        const firstUser = target.messages.find(message => /user|human|prompter/.test(String(message.role || "")));
+        target.title = deriveConversationTitle(target.messages, firstUser ? firstUser.content : "");
       }
     });
     return Array.from(map.values());
@@ -1744,6 +1746,8 @@
 
       if (messages.length) {
         chat.messages = messages;
+        const firstUser = messages.find(message => /user|human|prompter/.test(String(message.role || "")));
+        chat.title = deriveConversationTitle(messages, firstUser ? firstUser.content : "");
         chat.completeMessages = reachedEnd || offset >= totalRows;
         rememberSessionChat(chat);
       }
