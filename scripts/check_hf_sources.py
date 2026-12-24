@@ -145,20 +145,21 @@ def validate_source(dataset, required_configs, gated):
                     raise RuntimeError(f"{dataset}/{config}: no recognized conversation fields: {sorted(row)}")
                 print(f"ROW_SCHEMA dataset={dataset} config={config} fields={','.join(sorted(row.keys()))}")
             if dataset in ("anoynsharechat/sharechat", "sharechat-corpus/ShareChat"):
-                conversation_id = str(row.get("conversation_id") or "")
-                if conversation_id and all(char.isalnum() or char in "._:-" for char in conversation_id):
+                filter_field = "url" if dataset == "anoynsharechat/sharechat" else "conversation_id"
+                filter_value = str(row.get("url") or "") if filter_field == "url" else str(row.get("conversation_id") or "")
+                if filter_value and "'" not in filter_value and "\\n" not in filter_value:
                     conversation = get_json(API, "/filter", {
                         "dataset": dataset,
                         "config": config,
                         "split": "train",
-                        "where": '"conversation_id"=' + "'" + conversation_id + "'",
+                        "where": '"' + filter_field + '"=' + "'" + filter_value + "'",
                         "offset": 0,
                         "length": 20,
                     }, token, retries=2, timeout=45)
                     conversation_rows = conversation.get("rows") or []
                     if not conversation_rows:
-                        raise RuntimeError(f"{dataset}/{config}: conversation filter returned no rows")
-                    print(f"CONVERSATION_OK dataset={dataset} config={config} rows={len(conversation_rows)}")
+                        raise RuntimeError(f"{dataset}/{config}: {filter_field} filter returned no rows")
+                    print(f"CONVERSATION_OK dataset={dataset} config={config} field={filter_field} rows={len(conversation_rows)}")
             print(f"ROWS_OK dataset={dataset} config={config} rows={len(rows)} fields={len(row)}")
         except HttpFailure as error:
             if error.status == 501 and dataset == "sharechat-corpus/ShareChat":
