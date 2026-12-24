@@ -130,7 +130,7 @@ def validate_source(dataset, required_configs, gated):
                         "dataset": dataset,
                         "config": config,
                         "split": "train",
-                        "where": "conversation_id='" + conversation_id + "'",
+                        "where": '"conversation_id"=' + "'" + conversation_id + "'",
                         "offset": 0,
                         "length": 20,
                     }, token)
