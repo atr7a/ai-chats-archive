@@ -54,8 +54,24 @@ module.exports = async (req, res) => {
     }
     if (op === "conversation") {
       const cid = q.get("cid") || "";
-      if (!/^[A-Za-z0-9._:-]{1,200}$/.test(cid)) return res.status(400).json({ error: "Invalid conversation id" });
-      url.searchParams.set("where", '"conversation_id"=' + "'" + cid + "'");
+      if (source === "sharechat_open") {
+        if (cid.length < 12 || cid.length > 2048 || /['"\\\\\\r\\n]/.test(cid)) {
+          return res.status(400).json({ error: "Invalid shared conversation URL" });
+        }
+        let sharedUrl;
+        try { sharedUrl = new URL(cid); } catch (error) {
+          return res.status(400).json({ error: "Invalid shared conversation URL" });
+        }
+        const allowedHosts = ["chatgpt.com","claude.ai","gemini.google.com","perplexity.ai","grok.com","x.com"];
+        const allowedHost = allowedHosts.some(host => sharedUrl.hostname === host || sharedUrl.hostname.endsWith("." + host));
+        if (sharedUrl.protocol !== "https:" || !allowedHost) {
+          return res.status(400).json({ error: "Unsupported shared conversation URL host" });
+        }
+        url.searchParams.set("where", '"url"=' + "'" + sharedUrl.toString() + "'");
+      } else {
+        if (!/^[A-Za-z0-9._:-]{1,200}$/.test(cid)) return res.status(400).json({ error: "Invalid conversation id" });
+        url.searchParams.set("where", '"conversation_id"=' + "'" + cid + "'");
+      }
     }
   }
   try {
