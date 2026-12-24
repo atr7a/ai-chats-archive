@@ -1568,7 +1568,9 @@
     const suggest = document.createElement("button");
     suggest.type = "button";
     suggest.textContent = "اقتراح محادثات أخرى";
-    suggest.disabled = landingLoading || (!hasMore && !visible.length);
+    const shownIds = new Set(landingSuggested.map(chat => chat.id));
+    const hasUnshownLoaded = readerRows.some(chat => isTrueModelChat(chat, activeModelId) && !shownIds.has(chat.id));
+    suggest.disabled = landingLoading || (!hasMore && !hasUnshownLoaded);
     suggest.addEventListener("click", suggestMoreModelChats);
     actions.appendChild(suggest);
     shell.appendChild(actions);
@@ -1686,8 +1688,10 @@
       if (didLongPress) return;
       const realModel = resolveTrueModel(c);
       if (!realModel) { showToast("تعذّر تحديد النموذج الحقيقي لهذه المحادثة"); return; }
+      const cachedChat = readSessionChat(c.id);
+      const shouldFetchFullConversation = !cachedChat && !!c.isShareChat;
       activeModelId = realModel;
-      activeChat = readSessionChat(c.id) || c;
+      activeChat = cachedChat || c;
       isTranslated = false;
       document.getElementById("translateBtn").classList.remove("active");
       document.body.setAttribute("data-model", realModel);
@@ -1698,7 +1702,7 @@
       closeDrawer();
       renderThread();
       pushHistory(activeChat);
-      if (!readSessionChat(c.id) && activeChat.isShareChat) await openFullShareChat(activeChat);
+      if (shouldFetchFullConversation) await openFullShareChat(activeChat);
       rememberSessionChat(activeChat);
       renderThread();
       window.scrollTo(0, 0);
