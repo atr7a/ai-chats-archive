@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
     if (op === "conversation") {
       const cid = q.get("cid") || "";
       if (source === "sharechat_open") {
-        if (cid.length < 12 || cid.length > 2048 || /['"\\\\\\r\\n]/.test(cid)) {
+        if (cid.length < 12 || cid.length > 2048 || cid.includes("'") || cid.includes('"') || cid.includes("\\") || cid.includes("\n") || cid.includes("\r")) {
           return res.status(400).json({ error: "Invalid shared conversation URL" });
         }
         let sharedUrl;
