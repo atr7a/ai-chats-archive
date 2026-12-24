@@ -122,6 +122,22 @@ def validate_source(dataset, required_configs, gated):
                 has_text = bool(row.get("plain_text") or row.get("text"))
                 if not (has_messages or has_text):
                     raise RuntimeError(f"{dataset}/{config}: no recognized conversation fields: {sorted(row)}")
+                print(f"ROW_SCHEMA dataset={dataset} config={config} fields={','.join(sorted(row.keys()))}")
+            if dataset in ("anoynsharechat/sharechat", "sharechat-corpus/ShareChat"):
+                conversation_id = str(row.get("conversation_id") or "")
+                if conversation_id and all(char.isalnum() or char in "._:-" for char in conversation_id):
+                    conversation = get_json(API, "/filter", {
+                        "dataset": dataset,
+                        "config": config,
+                        "split": "train",
+                        "where": "conversation_id='" + conversation_id + "'",
+                        "offset": 0,
+                        "length": 20,
+                    }, token)
+                    conversation_rows = conversation.get("rows") or []
+                    if not conversation_rows:
+                        raise RuntimeError(f"{dataset}/{config}: conversation filter returned no rows")
+                    print(f"CONVERSATION_OK dataset={dataset} config={config} rows={len(conversation_rows)}")
             print(f"ROWS_OK dataset={dataset} config={config} rows={len(rows)} fields={len(row)}")
         except HttpFailure as error:
             if error.status == 501 and dataset == "sharechat-corpus/ShareChat":
