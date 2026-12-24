@@ -23,3 +23,7 @@ jobs:
         run: node --check /tmp/archive-app.js
       - name: Check Vercel API syntax
         run: node --check api/hf.js
+      - name: Smoke-test live Hugging Face dataset APIs
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python scripts/check_hf_sources.py
