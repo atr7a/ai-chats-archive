@@ -61,10 +61,16 @@ module.exports = async (req, res) => {
   try {
     const headers = { "User-Agent": "OpenConversationsArchive/1.0" };
     if (gated) headers.Authorization = "Bearer " + token;
-    const upstream = await fetch(url.toString(), { headers });
-    const body = await upstream.text();
-    let data;
-    try { data = JSON.parse(body); } catch { data = { error: "Dataset service returned invalid JSON" }; }
+    let upstream;
+    let data = {};
+    for (let attempt = 0; attempt < 3; attempt++) {
+      upstream = await fetch(url.toString(), { headers });
+      const body = await upstream.text();
+      try { data = JSON.parse(body); } catch { data = { error: "Dataset service returned invalid JSON" }; }
+      const indexPending = op === "conversation" && upstream.status === 503 && /index is loading/i.test(String(data.error || ""));
+      if (upstream.ok || !indexPending || attempt === 2) break;
+      await new Promise(resolve => setTimeout(resolve, 650 * (attempt + 1)));
+    }
     if (!upstream.ok) { res.setHeader("Cache-Control", "no-store"); return res.status(upstream.status).json({ error: data.error || "Dataset service request failed", source, status: upstream.status }); }
     return res.status(200).json(data);
   } catch (error) {
