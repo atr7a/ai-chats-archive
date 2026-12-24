@@ -1,38 +1,21 @@
-name: Import public conversations
+name: Validate gated conversation sources
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 4 * * 1"
+    - cron: "31 4 1 * *"
 permissions:
-  contents: write
+  contents: read
 jobs:
-  import:
+  validate-sharechat:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install "datasets[hf_xet]" huggingface_hub
-      - name: Import real ShareChat v2 records
+      - name: Validate ShareChat v2 access and heterogeneous schema
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python scripts/ingest_sharechat.py
-      - name: Validate generated JSON
-        run: |
-          python - <<'PY'
-          import json, pathlib
-          p=pathlib.Path("site/data/catalog.json")
-          d=json.loads(p.read_text())
-          assert d["total"] > 0, "No records imported"
-          for f in pathlib.Path("site/data").glob("*.json"):
-              json.loads(f.read_text())
-          print("Validated", d["total"], "records")
-          PY
-      - name: Commit imported dataset
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data
-          git diff --cached --quiet || (git commit -m "Import latest public conversation dataset" && git push)
+        run: python scripts/verify_sharechat.py
