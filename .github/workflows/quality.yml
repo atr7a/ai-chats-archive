@@ -1,0 +1,25 @@
+name: Project quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate frontend structure and extract script
+        run: python scripts/check_frontend.py
+      - name: Check browser JavaScript syntax
+        run: node --check /tmp/archive-app.js
+      - name: Check Vercel API syntax
+        run: node --check api/hf.js
