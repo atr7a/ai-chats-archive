@@ -12,7 +12,7 @@ TOKEN = os.environ.get("HF_TOKEN", "").strip()
 SOURCES = [
     ("allenai/WildChat-4.8M", {"default"}, False),
     ("TheChatArchive/TCA-004", {"default"}, False),
-    ("anoynsharechat/sharechat", {"claude", "gemini", "perplexity"}, False),
+    ("anoynsharechat/sharechat", {"chatgpt", "claude", "gemini", "perplexity"}, False),
     ("sharechat-corpus/ShareChat", {
         "chatgpt", "deepseek", "grok_in_x", "kimi", "qwen",
         "copilot", "manus", "devv", "vercel_v0", "doubao", "zai"
