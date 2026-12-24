@@ -9,7 +9,7 @@ const DATASETS = {
 };
 const OPEN_SHARECHAT_CONFIGS = new Set(["chatgpt","claude","gemini","grok","perplexity"]);
 const SHARECHAT_CONFIGS = new Set(["chatgpt","grok_in_x","manus","deepseek","vercel_v0","kimi","qwen","copilot","doubao","zai","devv"]);
-const SHARECHAT_UNAVAILABLE_CONFIGS = new Set(["claude","gemini","perplexity"]);
+const SHARECHAT_UNAVAILABLE_CONFIGS = new Set(["chatgpt","claude","gemini","perplexity"]);
 const BASE = "https://datasets-server.huggingface.co";
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
