@@ -1211,8 +1211,9 @@
   async function fetchModelBatch(modelObj, query, offset) {
     if (modelObj.id === "chatgpt") {
       const settled = await Promise.allSettled([
-        fetchLive("sharechat", "chatgpt", query, offset, 50, 9000),
-        fetchLive("wildchat", "default", query, offset, 50, 9000)
+        fetchLive("sharechat", "chatgpt", query, offset, 100, 9000),
+        fetchLive("sharechat_open", "chatgpt", query, offset, 100, 9000),
+        fetchLive("wildchat", "default", query, offset, 100, 9000)
       ]);
       const good = settled.filter(result => result.status === "fulfilled").map(result => result.value);
       if (!good.length) throw (settled.find(result => result.status === "rejected") || {}).reason || new Error("No live ChatGPT source");
@@ -1221,9 +1222,9 @@
       return {
         items:items.filter(item => isTrueModelChat(item, "chatgpt")),
         rawCount:Math.max(...good.map(result => result.rawCount || 0)),
-        pageLength:50,
+        pageLength:100,
         total:good.reduce((sum, result) => sum + (result.total || 0), 0),
-        sourceKey:good.some(result => result.sourceKey === "sharechat") ? "sharechat" : "wildchat"
+        sourceKey:good.some(result => result.sourceKey === "sharechat") ? "sharechat" : (good.some(result => result.sourceKey === "sharechat_open") ? "sharechat_open" : "wildchat")
       };
     }
     if (modelObj.sourceType === "sharechat_open") {
@@ -1553,7 +1554,7 @@
     title.textContent = "محادثات " + model.name;
     const source = document.createElement("p");
     source.textContent = model.id === "chatgpt"
-      ? "المصادر الحية: sharechat/chatgpt وallenai/WildChat-4.8M"
+      ? "المصادر الحية: sharechat/chatgpt (إن توفر) وanoynsharechat/chatgpt وallenai/WildChat-4.8M"
       : (model.sourceType === "sharechat_open"
         ? "المصدر الحي البديل: anoynsharechat/sharechat · config مطابق حرفياً"
         : (model.sourceType === "tca004"
