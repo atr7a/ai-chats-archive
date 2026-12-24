@@ -1,7 +1,7 @@
 from pathlib import Path
 import re
 html = Path("site/index.html").read_text(encoding="utf-8")
-scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+scripts = re.findall(r"<script>([\s\S]*?)</script>", html)
 if len(scripts) != 1:
     raise SystemExit(f"Expected one inline application script, found {len(scripts)}")
 Path("/tmp/archive-app.js").write_text(scripts[0], encoding="utf-8")
