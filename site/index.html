@@ -1138,6 +1138,8 @@
     return {
       id: sourceKey + ":" + (r.conversation_id || r.id || r.content_hash || raw.row_idx),
       sourceKey: sourceKey,
+      isShareChat: sourceKey === "sharechat_open",
+      conversationId: String(r.conversation_id || ""),
       config: String(r.config || (sourceKey === "sharechat_open" ? config : "")),
       title: title,
       model: String(r.model || r.model_name || srcMeta.model || (sourceKey === "wildchat" ? "ChatGPT" : "")),
@@ -1646,19 +1648,40 @@
   }
   async function openFullShareChat(chat) {
     if (!chat || !chat.isShareChat || !chat.conversationId) return;
+    const sourceKey = chat.sourceKey === "sharechat_open" ? "sharechat_open" : "sharechat";
     try {
-      const p = new URLSearchParams({ source:"sharechat", op:"conversation", config:chat.config, split:"train", cid:chat.conversationId, length:"100" });
-      const r = await fetchWithTimeout(API + "?" + p.toString(), 8000);
-      if (!r.ok) return;
-      const d = await r.json();
-      const msgs = (d.rows || []).map(z => z.row || z)
-        .sort((a, b) => (Number(a.message_index) || 0) - (Number(b.message_index) || 0))
-        .map(m => ({ role: String(m.role || "assistant").toLowerCase() === "user" ? "user" : "assistant", content: String(m.plain_text || ""), thinking: m.thinking ? String(m.thinking) : "" }))
-        .filter(m => m.content);
-      if (msgs.length) chat.messages = msgs;
-    } catch (e) {}
+      const params = new URLSearchParams({
+        source:sourceKey,
+        op:"conversation",
+        config:chat.config,
+        split:"train",
+        cid:chat.conversationId,
+        length:"100"
+      });
+      const response = await fetchWithTimeout(API + "?" + params.toString(), 9000);
+      if (!response.ok) return;
+      const data = await response.json();
+      let messages = [];
+      if (sourceKey === "sharechat") {
+        messages = (data.rows || []).map(item => item.row || item)
+          .sort((a, b) => (Number(a.message_index) || 0) - (Number(b.message_index) || 0))
+          .map(message => ({
+            role:String(message.role || "assistant").toLowerCase() === "user" ? "user" : "assistant",
+            content:String(message.plain_text || ""),
+            thinking:message.thinking ? String(message.thinking) : "",
+            messageIndex:Number(message.message_index) || 0
+          }))
+          .filter(message => message.content);
+      } else {
+        messages = (data.rows || []).flatMap(row => normalizeRow(row, sourceKey, chat.config).messages || [])
+          .sort((a, b) => (Number(a.messageIndex) || 0) - (Number(b.messageIndex) || 0));
+      }
+      if (messages.length) {
+        chat.messages = messages;
+        rememberSessionChat(chat);
+      }
+    } catch (error) {}
   }
-
   /* Edit / Pin / Rename / Color Sheet */
   function openChatEditSheet(chat) {
     editingChat = chat;
@@ -2441,7 +2464,14 @@
   document.getElementById("drawerSearchBtn").addEventListener("click", () => {
     const q = (document.getElementById("drawerSearch").value || "").trim();
     if (q.length === 1) { showToast("اكتب حرفين على الأقل"); return; }
-    activeQuery = q; activeChat = null; loadMoreSidebar(true);
+    activeQuery = q;
+    activeChat = null;
+    landingSuggested = [];
+    landingLoading = false;
+    isTranslated = false;
+    document.getElementById("translateBtn").classList.remove("active");
+    document.getElementById("downloadCodesBtn").classList.add("hidden");
+    loadMoreSidebar(true);
   });
   document.getElementById("drawerSearch").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("drawerSearchBtn").click(); });
 
