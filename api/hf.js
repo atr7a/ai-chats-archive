@@ -6,7 +6,8 @@ const DATASETS = {
   wildchat: "allenai/WildChat-4.8M",
   sharechat: "sharechat-corpus/ShareChat"
 };
-const SHARECHAT_CONFIGS = new Set(["chatgpt","grok","gemini","perplexity","grok_in_x","claude","manus","deepseek","vercel_v0","kimi","qwen","copilot","doubao","zai","devv"]);
+const SHARECHAT_CONFIGS = new Set(["chatgpt","grok_in_x","manus","deepseek","vercel_v0","kimi","qwen","copilot","doubao","zai","devv"]);
+const SHARECHAT_UNAVAILABLE_CONFIGS = new Set(["claude","gemini","perplexity"]);
 const BASE = "https://datasets-server.huggingface.co";
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -18,6 +19,11 @@ module.exports = async (req, res) => {
   if (!dataset) return res.status(400).json({ error: "Unknown dataset source" });
   const gated = source === "sharechat";
   const token = process.env.HF_TOKEN;
+  const requestedConfig = q.get("config") || "";
+  if (gated && SHARECHAT_UNAVAILABLE_CONFIGS.has(requestedConfig)) {
+    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300");
+    return res.status(501).json({ error: "This ShareChat configuration is not currently served by the live dataset viewer.", source, config: requestedConfig, status: 501 });
+  }
   if (gated && !token) return res.status(503).json({ error: "ShareChat v2 requires HF_TOKEN in Vercel project environment." });
   res.setHeader("Cache-Control", gated ? "private, no-store" : "public, s-maxage=300, stale-while-revalidate=900");
   const op = q.get("op") || "rows";
