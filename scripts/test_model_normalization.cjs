@@ -18,10 +18,14 @@ assert.ok(sourceStart >= 0 && sourceEnd > sourceStart, "source labels block exis
 assert.ok(helperStart >= 0 && helperEnd > helperStart, "normalization helpers exist");
 assert.ok(modelStart >= 0 && modelEnd > modelStart, "true-model resolver exists");
 
+const mergeStart = scripts[0][1].indexOf("  function mergeChats(");
+const mergeEnd = scripts[0][1].indexOf("\n  async function loadMoreSidebar", mergeStart);
+assert.ok(mergeStart >= 0 && mergeEnd > mergeStart, "cross-page merge helper exists");
 const extracted = scripts[0][1].slice(sourceStart, sourceEnd)
   + scripts[0][1].slice(helperStart, helperEnd)
   + scripts[0][1].slice(modelStart, modelEnd)
-  + "\nreturn { normalizeRow, groupConversationRows, resolveTrueModel };";
+  + scripts[0][1].slice(mergeStart, mergeEnd)
+  + "\nreturn { normalizeRow, groupConversationRows, mergeChats, resolveTrueModel };";
 const helpers = new Function(extracted)();
 
 function row(config, url, role, index, content, extra = {}) {
@@ -51,6 +55,22 @@ assert.deepEqual(chat.messages.map(message => message.messageIndex), [1, 2]);
 assert.equal(chat.title, "What common words can I make from these letters?");
 assert.equal(helpers.resolveTrueModel(chat), "chatgpt");
 assert.equal(chat.messages[0].role, "user");
+
+const partialFirstPage = {
+  id:"sharechat_open:chatgpt:" + sharedUrl,
+  isShareChat:true,
+  title:"Assistant response is not the conversation title",
+  messages:[{role:"assistant",content:"An early assistant response.",messageIndex:2}]
+};
+const partialSecondPage = {
+  id:partialFirstPage.id,
+  isShareChat:true,
+  messages:[{role:"user",content:"The actual first user question from page two.",messageIndex:1}]
+};
+const acrossPages = helpers.mergeChats([partialFirstPage],[partialSecondPage])[0];
+assert.equal(acrossPages.messages.length, 2);
+assert.deepEqual(acrossPages.messages.map(message => message.messageIndex), [1,2]);
+assert.equal(acrossPages.title, "The actual first user question from page two.");
 
 const claudeUrl = "https://claude.ai/share/f5fd5e73-e4fc-465f-8a8e-9421814fdc6c";
 const claude = helpers.groupConversationRows([
