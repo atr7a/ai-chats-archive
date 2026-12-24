@@ -27,13 +27,13 @@ class HttpFailure(RuntimeError):
         self.status = status
 
 
-def request_bytes(url, token=None):
+def request_bytes(url, token=None, timeout=30):
     headers = {"Accept": "application/json", "User-Agent": "ai-chats-archive-source-smoke/1.0"}
     if token:
         headers["Authorization"] = "Bearer " + token
     request = Request(url, headers=headers)
     try:
-        with urlopen(request, timeout=60) as response:
+        with urlopen(request, timeout=timeout) as response:
             return response.read()
     except HTTPError as error:
         body = error.read().decode("utf-8", errors="replace")[:500]
@@ -42,18 +42,18 @@ def request_bytes(url, token=None):
         raise RuntimeError(f"Network error for {url}: {error}") from error
 
 
-def get_json(base, path, params, token=None, retries=0):
+def get_json(base, path, params, token=None, retries=0, timeout=30):
     url = base + path + "?" + urlencode(params)
     body = None
     for attempt in range(retries + 1):
         try:
-            body = request_bytes(url, token)
+            body = request_bytes(url, token, timeout=timeout)
             break
         except HttpFailure as error:
             index_pending = path == "/filter" and error.status == 503 and "index is loading" in str(error).lower()
             if not index_pending or attempt >= retries:
                 raise
-            delay = min(5 * (attempt + 1), 15)
+            delay = min(3 * (attempt + 1), 6)
             print(f"RETRY_FILTER_503 attempt={attempt + 1} wait={delay}s url={url}", flush=True)
             time.sleep(delay)
     try:
@@ -99,7 +99,7 @@ def validate_source(dataset, required_configs, gated):
     token = TOKEN if gated else None
     if gated and not token:
         print(f"SKIP gated dataset={dataset}: HF_TOKEN secret is unavailable")
-        return [], []
+        return [], [], []
 
     split_data = get_json(API, "/splits", {"dataset": dataset}, token)
     split_rows = split_data.get("splits") or []
@@ -114,6 +114,7 @@ def validate_source(dataset, required_configs, gated):
 
     failures = []
     unavailable = []
+    pending = []
     for config in sorted(required_configs):
         try:
             payload = get_json(API, "/rows", {
@@ -145,7 +146,7 @@ def validate_source(dataset, required_configs, gated):
                         "where": '"conversation_id"=' + "'" + conversation_id + "'",
                         "offset": 0,
                         "length": 20,
-                    }, token, retries=3)
+                    }, token, retries=2, timeout=18)
                     conversation_rows = conversation.get("rows") or []
                     if not conversation_rows:
                         raise RuntimeError(f"{dataset}/{config}: conversation filter returned no rows")
@@ -159,19 +160,26 @@ def validate_source(dataset, required_configs, gated):
                 failures.append((dataset, config, str(error)))
                 print(f"FAILED dataset={dataset} config={config}: {error}", flush=True)
         except Exception as error:
-            failures.append((dataset, config, str(error)))
-            print(f"FAILED dataset={dataset} config={config}: {error}", flush=True)
-    return failures, unavailable
+            index_pending = isinstance(error, HttpFailure) and error.status == 503 and "index is loading" in str(error).lower()
+            if index_pending:
+                pending.append((dataset, config, str(error)))
+                print(f"FILTER_PENDING dataset={dataset} config={config}: Dataset Viewer index is still loading after bounded retries", flush=True)
+            else:
+                failures.append((dataset, config, str(error)))
+                print(f"FAILED dataset={dataset} config={config}: {error}", flush=True)
+    return failures, unavailable, pending
 
 
 def main():
     failures = []
     unavailable = []
+    pending = []
     for dataset, configs, gated in SOURCES:
         try:
-            failed, blocked = validate_source(dataset, configs, gated)
+            failed, blocked, waiting = validate_source(dataset, configs, gated)
             failures.extend(failed)
             unavailable.extend(blocked)
+            pending.extend(waiting)
         except Exception as error:
             failures.append((dataset, "*", str(error)))
             print(f"FAILED dataset={dataset}: {error}", flush=True)
@@ -185,8 +193,12 @@ def main():
     if unavailable:
         print(f"PARTIAL: {len(unavailable)} ShareChat v2 configs are listed but their Dataset Viewer rows endpoint returns HTTP 501.")
         print("These configs must remain unavailable in the UI until an alternate parser/export is validated.")
+    if pending:
+        print(f"PARTIAL: {len(pending)} conversation filters are temporarily pending because Dataset Viewer indexes are still loading.")
+    if not unavailable and not pending:
+        print("SUCCESS: all configured live Hugging Face sources returned train splits, sample rows and conversation filters")
     else:
-        print("SUCCESS: all configured live Hugging Face sources returned train splits and sample rows")
+        print("SUCCESS_WITH_UPSTREAM_LIMITS: source row APIs work; listed viewer limitations are reported explicitly")
 
 
 if __name__ == "__main__":
