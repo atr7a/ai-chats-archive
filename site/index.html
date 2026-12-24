@@ -1086,6 +1086,12 @@
     return fetch(url, { signal: ctrl.signal }).finally(() => clearTimeout(timer));
   }
 
+  function parseMetadataArray(value) {
+    if (Array.isArray(value)) return value;
+    if (typeof value !== "string" || !value.trim()) return [];
+    try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; }
+    catch (e) { return []; }
+  }
   function normalizeRow(raw, sourceKey, config) {
     const r = raw.row || raw;
     if (sourceKey === "sharechat") {
@@ -1105,7 +1111,7 @@
         sourceUrl: "https://huggingface.co/datasets/sharechat-corpus/ShareChat",
         license: "CC BY-NC 4.0",
         licenseUrl: "https://huggingface.co/datasets/sharechat-corpus/ShareChat",
-        messages: text ? [{ role: role === "user" ? "user" : "assistant", content: text, thinking: r.thinking ? String(r.thinking) : "", messageIndex: Number(r.message_index) || 0 }] : []
+        messages: text ? [{ role: role === "user" ? "user" : "assistant", content: text, thinking: r.thinking ? String(r.thinking) : "", messageIndex: Number(r.message_index) || 0, attachments:parseMetadataArray(r.attachments), links:parseMetadataArray(r.links) }] : []
       };
     }
     const srcMeta = Array.isArray(r.sources) ? (r.sources[0] || {}) : {};
@@ -1123,6 +1129,8 @@
       role: String(message.role || message.from || "assistant").toLowerCase(),
       content: String(message.content != null ? message.content : (message.value != null ? message.value : (message.text != null ? message.text : ""))),
       thinking: message.thinking ? String(message.thinking) : "",
+      attachments:parseMetadataArray(message.attachments),
+      links:parseMetadataArray(message.links),
       messageIndex: Number(message.message_index != null ? message.message_index : (message.messageIndex != null ? message.messageIndex : (message.turn != null ? message.turn : index))) || index
     })).filter(message => message.content);
     if (!msgs.length && sourceKey === "sharechat_open" && (r.plain_text || r.text)) {
@@ -1130,6 +1138,8 @@
         role: String(r.role || "assistant").toLowerCase(),
         content: String(r.plain_text || r.text),
         thinking: String(r.thinking || r.analysis || ""),
+        attachments:parseMetadataArray(r.attachments),
+        links:parseMetadataArray(r.links),
         messageIndex: Number(r.message_index != null ? r.message_index : (r.turn || 0)) || 0
       });
     }
@@ -1689,6 +1699,8 @@
             role:String(message.role || "assistant").toLowerCase() === "user" ? "user" : "assistant",
             content:String(message.plain_text || ""),
             thinking:message.thinking ? String(message.thinking) : "",
+            attachments:parseMetadataArray(message.attachments),
+            links:parseMetadataArray(message.links),
             messageIndex:Number(message.message_index) || 0
           }))
           .filter(message => message.content);
@@ -2151,10 +2163,29 @@
     const filePattern = /\b([a-zA-Z0-9_.() -]{1,100}\.(?:zip|7z|rar|png|jpe?g|webp|gif|pdf|docx?|xlsx?|pptx?|mp4|mp3))\b/gi;
     (chat.messages || []).forEach(message => {
       const narrative = String(message.content || "").replace(/\x60{3}[\s\S]*?\x60{3}/g, " ");
+      parseMetadataArray(message.attachments).forEach(file => { const name = String(file.displayFilename || file.filename || file.name || ""); if (name) names.add(name); });
       let match;
       while ((match = filePattern.exec(narrative)) !== null) names.add(match[1].trim());
     });
     return Array.from(names);
+  }
+  function renderMessageArtifactMetadata(container, message) {
+    const files = parseMetadataArray(message.attachments);
+    if (!files.length) return;
+    const panel = document.createElement("div");
+    panel.className = "binary-note";
+    const heading = document.createElement("div");
+    heading.textContent = "مرفقات مسجلة في بيانات المصدر";
+    panel.appendChild(heading);
+    files.forEach(file => {
+      const item = document.createElement("div");
+      item.className = "artifact-row";
+      const name = String(file.displayFilename || file.filename || file.name || ("ملف " + (file.file_extension || "")));
+      const size = Number(file.contentLength || file.size || 0);
+      item.textContent = name + (size > 0 ? " · " + (size < 1048576 ? Math.round(size / 1024) + " KB" : (size / 1048576).toFixed(1) + " MB") : "") + " — الملف الثنائي غير متاح للتنزيل من السجل النصي";
+      panel.appendChild(item);
+    });
+    container.appendChild(panel);
   }
   function renderThread() {
     const wrap = document.getElementById("threadContainer");
@@ -2230,6 +2261,7 @@
         userBubble.className = "user-msg";
         userBubble.textContent = renderedText;
         userWrap.appendChild(userBubble);
+        renderMessageArtifactMetadata(userWrap, message);
         if (renderedText.length > 650) {
           userBubble.classList.add("collapsed");
           const expand = document.createElement("button");
@@ -2271,6 +2303,7 @@
         body.className = "ai-body";
         renderRichContent(body, renderedText);
         assistant.appendChild(body);
+        renderMessageArtifactMetadata(assistant, message);
 
         const actions = document.createElement("div");
         actions.className = "msg-actions";
