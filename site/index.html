@@ -1,10 +1,11 @@
+```html
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="أرشيف المحادثات المفتوحة — قارئ عربي هادئ لمحادثات الذكاء الاصطناعي العامة من ChatGPT وClaude وGemini وGrok وDeepSeek.">
+<meta name="description" content="أرشيف المحادثات المفتوحة — قارئ عربي هادئ لمحادثات الذكاء الاصطناعي العامة من ChatGPT وClaude وGemini وGrok وDeepSeek وKimi وQwen وCopilot وManus وPerplexity.">
 <title>أرشيف المحادثات المفتوحة</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="robots" content="index,follow">
@@ -28,12 +29,12 @@
     --code-head: #eef2f6;
     --code-text: #1e293b;
     --shadow-sm: 0 1px 2px rgba(15,23,42,.04);
-    --shadow-md: 0 8px 28px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.04);
+    --shadow-md: 0 10px 30px rgba(15,23,42,.12), 0 2px 6px rgba(15,23,42,.05);
     --font-size: 15.5px;
     --line-h: 1.78;
     --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Cairo", Tahoma, Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    --sidebar-w: 312px;
+    --sidebar-w: 316px;
   }
 
   [data-theme="dark"] {
@@ -50,7 +51,7 @@
     --code-head: #161b22;
     --code-text: #e6edf3;
     --shadow-sm: 0 1px 2px rgba(0,0,0,.25);
-    --shadow-md: 0 12px 32px rgba(0,0,0,.45);
+    --shadow-md: 0 14px 34px rgba(0,0,0,.48);
   }
 
   /* Authentic Per-Model Skins */
@@ -72,6 +73,18 @@
   body[data-model="perplexity"] { --bg:#FCFCF9; --surface:#FCFCF9; --surface-2:#F1F3EE; --user-bg:#F1F3EE; --border:#E2E5DD; --accent:#20808D; --code-bg:#FFFFFF; --code-head:#F3F5F0; }
   body[data-model="perplexity"][data-theme="dark"] { --bg:#191A1A; --surface:#191A1A; --surface-2:#232525; --user-bg:#232525; --border:#2F3333; --accent:#2FB4C4; --code-bg:#121313; --code-head:#222424; }
 
+  body[data-model="kimi"] { --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F2F4F8; --user-bg:#EFF2F9; --border:#E2E6EF; --accent:#111827; --code-bg:#F7F9FC; --code-head:#ECEFF5; }
+  body[data-model="kimi"][data-theme="dark"] { --bg:#121316; --surface:#121316; --surface-2:#1C1E24; --user-bg:#22252C; --border:#2B2E36; --accent:#60A5FA; --code-bg:#0E0F12; --code-head:#1A1C22; }
+
+  body[data-model="qwen"] { --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F4F2FF; --user-bg:#F1EEFF; --border:#E4DFFA; --accent:#615CED; --code-bg:#F9F8FF; --code-head:#EFEBFD; }
+  body[data-model="qwen"][data-theme="dark"] { --bg:#13121B; --surface:#13121B; --surface-2:#1E1C2A; --user-bg:#252236; --border:#302C45; --accent:#8E88FF; --code-bg:#0F0E16; --code-head:#1C1A29; }
+
+  body[data-model="copilot"] { --bg:#FAFCFF; --surface:#FFFFFF; --surface-2:#EFF4FC; --user-bg:#EAF2FF; --border:#DCE5F5; --accent:#0F6CBD; --code-bg:#F6F9FE; --code-head:#EBF1FA; }
+  body[data-model="copilot"][data-theme="dark"] { --bg:#111419; --surface:#111419; --surface-2:#1B212A; --user-bg:#202938; --border:#2A3444; --accent:#4DA3FF; --code-bg:#0D1015; --code-head:#181E27; }
+
+  body[data-model="manus"] { --bg:#FCFCFB; --surface:#FFFFFF; --surface-2:#F3F2EE; --user-bg:#F2F0EA; --border:#E5E2D9; --accent:#2D2B27; --code-bg:#FAF9F6; --code-head:#EFECE5; }
+  body[data-model="manus"][data-theme="dark"] { --bg:#161614; --surface:#161614; --surface-2:#22221E; --user-bg:#282823; --border:#35352E; --accent:#E5E2D9; --code-bg:#11110F; --code-head:#1F1F1B; }
+
   * { box-sizing: border-box; }
   html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:var(--font-sans); font-size:var(--font-size); line-height:var(--line-h); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
   button, input, select { font-family: inherit; }
@@ -83,7 +96,7 @@
   .logo-svg { width:22px; height:22px; display:block; flex-shrink:0; }
   .logo-lg { width:34px; height:34px; }
 
-  /* Minimal Topbar (Zero text truncation on mobile!) */
+  /* Minimal Topbar */
   .topbar {
     position: sticky; top:0; z-index:40; height:56px; padding:0 10px;
     display:flex; align-items:center; justify-content:space-between; gap:6px;
@@ -106,39 +119,68 @@
   }
   .brand-home { display:flex; align-items:center; gap:8px; font-size:15.5px; font-weight:800; color:var(--text); }
 
-  /* Home View (Clean, calm, icon-first!) */
-  .home-wrap { max-width:960px; margin:0 auto; padding:18px 14px 64px; }
-  .home-title { margin:6px 0 14px; font-size:21px; font-weight:800; letter-spacing:-0.01em; text-align:center; }
+  /* Home View (Pure, calm, NO default chat feed!) */
+  .home-wrap { max-width:960px; margin:0 auto; padding:22px 14px 72px; }
+  .home-title { margin:4px 0 18px; font-size:21px; font-weight:800; letter-spacing:-0.01em; text-align:center; }
 
+  .search-area { max-width:640px; margin:0 auto 22px; position:relative; }
   .search-wrap {
-    max-width:600px; margin:0 auto 14px; display:flex; align-items:center; gap:8px;
-    height:46px; padding:0 14px; border-radius:999px; border:1px solid var(--border);
+    display:flex; align-items:center; gap:6px;
+    height:48px; padding:0 8px 0 6px; padding-inline-start:12px; padding-inline-end:6px;
+    border-radius:999px; border:1px solid var(--border);
     background:var(--surface); box-shadow:var(--shadow-sm);
   }
-  .search-wrap input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--text); font-size:14px; }
+  .search-wrap:focus-within { border-color:var(--text-3); }
+  .search-wrap input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--text); font-size:14.5px; }
+  .search-clear { width:30px; height:30px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; color:var(--text-3); font-size:13px; }
+  .search-clear:hover { background:var(--surface-2); color:var(--text); }
+  .search-filter-btn { width:34px; height:34px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; color:var(--text-2); position:relative; }
+  .search-filter-btn:hover, .search-filter-btn.active { background:var(--surface-2); color:var(--text); }
+  .search-filter-dot { position:absolute; top:6px; left:6px; width:7px; height:7px; border-radius:50%; background:#2563eb; }
   .search-go {
-    height:32px; padding:0 14px; border-radius:999px; background:var(--text); color:var(--bg);
+    height:34px; padding:0 15px; border-radius:999px; background:var(--text); color:var(--bg);
     font-size:13px; font-weight:700; flex-shrink:0;
   }
 
+  /* Filter Popover */
+  .filter-popover {
+    position:absolute; top:54px; left:0; width:min(320px, 92vw);
+    background:var(--surface); border:1px solid var(--border); border-radius:18px;
+    box-shadow:var(--shadow-md); padding:14px; z-index:65;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .fp-row { display:flex; flex-direction:column; gap:6px; }
+  .fp-row label { font-size:12px; font-weight:700; color:var(--text-3); }
+  .fp-select {
+    height:36px; border-radius:10px; border:1px solid var(--border);
+    background:var(--surface-2); color:var(--text); font-size:13px; padding:0 10px; outline:0;
+  }
+  .fp-toggles { display:flex; flex-wrap:wrap; gap:6px; }
+  .pill {
+    height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text-2); font-size:12.5px; font-weight:600;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .pill.active { background:var(--text); color:var(--bg); border-color:var(--text); }
+
   .section-head {
     display:flex; align-items:center; justify-content:space-between; gap:8px;
-    font-size:12.5px; font-weight:700; color:var(--text-3); margin:20px 2px 10px;
+    font-size:12.5px; font-weight:700; color:var(--text-3); margin:24px 2px 10px;
   }
 
-  /* Compact 2-col Mobile Model Grid (3-col tablet, 6-col desktop!) */
+  /* Model Grid: 2-col mobile, 4-col tablet, 5-col desktop */
   .model-grid {
     display:grid;
     grid-template-columns:repeat(2, minmax(0, 1fr));
     gap:10px;
   }
-  @media (min-width: 560px) { .model-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; } }
-  @media (min-width: 900px) { .model-grid { grid-template-columns:repeat(6, minmax(0, 1fr)); } }
+  @media (min-width: 560px) { .model-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; } }
+  @media (min-width: 900px) { .model-grid { grid-template-columns:repeat(5, minmax(0, 1fr)); } }
 
   .model-tile {
     background:var(--surface); border:1px solid var(--border); border-radius:18px;
     padding:16px 10px 14px; display:flex; flex-direction:column; align-items:center;
-    justify-content:center; gap:10px; box-shadow:var(--shadow-sm);
+    justify-content:center; gap:9px; box-shadow:var(--shadow-sm);
     transition:transform .14s ease, border-color .15s ease, box-shadow .15s ease;
   }
   .model-tile:hover { transform:translateY(-2px); border-color:var(--tile-accent, var(--text-3)); box-shadow:var(--shadow-md); }
@@ -146,7 +188,7 @@
     width:52px; height:52px; border-radius:16px; background:var(--tile-bg, var(--surface-2));
     display:flex; align-items:center; justify-content:center;
   }
-  .model-tile-name { font-size:14px; font-weight:700; color:var(--text); }
+  .model-tile-name { font-size:13.5px; font-weight:700; color:var(--text); }
 
   /* Horizontal Resume Strip */
   .resume-strip { display:flex; gap:10px; overflow-x:auto; padding:2px 0 6px; scrollbar-width:none; }
@@ -159,20 +201,10 @@
   .resume-title { font-size:13px; font-weight:700; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; direction:auto; }
   .resume-meta { font-size:11.5px; color:var(--text-3); display:flex; align-items:center; gap:6px; }
 
-  /* Filter Pills */
-  .filter-pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
-  .pill {
-    height:32px; padding:0 12px; border-radius:999px; border:1px solid var(--border);
-    background:var(--surface); color:var(--text-2); font-size:12.5px; font-weight:600;
-    display:inline-flex; align-items:center; gap:5px;
-  }
-  .pill.active { background:var(--text); color:var(--bg); border-color:var(--text); }
-  .pill-select {
-    height:32px; padding:0 10px; border-radius:999px; border:1px solid var(--border);
-    background:var(--surface); color:var(--text-2); font-size:12.5px; font-weight:600; outline:0;
-  }
-
-  /* Clean Feed Cards */
+  /* Search / Favorites Results Grid */
+  .results-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+  .results-title { font-size:14px; font-weight:700; color:var(--text); }
+  .results-meta { font-size:12px; color:var(--text-3); }
   .chat-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:10px; }
   .chat-card {
     background:var(--surface); border:1px solid var(--border); border-radius:16px;
@@ -186,8 +218,9 @@
   .chat-card-desc { font-size:12.5px; color:var(--text-2); line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; direction:auto; text-align:start; }
   .chat-card-foot { display:flex; align-items:center; justify-content:space-between; font-size:11.5px; color:var(--text-3); margin-top:auto; padding-top:4px; }
   .chip { padding:2px 8px; border-radius:999px; background:var(--surface-2); color:var(--text-2); font-size:11px; font-weight:600; white-space:nowrap; }
+  mark.hl { background:rgba(250, 204, 21, .35); color:inherit; border-radius:3px; padding:0 2px; }
 
-  /* Popover Menus (Export/Copy bubble + Settings bubble) */
+  /* Popover Menus */
   .popover {
     position:absolute; top:48px; left:6px; min-width:215px;
     background:var(--surface); border:1px solid var(--border); border-radius:16px;
@@ -203,20 +236,42 @@
   .pop-sep { height:1px; background:var(--border); margin:4px 6px; }
   .pop-label { font-size:11.5px; font-weight:700; color:var(--text-3); padding:6px 12px 2px; }
 
-  /* Settings Sheet / Modal */
-  .sheet-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:80; }
+  /* Sheets / Modals (Settings + Chat Edit Action Sheet) */
+  .sheet-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.38); z-index:85; }
   .settings-sheet {
     position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
-    width:min(360px, 92vw); background:var(--surface); border:1px solid var(--border);
+    width:min(365px, 92vw); background:var(--surface); border:1px solid var(--border);
     border-radius:20px; padding:18px; z-index:95; box-shadow:var(--shadow-md);
-    display:flex; flex-direction:column; gap:16px;
+    display:flex; flex-direction:column; gap:15px;
   }
-  .sheet-head { display:flex; align-items:center; justify-content:space-between; font-size:16px; font-weight:800; }
+  .sheet-head { display:flex; align-items:center; justify-content:space-between; font-size:15.5px; font-weight:800; }
   .setting-row { display:flex; flex-direction:column; gap:7px; }
-  .setting-row label { font-size:12.5px; font-weight:700; color:var(--text-3); }
+  .setting-row label { font-size:12px; font-weight:700; color:var(--text-3); }
   .seg { display:inline-flex; background:var(--surface-2); padding:3px; border-radius:10px; gap:2px; width:fit-content; }
   .seg button { padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; color:var(--text-2); }
   .seg button.active { background:var(--surface); color:var(--text); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+
+  .edit-input {
+    width:100%; height:40px; border-radius:11px; border:1px solid var(--border);
+    background:var(--surface-2); color:var(--text); font-size:13.5px; padding:0 12px; outline:0;
+  }
+  .edit-input:focus { border-color:var(--accent); }
+  .color-row { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+  .color-dot {
+    width:28px; height:28px; border-radius:50%; border:2px solid transparent;
+    display:inline-flex; align-items:center; justify-content:center; font-size:12px; color:#fff;
+  }
+  .color-dot.none { background:var(--surface-2); border:1.5px dashed var(--text-3); color:var(--text-3); }
+  .color-dot.active { transform:scale(1.12); box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+  .sheet-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:4px; }
+  .btn-primary {
+    height:36px; padding:0 16px; border-radius:10px; background:var(--text); color:var(--bg);
+    font-size:13px; font-weight:700;
+  }
+  .btn-ghost {
+    height:36px; padding:0 14px; border-radius:10px; background:var(--surface-2); color:var(--text-2);
+    font-size:13px; font-weight:600;
+  }
 
   /* Model Dedicated Reader View */
   .reader-shell { min-height:100vh; display:flex; flex-direction:column; }
@@ -236,25 +291,37 @@
   }
   .drawer-search { padding:10px 12px; border-bottom:1px solid var(--border); display:flex; gap:6px; }
   .drawer-search input { flex:1; min-width:0; height:36px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:13px; outline:0; }
-  .drawer-list { flex:1; overflow-y:auto; padding:8px 10px 16px; }
+
+  /* Infinite Scroll Sidebar List (NO pagination buttons!) */
+  .drawer-list { flex:1; overflow-y:auto; padding:8px 10px 24px; -webkit-overflow-scrolling:touch; }
   .drawer-sec-lbl { font-size:11.5px; font-weight:700; color:var(--text-3); padding:10px 8px 4px; display:flex; align-items:center; gap:5px; }
   .drawer-row {
-    display:flex; align-items:stretch; border-radius:10px; margin-bottom:2px;
-    transition:background .12s;
+    display:flex; align-items:stretch; border-radius:11px; margin-bottom:3px;
+    border-inline-start:3px solid transparent;
+    transition:background .12s; user-select:none; -webkit-user-select:none;
   }
   .drawer-row:hover { background:var(--surface-2); }
-  .drawer-row.active { background:var(--surface-2); box-shadow:inset -3px 0 0 var(--accent); }
+  .drawer-row.active { background:var(--surface-2); border-inline-start-color:var(--row-color, var(--accent)); }
+  .drawer-row.has-color:not(.active) { border-inline-start-color:var(--row-color); }
   .drawer-item { flex:1; min-width:0; text-align:right; padding:9px 10px; display:flex; flex-direction:column; gap:2px; }
   .drawer-item-title { font-size:13px; font-weight:600; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; direction:auto; text-align:start; }
-  .drawer-item-sub { font-size:11px; color:var(--text-3); }
-  .pin-btn { width:34px; display:inline-flex; align-items:center; justify-content:center; color:var(--text-3); flex-shrink:0; border-radius:8px; }
-  .pin-btn:hover { color:var(--text); }
-  .pin-btn.pinned { color:var(--accent); }
-  .drawer-pager { padding:10px 12px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--text-3); }
+  .drawer-item-sub { font-size:11px; color:var(--text-3); display:flex; align-items:center; gap:5px; }
+  .pin-mark { width:11px; height:11px; color:var(--accent); display:inline-flex; flex-shrink:0; }
+  .edit-row-btn {
+    width:32px; display:inline-flex; align-items:center; justify-content:center;
+    color:var(--text-3); flex-shrink:0; border-radius:8px; opacity:0.65;
+  }
+  .drawer-row:hover .edit-row-btn, .edit-row-btn:focus { opacity:1; color:var(--text); }
+  .scroll-sentinel { padding:14px 8px; text-align:center; font-size:12px; color:var(--text-3); }
+  .load-more-btn {
+    padding:7px 14px; border-radius:999px; border:1px solid var(--border);
+    background:var(--surface-2); color:var(--text-2); font-size:12px; font-weight:600;
+  }
 
-  /* Thread Area (Pure, airy, screenshot-faithful!) */
+  /* Thread Area */
   .thread-wrap { width:100%; max-width:760px; margin:0 auto; padding:22px 16px 76px; display:flex; flex-direction:column; gap:20px; }
-  .thread-head { padding-bottom:12px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:6px; }
+  .thread-head { padding-bottom:12px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:6px; border-inline-start:3px solid transparent; }
+  .thread-head.has-color { padding-inline-start:12px; }
   .thread-title { margin:0; font-size:19px; line-height:1.45; font-weight:700; word-break:break-word; direction:auto; text-align:start; }
   .thread-sub { display:flex; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--text-3); align-items:center; }
 
@@ -328,7 +395,7 @@
 
   .loader { display:inline-block; width:16px; height:16px; border:2px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite; vertical-align:middle; }
   @keyframes spin { to { transform:rotate(360deg); } }
-  .empty-state { padding:38px 16px; text-align:center; color:var(--text-3); font-size:13.5px; line-height:1.7; }
+  .empty-state { padding:34px 16px; text-align:center; color:var(--text-3); font-size:13.5px; line-height:1.7; }
 
   .toast {
     position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(16px);
@@ -367,39 +434,59 @@
   </header>
 
   <main class="home-wrap">
-    <h1 class="home-title">اختر نموذجاً للبدء بالقراءة</h1>
+    <h1 id="homeTitle" class="home-title">اختر نموذجاً للبدء بالقراءة</h1>
 
-    <div class="search-wrap">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--text-3)">
-        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
-      </svg>
-      <input id="homeSearch" type="search" placeholder="ابحث في المحادثات…">
-      <button id="homeSearchBtn" class="search-go" type="button">بحث</button>
+    <div class="search-area">
+      <div class="search-wrap">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--text-3)">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+        </svg>
+        <input id="homeSearch" type="search" placeholder="ابحث في جميع النماذج…">
+        <button id="searchClearBtn" class="search-clear hidden" type="button" title="مسح البحث" aria-label="مسح">✕</button>
+        <button id="searchFilterBtn" class="search-filter-btn" type="button" title="خيارات الفلترة" aria-label="فلترة"></button>
+        <button id="homeSearchBtn" class="search-go" type="button">بحث</button>
+      </div>
+
+      <!-- Search Filter Popover -->
+      <div id="filterPopover" class="filter-popover hidden" role="dialog" aria-label="خيارات البحث">
+        <div class="fp-row">
+          <label>نطاق البحث (النموذج)</label>
+          <select id="filterModel" class="fp-select">
+            <option value="all">كل النماذج</option>
+          </select>
+        </div>
+        <div class="fp-row">
+          <label>اللغة</label>
+          <select id="filterLang" class="fp-select">
+            <option value="all">كل اللغات</option>
+            <option value="ar">العربية</option>
+            <option value="en">الإنجليزية</option>
+          </select>
+        </div>
+        <div class="fp-toggles">
+          <button id="filterNoShort" class="pill active" type="button">بدون القصيرة</button>
+          <button id="filterCodeOnly" class="pill" type="button">كود فقط</button>
+        </div>
+      </div>
     </div>
 
-    <div id="modelGrid" class="model-grid"></div>
-
-    <div id="resumeSection" class="hidden">
-      <div class="section-head"><span>تابع القراءة</span></div>
-      <div id="resumeStrip" class="resume-strip"></div>
+    <!-- Clean Model Icon Grid (visible when NOT searching) -->
+    <div id="homeModelsSection">
+      <div id="modelGrid" class="model-grid"></div>
+      <div id="resumeSection" class="hidden">
+        <div class="section-head"><span>تابع القراءة</span></div>
+        <div id="resumeStrip" class="resume-strip"></div>
+      </div>
     </div>
 
-    <div class="section-head">
-      <span id="homeListTitle">محادثات مختارة</span>
-      <span id="homeListCount"></span>
+    <!-- Search / Favorites Results (ONLY shown when user searches or opens Favorites!) -->
+    <div id="homeResultsSection" class="hidden">
+      <div class="results-bar">
+        <span id="homeListTitle" class="results-title">نتائج البحث</span>
+        <span id="homeListCount" class="results-meta"></span>
+      </div>
+      <div id="homeChatGrid" class="chat-grid"></div>
     </div>
-
-    <div class="filter-pills">
-      <button id="filterNoShort" class="pill active" type="button">بدون القصيرة</button>
-      <button id="filterCodeOnly" class="pill" type="button">كود فقط</button>
-      <select id="filterLang" class="pill-select" aria-label="اللغة">
-        <option value="all">كل اللغات</option>
-        <option value="ar">العربية</option>
-        <option value="en">الإنجليزية</option>
-      </select>
-    </div>
-
-    <div id="homeChatGrid" class="chat-grid"></div>
   </main>
 </div>
 
@@ -454,11 +541,6 @@
         </button>
       </div>
       <div id="drawerList" class="drawer-list"></div>
-      <div class="drawer-pager">
-        <button id="prevPageBtn" class="pill" type="button" disabled>السابق</button>
-        <span id="pageInfo">—</span>
-        <button id="nextPageBtn" class="pill" type="button" disabled>التالي</button>
-      </div>
     </aside>
 
     <main id="threadContainer" class="thread-wrap"></main>
@@ -496,6 +578,28 @@
   </div>
 </div>
 
+<!-- CHAT EDIT / PIN / COLOR / RENAME SHEET (Long-press or Pencil Icon!) -->
+<div id="chatEditBackdrop" class="sheet-backdrop hidden"></div>
+<div id="chatEditSheet" class="settings-sheet hidden" role="dialog" aria-modal="true" aria-label="تخصيص المحادثة">
+  <div class="sheet-head">
+    <span>تخصيص المحادثة</span>
+    <button id="chatEditCloseBtn" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="setting-row">
+    <label>إعادة التسمية</label>
+    <input id="chatRenameInput" class="edit-input" type="text" placeholder="عنوان مخصص للمحادثة…">
+  </div>
+  <div class="setting-row">
+    <label>لون التمييز</label>
+    <div id="chatColorRow" class="color-row"></div>
+  </div>
+  <button id="chatPinActionBtn" class="pop-item" type="button" style="background:var(--surface-2); justify-content:center;"></button>
+  <div class="sheet-actions">
+    <button id="chatEditResetBtn" class="btn-ghost" type="button">إعادة تعيين</button>
+    <button id="chatEditSaveBtn" class="btn-primary" type="button">حفظ</button>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -509,13 +613,27 @@
     sharechat: "ShareChat v2"
   };
 
+  /* 10 Real Models — 8 live directly from ShareChat v2 (HTTP 200!) + verified fallbacks */
   const MODELS = [
     { id:"chatgpt", name:"ChatGPT", color:"#10A37F", bg:"rgba(16,163,127,.10)", appUrl:"https://chatgpt.com/", scConfig:"chatgpt", fallbackSource:"wildchat", fallbackQuery:"" },
-    { id:"claude", name:"Claude", color:"#D97757", bg:"rgba(217,119,87,.12)", appUrl:"https://claude.ai/", scConfig:"claude", fallbackSource:"tca004", fallbackQuery:"Claude" },
+    { id:"claude", name:"Claude", color:"#D97757", bg:"rgba(217,119,87,.12)", appUrl:"https://claude.ai/", scConfig:"claude", fallbackSource:"tca004", fallbackQuery:"" },
     { id:"gemini", name:"Gemini", color:"#1A73E8", bg:"rgba(26,115,232,.10)", appUrl:"https://gemini.google.com/", scConfig:"gemini", fallbackSource:"tca004", fallbackQuery:"Gemini" },
-    { id:"grok", name:"Grok", color:"#111827", bg:"rgba(17,24,39,.08)", appUrl:"https://grok.com/", scConfig:"grok", fallbackSource:"tca004", fallbackQuery:"Grok" },
+    { id:"grok", name:"Grok", color:"#111827", bg:"rgba(17,24,39,.08)", appUrl:"https://grok.com/", scConfig:"grok_in_x", fallbackSource:"tca004", fallbackQuery:"Grok" },
     { id:"deepseek", name:"DeepSeek", color:"#4D6BFE", bg:"rgba(77,107,254,.10)", appUrl:"https://chat.deepseek.com/", scConfig:"deepseek", fallbackSource:"tca004", fallbackQuery:"DeepSeek" },
-    { id:"perplexity", name:"Perplexity", color:"#20808D", bg:"rgba(32,128,141,.10)", appUrl:"https://www.perplexity.ai/", scConfig:"perplexity", fallbackSource:"tca004", fallbackQuery:"Perplexity" }
+    { id:"perplexity", name:"Perplexity", color:"#20808D", bg:"rgba(32,128,141,.10)", appUrl:"https://www.perplexity.ai/", scConfig:"perplexity", fallbackSource:"tca004", fallbackQuery:"Perplexity" },
+    { id:"kimi", name:"Kimi", color:"#111827", bg:"rgba(17,24,39,.08)", appUrl:"https://kimi.moonshot.cn/", scConfig:"kimi", fallbackSource:"tca004", fallbackQuery:"Kimi" },
+    { id:"qwen", name:"Qwen", color:"#615CED", bg:"rgba(97,92,237,.11)", appUrl:"https://chat.qwen.ai/", scConfig:"qwen", fallbackSource:"tca004", fallbackQuery:"Qwen" },
+    { id:"copilot", name:"Copilot", color:"#0F6CBD", bg:"rgba(15,108,189,.10)", appUrl:"https://copilot.microsoft.com/", scConfig:"copilot", fallbackSource:"tca004", fallbackQuery:"Copilot" },
+    { id:"manus", name:"Manus", color:"#2D2B27", bg:"rgba(45,43,39,.09)", appUrl:"https://manus.im/", scConfig:"manus", fallbackSource:"tca004", fallbackQuery:"Manus" }
+  ];
+
+  const LABEL_COLORS = [
+    { val:"", name:"بدون" },
+    { val:"#10B981", name:"أخضر" },
+    { val:"#3B82F6", name:"أزرق" },
+    { val:"#F59E0B", name:"برتقالي" },
+    { val:"#8B5CF6", name:"بنفسجي" },
+    { val:"#EC4899", name:"وردي" }
   ];
 
   const LANG_EXT = { python:"py", py:"py", javascript:"js", js:"js", typescript:"ts", ts:"ts", html:"html", css:"css", json:"json", bash:"sh", sh:"sh", shell:"sh", sql:"sql", java:"java", kotlin:"kt", cpp:"cpp", c:"c", go:"go", rust:"rs", php:"php", yaml:"yml", yml:"yml", markdown:"md", md:"md", xml:"xml" };
@@ -533,18 +651,11 @@
       return n;
     }
     if (id === "chatgpt") {
-      svg.setAttribute("fill", "currentColor");
-      svg.style.color = "#10A37F";
+      svg.setAttribute("fill", "#10A37F");
       svg.appendChild(el("path", { d:"M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 10.67.5a6.05 6.05 0 0 0-5.77 4.18 5.99 5.99 0 0 0-4 2.9 6.06 6.06 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.05 6.05 0 0 0 5.77-4.2 5.99 5.99 0 0 0 4-2.9 6.05 6.05 0 0 0-.75-7.08zm-9.02 12.6a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .4-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.5 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06l-4.83 2.79a4.5 4.5 0 0 1-6.14-1.64zM2.34 7.9a4.48 4.48 0 0 1 2.36-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.08-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08L8.7 5.46a.8.8 0 0 0-.39.68v6.72zm1.1-2.36l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z" }));
     } else if (id === "claude") {
       svg.setAttribute("fill", "#D97757");
-      const pts = [
-        [11.2,1.8,1.6,8.4,0],[11.2,3.4,1.6,6.8,30],[11.2,2.0,1.6,8.2,60],[11.2,3.6,1.6,6.6,90],
-        [11.2,2.1,1.6,8.1,120],[11.2,3.4,1.6,6.8,150],[11.2,1.8,1.6,8.4,180],[11.2,3.6,1.6,6.6,210],
-        [11.2,2.2,1.6,8.0,240],[11.2,3.2,1.6,7.0,270],[11.2,2.0,1.6,8.2,300],[11.2,3.5,1.6,6.7,330]
-      ];
-      pts.forEach(p => svg.appendChild(el("rect", { x:p[0], y:p[1], width:p[2], height:p[3], rx:".8", transform:"rotate(" + p[4] + " 12 12)" })));
-      svg.appendChild(el("circle", { cx:"12", cy:"12", r:"2.5" }));
+      svg.appendChild(el("path", { d:"M4.7 15.8l4.9-2.8.1-.3-.1-.2h-.4l-1.3-.1-3.3-.1-1.3-.2-1-.6.1-.8.9-.6 1.3.1 2.9.2 2.1.1h.3l-.1-.2-.5-.5L8 8.2 6.5 6.8l-1-1-.3-.6.1-.8.7-.6.8.1.9.7 2.2 2.2 1.1 1.4.2.3.2-.1V8l-.1-2.5L11 3.7l.1-1 .7-.6.8.2.6.8-.1 1.1-.3 2.7-.2 1.5v.3h.2l.5-.5 2-2.2.9-1 1-.6.8.4.4.8-.5.9-1.1 1.2-2 2.1-.6.7v.2h.3l2.6-.5 1.9-.3 1.1.3.2.8-.6.8-1.2.3-2.5.4-1.8.2h-.3l.1.2.6.3 2.5 1.1 1.5.7.6.8-.3.9-.9.2-1.1-.5-2.2-1.1-1.8-1-.3-.1-.1.1.4.9 1.5 2.5.7 1.1-.1.9-.8.4-.9-.4-.7-1-1.5-2.5-.6-1.1h-.2l-.1.2-.2 2.4-.2 1.8-.3 1.1-.8.5-.8-.4-.4-.9.2-1.2.5-2.5.3-1.7v-.3h-.2l-.5.6-1.7 2.3-1 1.2-.9.6-.9-.3-.4-.8.5-.9 1.1-1.2 1.9-2.2.5-.6-.1-.2h-.2l-2.3 1.5-2 1.2-1.1.3-.8-.5z" }));
     } else if (id === "gemini") {
       const defs = el("defs", {});
       const gid = "gm_" + Math.random().toString(36).slice(2, 8);
@@ -558,20 +669,49 @@
     } else if (id === "grok") {
       svg.setAttribute("fill", "none");
       svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "2.15");
+      svg.setAttribute("stroke-width", "2.2");
       svg.setAttribute("stroke-linecap", "round");
-      svg.appendChild(el("path", { d:"M18.3 6.8A8 8 0 1 0 19.6 14.5" }));
-      svg.appendChild(el("path", { d:"M6.2 19.8L19.8 4.2" }));
+      svg.appendChild(el("path", { d:"M18.6 6.4A8.1 8.1 0 1 0 19.7 14.8" }));
+      svg.appendChild(el("path", { d:"M4.8 20.6L20.4 3.4" }));
     } else if (id === "deepseek") {
       svg.setAttribute("fill", "#4D6BFE");
-      svg.appendChild(el("path", { d:"M22.2 10.3c-.4-.3-1 .1-1.6.5-.9.6-1.9.8-2.9.4-.9-2.7-3.4-4.7-6.6-4.7-4.1 0-7.4 3.2-7.4 7.1 0 3 2 5.4 5 6.3 1.4.4 3 .5 4.6.2 3.1-.6 5.4-2.8 6.4-5.7.9-.3 1.9-.9 2.5-1.9.4-.6.5-1.8 0-2.2z" }));
-      svg.appendChild(el("circle", { cx:"11.6", cy:"13.3", r:"1.1", fill:"#fff" }));
+      svg.appendChild(el("path", { d:"M22.7 7.8c-.3-.2-.6 0-.9.2-.6.5-1.4 1.1-2.2 1-.3 0-.6-.2-.7-.5-.3-.9-.9-1.9-2-2.6-1.4-.9-3.2-1.2-5.1-.8-2.6.5-5 2.1-6.5 4.4-1.4 2.1-1.9 4.5-1.4 6.6.6 2.5 2.4 4.3 4.9 4.9 1.6.4 3.4.3 5.1-.3 2.5-.9 4.5-2.8 5.6-5.2.3-.7.6-1.4.8-2.2.7-.2 1.4-.7 1.9-1.4.6-.9.9-2.2.8-3.4 0-.4-.1-.6-.3-.7zm-9.4 9.7c-1.8.4-3.6-.1-4.9-1.2-.3-.3-.3-.7 0-1 .3-.3.7-.3 1 0 1 .9 2.3 1.2 3.7.9 1.3-.3 2.5-1 3.3-2.1.2-.3.7-.4 1-.1.3.2.4.7.1 1-1 1.4-2.5 2.3-4.2 2.5zm1.4-4.7c-.6 0-1.1-.5-1.1-1.1 0-.6.5-1.1 1.1-1.1.6 0 1.1.5 1.1 1.1 0 .6-.5 1.1-1.1 1.1z" }));
     } else if (id === "perplexity") {
       svg.setAttribute("fill", "none");
       svg.setAttribute("stroke", "#20808D");
       svg.setAttribute("stroke-width", "1.8");
       svg.setAttribute("stroke-linejoin", "round");
       svg.appendChild(el("path", { d:"M12 2.5v19M5.5 7.5L12 12l6.5-4.5M5.5 7.5v9L12 12l6.5 4.5v-9M5.5 3.5L12 8l6.5-4.5" }));
+    } else if (id === "kimi") {
+      svg.setAttribute("fill", "currentColor");
+      svg.appendChild(el("path", { d:"M6 4h3.2v7.2L15.6 4h4l-7.1 7.6L19.9 20h-4.1l-5.6-6.5-1 1.1V20H6V4z" }));
+      svg.appendChild(el("circle", { cx:"19.5", cy:"4.8", r:"2.1", fill:"#2563EB" }));
+    } else if (id === "qwen") {
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "#615CED");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(el("path", { d:"M12 2.6l8 4.6v9.2l-8 4.6-8-4.6V7.2L12 2.6z" }));
+      svg.appendChild(el("path", { d:"M12 7.2l4.2 2.4v4.8L12 16.8l-4.2-2.4V9.6L12 7.2z" }));
+      svg.appendChild(el("path", { d:"M14.5 14.5l4.2 4.2" }));
+    } else if (id === "copilot") {
+      const defs = el("defs", {});
+      const gid = "cp_" + Math.random().toString(36).slice(2, 8);
+      const grad = el("linearGradient", { id:gid, x1:"0%", y1:"0%", x2:"100%", y2:"100%" });
+      grad.appendChild(el("stop", { offset:"0%", "stop-color":"#0F6CBD" }));
+      grad.appendChild(el("stop", { offset:"55%", "stop-color":"#22C55E" }));
+      grad.appendChild(el("stop", { offset:"100%", "stop-color":"#F59E0B" }));
+      defs.appendChild(grad);
+      svg.appendChild(defs);
+      svg.appendChild(el("path", { d:"M19.5 6.8C18.3 4.2 15.8 3 13 3c-2.6 0-4.9 1.4-6 3.7L4.4 13c-1.1 2.4.1 5.2 2.5 6.2 1.2.5 2.6.5 3.8 0l2.8-1.2 2.5-5.6c.7-1.6 2.2-2.5 3.8-2.5.4 0 .7 0 1 .1-.2-1.1-.6-2.2-1.3-3.2z", fill:"url(#" + gid + ")" }));
+      svg.appendChild(el("path", { d:"M17.2 10.6c-1.2-.5-2.6-.5-3.8 0L10.6 11.8l-2.5 5.6c-.7 1.6-2.2 2.5-3.8 2.5-.4 0-.7 0-1-.1.8 1.4 2.3 2.2 4 2.2 2.6 0 4.9-1.4 6-3.7l2.6-6.3c.6-1.4 1.6-2.1 2.8-2.3-.5.2-1 .5-1.5.9z", fill:"#0F6CBD", opacity:"0.88" }));
+    } else if (id === "manus") {
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.appendChild(el("circle", { cx:"12", cy:"12", r:"8.5" }));
+      svg.appendChild(el("path", { d:"M7.5 14.5c1.2-3.5 3-5.5 4.5-5.5s1.8 2.5 2.8 4.5c.8 1.5 1.8 1.8 2.7.5" }));
     } else {
       svg.setAttribute("fill", "none");
       svg.setAttribute("stroke", "currentColor");
@@ -608,26 +748,35 @@
     else if (type === "moon") { a("path", { d:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" }); }
     else if (type === "gear") { a("circle", { cx:"12", cy:"12", r:"3" }); a("path", { d:"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" }); }
     else if (type === "pin") { a("path", { d:"M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6a1 1 0 0 1 1-1h.5V3h-9v2H8a1 1 0 0 1 1 1z" }); }
+    else if (type === "pencil") { a("path", { d:"M12 20h9" }); a("path", { d:"M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" }); }
+    else if (type === "filter") { a("line", { x1:"4", y1:"6", x2:"20", y2:"6" }); a("line", { x1:"7", y1:"12", x2:"17", y2:"12" }); a("line", { x1:"10", y1:"18", x2:"14", y2:"18" }); }
     else if (type === "file") { a("path", { d:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" }); a("path", { d:"M14 2v6h6" }); }
     return svg;
   }
 
-  /* Preferences, Favorites, Pins & History */
-  const STORAGE_KEY = "open_archive_v4";
-  const defaultPrefs = { theme:"light", fontSize:"15.5px", showThinking:true, favorites:[], pins:[], history:[] };
+  /* Preferences, Favorites, Pins, Custom Meta (Rename/Color) & History */
+  const STORAGE_KEY = "open_archive_v5";
+  const defaultPrefs = { theme:"light", fontSize:"15.5px", showThinking:true, favorites:[], pins:[], chatMeta:{}, history:[] };
   let prefs = Object.assign({}, defaultPrefs);
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("open_archive_prefs_v3");
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("open_archive_v4") || localStorage.getItem("open_archive_prefs_v3");
     if (raw) {
       const p = JSON.parse(raw);
       prefs = Object.assign({}, defaultPrefs, p);
       if (!Array.isArray(prefs.favorites)) prefs.favorites = [];
       if (!Array.isArray(prefs.pins)) prefs.pins = [];
       if (!Array.isArray(prefs.history)) prefs.history = [];
+      if (!prefs.chatMeta || typeof prefs.chatMeta !== "object") prefs.chatMeta = {};
     }
   } catch (e) {}
 
   function savePrefs() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs)); } catch (e) {} }
+  function getChatMeta(id) { return prefs.chatMeta[id] || {}; }
+  function displayTitle(chat) {
+    const m = getChatMeta(chat.id);
+    return (m.title && m.title.trim()) ? m.title.trim() : (chat.title || "محادثة");
+  }
+  function chatColor(chat) { return getChatMeta(chat.id).color || ""; }
 
   function applyPrefs() {
     document.documentElement.setAttribute("data-theme", prefs.theme);
@@ -646,10 +795,19 @@
   function populateStaticIcons() {
     document.getElementById("homeFavToggle").appendChild(createIcon("star"));
     document.getElementById("homeSettingsBtn").appendChild(createIcon("gear"));
+    document.getElementById("searchFilterBtn").appendChild(createIcon("filter"));
     document.getElementById("translateBtn").appendChild(createIcon("globe"));
     document.getElementById("readerFavBtn").appendChild(createIcon("star"));
     document.getElementById("exportMenuBtn").appendChild(createIcon("copy"));
     document.getElementById("openInAppBtn").appendChild(createIcon("ext"));
+
+    const fm = document.getElementById("filterModel");
+    MODELS.forEach(m => {
+      const opt = document.createElement("option");
+      opt.value = m.id;
+      opt.textContent = m.name;
+      fm.appendChild(opt);
+    });
 
     function setPop(id, icon, text) {
       const el = document.getElementById(id);
@@ -696,14 +854,9 @@
   function fallbackCopy(text, cb) {
     try {
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      cb();
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy");
+      document.body.removeChild(ta); cb();
     } catch (e) { showToast("تعذّر النسخ"); }
   }
 
@@ -711,17 +864,14 @@
     const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast("تم تنزيل " + filename);
   }
 
   function exportConversationMarkdown(chat) {
-    const lines = ["# " + chat.title, ""];
+    const lines = ["# " + displayTitle(chat), ""];
     (chat.messages || []).forEach(m => {
       const isUser = m.role.includes("user") || m.role === "human" || m.role === "prompter";
       lines.push(isUser ? "### المستخدم" : "### المساعد");
@@ -732,7 +882,7 @@
   }
 
   function exportConversationText(chat) {
-    const lines = [chat.title, ""];
+    const lines = [displayTitle(chat), ""];
     (chat.messages || []).forEach(m => {
       const isUser = m.role.includes("user") || m.role === "human" || m.role === "prompter";
       lines.push((isUser ? "المستخدم: " : "المساعد: ") + (m.content || ""));
@@ -741,7 +891,7 @@
     return lines.join("\n");
   }
 
-  /* Accurate Word-Boundary Topic Detection (no more "hair" -> "AI" bugs!) */
+  /* Accurate Word-Boundary Topic Detection */
   function detectTopic(chat) {
     const text = ((chat.title || "") + " " + ((chat.messages || []).slice(0, 2).map(m => m.content).join(" "))).toLowerCase();
     if (/\b(kotlin|android|flutter|swift|react native|jetpack|apk)\b/.test(text)) return "موبايل";
@@ -764,22 +914,26 @@
   /* State */
   const metaCache = {};
   const workingSC = {};
-  let homeRows = [];
+  let searchResults = [];
+  let activeHomeQuery = "";
   let showOnlyFavs = false;
+  let filterModel = "all";
   let filterNoShort = true;
   let filterCodeOnly = false;
   let filterLang = "all";
+
   let activeModelId = "chatgpt";
-  let activeSource = "wildchat";
-  let activeConfig = "default";
   let activeQuery = "";
-  let currentOffset = 0;
-  const PAGE_SIZE = 20;
+  let nextOffset = 0;
+  let hasMore = true;
+  let isLoadingMore = false;
   let totalRows = 0;
   let readerRows = [];
   let activeChat = null;
   let isTranslated = false;
   const translationCache = {};
+  let editingChat = null;
+  let editingColorDraft = "";
 
   function getFavIds() { return new Set((prefs.favorites || []).map(f => f.id)); }
   function isFav(id) { return getFavIds().has(id); }
@@ -792,7 +946,7 @@
     prefs.favorites = arr;
     savePrefs();
     updateFavUI();
-    if (showOnlyFavs) applyHomeFilters();
+    if (showOnlyFavs) renderHomeResults();
   }
   function updateFavUI() {
     const hf = document.getElementById("homeFavToggle");
@@ -809,6 +963,18 @@
     }
   }
 
+  function updateFilterIndicator() {
+    const btn = document.getElementById("searchFilterBtn");
+    const dirty = filterModel !== "all" || filterLang !== "all" || filterCodeOnly || !filterNoShort;
+    btn.classList.toggle("active", dirty);
+    const oldDot = btn.querySelector(".search-filter-dot");
+    if (dirty && !oldDot) {
+      const d = document.createElement("span");
+      d.className = "search-filter-dot";
+      btn.appendChild(d);
+    } else if (!dirty && oldDot) oldDot.remove();
+  }
+
   function isPinned(id, modelId) {
     return (prefs.pins || []).some(p => p.id === id && p.modelId === modelId);
   }
@@ -817,7 +983,7 @@
     const arr = prefs.pins || [];
     const idx = arr.findIndex(p => p.id === chat.id && p.modelId === modelId);
     if (idx >= 0) { arr.splice(idx, 1); showToast("أُلغي التثبيت"); }
-    else { arr.unshift(Object.assign({}, chat, { modelId: modelId })); if (arr.length > 40) arr.pop(); showToast("تم تثبيت المحادثة"); }
+    else { arr.unshift(Object.assign({}, chat, { modelId: modelId })); if (arr.length > 50) arr.pop(); showToast("تم التثبيت أعلى القائمة"); }
     prefs.pins = arr;
     savePrefs();
     renderDrawerList();
@@ -839,13 +1005,17 @@
     if (t.includes("grok")) return "grok";
     if (t.includes("deepseek")) return "deepseek";
     if (t.includes("perplexity")) return "perplexity";
+    if (t.includes("kimi")) return "kimi";
+    if (t.includes("qwen")) return "qwen";
+    if (t.includes("copilot")) return "copilot";
+    if (t.includes("manus")) return "manus";
     if (t.includes("gpt") || t.includes("chatgpt") || t.includes("wildchat")) return "chatgpt";
     return activeModelId || "chatgpt";
   }
 
   function fetchWithTimeout(url, ms) {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), ms || 10000);
+    const timer = setTimeout(() => ctrl.abort(), ms || 9000);
     return fetch(url, { signal: ctrl.signal }).finally(() => clearTimeout(timer));
   }
 
@@ -897,13 +1067,13 @@
 
   async function getSplits(sourceKey) {
     if (!metaCache[sourceKey]) {
-      metaCache[sourceKey] = fetchWithTimeout(API + "?source=" + encodeURIComponent(sourceKey) + "&op=splits", 8000)
+      metaCache[sourceKey] = fetchWithTimeout(API + "?source=" + encodeURIComponent(sourceKey) + "&op=splits", 7000)
         .then(async r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
     }
     return metaCache[sourceKey];
   }
 
-  async function fetchLive(sourceKey, config, query, offset, length) {
+  async function fetchLive(sourceKey, config, query, offset, length, timeoutMs) {
     const splitsData = await getSplits(sourceKey);
     const splitObj = (splitsData.splits || []).find(s => s.split === "train" && (!config || s.config === config))
       || (splitsData.splits || []).find(s => s.split === "train");
@@ -919,9 +1089,10 @@
     });
     if (query && query.trim().length >= 2) params.set("query", query.trim());
 
-    const res = await fetchWithTimeout(API + "?" + params.toString(), 10000);
+    const res = await fetchWithTimeout(API + "?" + params.toString(), timeoutMs || 8500);
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
+    const rawCount = (data.rows || []).length;
     let items = (data.rows || []).map(x => normalizeRow(x, sourceKey, cfg));
     if (sourceKey === "sharechat") {
       const grouped = new Map();
@@ -932,14 +1103,20 @@
       items = Array.from(grouped.values());
       items.forEach(it => it.messages.sort((a, b) => (a.messageIndex || 0) - (b.messageIndex || 0)));
     }
-    return { items: items, total: Number(data.num_rows_total || splitObj.num_rows || items.length), config: cfg, sourceKey: sourceKey };
+    return {
+      items: items,
+      rawCount: rawCount,
+      total: Number(data.num_rows_total || splitObj.num_rows || 0),
+      config: cfg,
+      sourceKey: sourceKey
+    };
   }
 
-  /* Smart Live Fetch: Tries ShareChat platform first, silently falls back to real working archive if HF returns 501 */
-  async function fetchForModel(modelObj, query, offset, length) {
+  /* Smart Fetch per Model: ShareChat (batch=100 for multi-chat sidebar!) -> instant fallback */
+  async function fetchModelBatch(modelObj, query, offset) {
     if (workingSC[modelObj.id] !== false) {
       try {
-        const res = await fetchLive("sharechat", modelObj.scConfig, query, offset, length);
+        const res = await fetchLive("sharechat", modelObj.scConfig, query, offset, 100, 7500);
         workingSC[modelObj.id] = true;
         return res;
       } catch (e) {
@@ -947,10 +1124,29 @@
       }
     }
     const q = query && query.trim().length >= 2 ? query : (modelObj.fallbackQuery || "");
-    return fetchLive(modelObj.fallbackSource, "default", q, offset, length);
+    try {
+      return await fetchLive(modelObj.fallbackSource, "default", q, offset, 25, 6500);
+    } catch (e) {
+      return await fetchLive(modelObj.fallbackSource, "default", "", offset, 25, 6500);
+    }
   }
 
-  /* Render Home */
+  /* Highlight matched query text safely using DOM text nodes */
+  function appendHighlighted(parent, text, query) {
+    const s = String(text || "");
+    const q = String(query || "").trim();
+    if (!q || q.length < 2) { parent.textContent = s; return; }
+    const idx = s.toLowerCase().indexOf(q.toLowerCase());
+    if (idx < 0) { parent.textContent = s; return; }
+    parent.appendChild(document.createTextNode(s.slice(0, idx)));
+    const mk = document.createElement("mark");
+    mk.className = "hl";
+    mk.textContent = s.slice(idx, idx + q.length);
+    parent.appendChild(mk);
+    parent.appendChild(document.createTextNode(s.slice(idx + q.length)));
+  }
+
+  /* Home View Rendering (Clean Icon-First Home vs Search Results!) */
   function renderModelGrid() {
     const grid = document.getElementById("modelGrid");
     grid.textContent = "";
@@ -990,7 +1186,7 @@
       card.className = "resume-card";
       const t = document.createElement("div");
       t.className = "resume-title";
-      t.textContent = c.title;
+      t.textContent = displayTitle(c);
       const m = document.createElement("div");
       m.className = "resume-meta";
       m.appendChild(createLogoSVG(mid));
@@ -1004,22 +1200,34 @@
     });
   }
 
-  function applyHomeFilters() {
-    const base = showOnlyFavs ? (prefs.favorites || []) : homeRows;
+  function syncHomeMode() {
+    const showResults = showOnlyFavs || activeHomeQuery.length >= 2;
+    document.getElementById("homeModelsSection").classList.toggle("hidden", showResults);
+    document.getElementById("homeResultsSection").classList.toggle("hidden", !showResults);
+    document.getElementById("homeTitle").textContent = showOnlyFavs ? "المفضلة" : (activeHomeQuery.length >= 2 ? "نتائج البحث" : "اختر نموذجاً للبدء بالقراءة");
+    document.getElementById("searchClearBtn").classList.toggle("hidden", !(document.getElementById("homeSearch").value || "").length);
+  }
+
+  function renderHomeResults() {
+    syncHomeMode();
+    const base = showOnlyFavs ? (prefs.favorites || []) : searchResults;
     const filtered = base.filter(c => {
+      if (filterModel !== "all" && guessModelId(c) !== filterModel) return false;
       if (!showOnlyFavs && filterNoShort && (c.messages || []).length < 2) return false;
       if (!showOnlyFavs && filterCodeOnly && !hasCode(c)) return false;
       if (!showOnlyFavs && filterLang !== "all" && detectLangBucket(c) !== filterLang) return false;
       return true;
     });
+
     const grid = document.getElementById("homeChatGrid");
     grid.textContent = "";
+    document.getElementById("homeListTitle").textContent = showOnlyFavs ? "المحادثات المحفوظة" : ('نتائج "' + activeHomeQuery + '"');
     document.getElementById("homeListCount").textContent = filtered.length ? (filtered.length + " محادثة") : "";
 
     if (!filtered.length) {
       const em = document.createElement("div");
       em.className = "empty-state";
-      em.textContent = showOnlyFavs ? "لا توجد محادثات في المفضلة بعد." : "لا توجد نتائج تطابق الفلاتر الحالية.";
+      em.textContent = showOnlyFavs ? "لا توجد محادثات في المفضلة بعد." : "لا توجد نتائج تطابق البحث والفلاتر الحالية.";
       grid.appendChild(em);
       return;
     }
@@ -1048,12 +1256,12 @@
 
       const title = document.createElement("div");
       title.className = "chat-card-title";
-      title.textContent = c.title;
+      appendHighlighted(title, displayTitle(c), activeHomeQuery);
 
-      const preview = (c.messages && c.messages[0] && c.messages[0].content) ? c.messages[0].content.slice(0, 120) : "";
+      const preview = (c.messages && c.messages[0] && c.messages[0].content) ? c.messages[0].content.slice(0, 140) : "";
       const desc = document.createElement("div");
       desc.className = "chat-card-desc";
-      desc.textContent = preview;
+      appendHighlighted(desc, preview, activeHomeQuery);
 
       const foot = document.createElement("div");
       foot.className = "chat-card-foot";
@@ -1073,41 +1281,78 @@
     });
   }
 
-  async function loadHomeFeed() {
+  /* Fast Multi-Source Search with Smart Fallback (Fixes "Hi" timeouts!) */
+  async function runHomeSearch() {
     const q = (document.getElementById("homeSearch").value || "").trim();
-    if (showOnlyFavs) {
-      document.getElementById("homeListTitle").textContent = "المفضلة";
-      applyHomeFilters();
-      return;
-    }
     if (q.length === 1) { showToast("اكتب حرفين على الأقل"); return; }
-    document.getElementById("homeListTitle").textContent = q ? ('نتائج "' + q + '"') : "محادثات مختارة";
+    showOnlyFavs = false;
+    updateFavUI();
+    activeHomeQuery = q;
+    syncHomeMode();
+    if (!q) return;
+
     const grid = document.getElementById("homeChatGrid");
     grid.textContent = "";
     const ld = document.createElement("div");
     ld.className = "empty-state";
     ld.appendChild(Object.assign(document.createElement("span"), { className:"loader" }));
+    const lt = document.createElement("div");
+    lt.style.marginTop = "10px";
+    lt.textContent = "جارٍ البحث في النماذج…";
+    ld.appendChild(lt);
     grid.appendChild(ld);
 
-    try {
-      const res = await fetchLive("tca004", "default", q, 0, 24);
-      homeRows = res.items;
-      applyHomeFilters();
-    } catch (e) {
-      grid.textContent = "";
-      const em = document.createElement("div");
-      em.className = "empty-state";
-      em.textContent = "تعذّر تحميل المحادثات حالياً.";
-      grid.appendChild(em);
+    const targets = filterModel === "all"
+      ? [
+          () => fetchLive("tca004", "default", q, 0, 20, 4800),
+          () => fetchLive("wildchat", "default", q, 0, 15, 4800),
+          () => fetchLive("sharechat", "deepseek", q, 0, 40, 4800),
+          () => fetchLive("sharechat", "kimi", q, 0, 30, 4800),
+          () => fetchLive("sharechat", "grok_in_x", q, 0, 30, 4800)
+        ]
+      : [() => fetchModelBatch(MODELS.find(m => m.id === filterModel) || MODELS[0], q, 0)];
+
+    const settled = await Promise.allSettled(targets.map(fn => fn()));
+    const map = new Map();
+    settled.forEach(s => {
+      if (s.status === "fulfilled" && s.value && Array.isArray(s.value.items)) {
+        s.value.items.forEach(it => { if (!map.has(it.id)) map.set(it.id, it); });
+      }
+    });
+
+    /* If HF server-side search timed out on a super-common word like "Hi", scan live batches client-side! */
+    if (map.size === 0) {
+      const ql = q.toLowerCase();
+      const fallbacks = await Promise.allSettled([
+        fetchLive("tca004", "default", "", 0, 40, 5000),
+        fetchLive("wildchat", "default", "", 0, 35, 5000),
+        fetchLive("sharechat", "deepseek", "", 0, 80, 5000),
+        fetchLive("sharechat", "qwen", "", 0, 60, 5000),
+        fetchLive("sharechat", "grok_in_x", "", 0, 60, 5000)
+      ]);
+      fallbacks.forEach(s => {
+        if (s.status === "fulfilled" && s.value && Array.isArray(s.value.items)) {
+          s.value.items.forEach(it => {
+            const hay = (it.title + " " + (it.messages || []).map(m => m.content).join(" ")).toLowerCase();
+            if (hay.includes(ql) && !map.has(it.id)) map.set(it.id, it);
+          });
+        }
+      });
     }
+
+    searchResults = Array.from(map.values());
+    renderHomeResults();
   }
 
-  /* Model Dedicated Workspace */
+  /* Model Dedicated Workspace with Infinite Scroll Sidebar */
   function openModelWorkspace(modelId, preselectedChat) {
     activeModelId = modelId || "chatgpt";
     const mObj = MODELS.find(m => m.id === activeModelId) || MODELS[0];
     activeQuery = "";
-    currentOffset = 0;
+    nextOffset = 0;
+    hasMore = true;
+    isLoadingMore = false;
+    readerRows = [];
     isTranslated = false;
     closePopovers();
 
@@ -1134,43 +1379,78 @@
       wrap.appendChild(ld);
     }
 
-    loadReaderPage(!preselectedChat);
+    loadMoreSidebar(!preselectedChat, true);
     window.scrollTo(0, 0);
   }
 
-  async function loadReaderPage(autoSelectFirst) {
+  function mergeChats(existing, incoming) {
+    const map = new Map();
+    existing.forEach(c => map.set(c.id, c));
+    incoming.forEach(c => {
+      if (!map.has(c.id)) {
+        map.set(c.id, c);
+      } else if (c.isShareChat && c.messages && c.messages.length) {
+        const target = map.get(c.id);
+        const seen = new Set((target.messages || []).map(m => (m.messageIndex || 0) + ":" + m.content.slice(0, 24)));
+        c.messages.forEach(m => {
+          const k = (m.messageIndex || 0) + ":" + m.content.slice(0, 24);
+          if (!seen.has(k)) { target.messages.push(m); seen.add(k); }
+        });
+        target.messages.sort((a, b) => (a.messageIndex || 0) - (b.messageIndex || 0));
+      }
+    });
+    return Array.from(map.values());
+  }
+
+  async function loadMoreSidebar(autoSelectFirst, isReset) {
+    if (isLoadingMore || (!hasMore && !isReset)) return;
+    isLoadingMore = true;
     const mObj = MODELS.find(m => m.id === activeModelId) || MODELS[0];
-    const box = document.getElementById("drawerList");
-    box.textContent = "";
-    const ld = document.createElement("div");
-    ld.className = "empty-state";
-    ld.appendChild(Object.assign(document.createElement("span"), { className:"loader" }));
-    box.appendChild(ld);
+    if (isReset) {
+      nextOffset = 0; hasMore = true; readerRows = [];
+      const box = document.getElementById("drawerList");
+      box.textContent = "";
+      const ld = document.createElement("div");
+      ld.className = "empty-state";
+      ld.appendChild(Object.assign(document.createElement("span"), { className:"loader" }));
+      box.appendChild(ld);
+    } else {
+      renderDrawerList();
+    }
 
     try {
-      const res = await fetchForModel(mObj, activeQuery, currentOffset, PAGE_SIZE);
-      activeSource = res.sourceKey;
-      activeConfig = res.config;
-      readerRows = res.items;
-      totalRows = res.total;
-      renderDrawerList();
-      if (autoSelectFirst) {
-        activeChat = readerRows[0] || null;
-        await openFullShareChat(activeChat);
-        if (activeChat) pushHistory(activeChat);
-        renderThread();
+      let loops = 0;
+      const targetMin = isReset ? 8 : readerRows.length + 1;
+      while (loops < 3 && hasMore && readerRows.length < targetMin) {
+        const res = await fetchModelBatch(mObj, activeQuery, nextOffset);
+        const step = res.sourceKey === "sharechat" ? (res.rawCount || 100) : (res.rawCount || 25);
+        nextOffset += step;
+        totalRows = res.total || 0;
+        if (!res.rawCount || (res.sourceKey === "sharechat" ? res.rawCount < 10 : res.rawCount < 5)) hasMore = false;
+        readerRows = mergeChats(readerRows, res.items);
+        loops++;
+        if (res.sourceKey !== "sharechat") break;
       }
-    } catch (e) {
-      box.textContent = "";
-      const err = document.createElement("div");
-      err.className = "empty-state";
-      err.textContent = "تعذّر جلب المحادثات حالياً.";
-      box.appendChild(err);
-      if (autoSelectFirst) {
+
+      isLoadingMore = false;
+      if (autoSelectFirst && !activeChat && readerRows.length) {
+        activeChat = readerRows[0];
+        await openFullShareChat(activeChat);
+        pushHistory(activeChat);
+        renderThread();
+      } else if (autoSelectFirst && isReset && !readerRows.length) {
         const wrap = document.getElementById("threadContainer");
         wrap.textContent = "";
-        wrap.appendChild(err.cloneNode(true));
+        const em = document.createElement("div");
+        em.className = "empty-state";
+        em.textContent = "لا توجد محادثات مطابقة.";
+        wrap.appendChild(em);
       }
+      renderDrawerList();
+    } catch (e) {
+      isLoadingMore = false;
+      hasMore = false;
+      renderDrawerList();
     }
   }
 
@@ -1178,7 +1458,7 @@
     if (!chat || !chat.isShareChat || !chat.conversationId) return;
     try {
       const p = new URLSearchParams({ source:"sharechat", op:"conversation", config:chat.config, split:"train", cid:chat.conversationId, length:"100" });
-      const r = await fetchWithTimeout(API + "?" + p.toString(), 9000);
+      const r = await fetchWithTimeout(API + "?" + p.toString(), 8000);
       if (!r.ok) return;
       const d = await r.json();
       const msgs = (d.rows || []).map(z => z.row || z)
@@ -1189,22 +1469,82 @@
     } catch (e) {}
   }
 
+  /* Edit / Pin / Rename / Color Sheet */
+  function openChatEditSheet(chat) {
+    editingChat = chat;
+    editingColorDraft = chatColor(chat);
+    document.getElementById("chatRenameInput").value = getChatMeta(chat.id).title || chat.title || "";
+    const pinBtn = document.getElementById("chatPinActionBtn");
+    const pinned = isPinned(chat.id, activeModelId);
+    pinBtn.textContent = "";
+    pinBtn.appendChild(createIcon("pin", pinned));
+    const ps = document.createElement("span");
+    ps.textContent = pinned ? "إلغاء تثبيت المحادثة" : "تثبيت المحادثة في الأعلى";
+    pinBtn.appendChild(ps);
+    renderColorDots();
+    document.getElementById("chatEditBackdrop").classList.remove("hidden");
+    document.getElementById("chatEditSheet").classList.remove("hidden");
+  }
+  function closeChatEditSheet() {
+    document.getElementById("chatEditBackdrop").classList.add("hidden");
+    document.getElementById("chatEditSheet").classList.add("hidden");
+    editingChat = null;
+  }
+  function renderColorDots() {
+    const row = document.getElementById("chatColorRow");
+    row.textContent = "";
+    LABEL_COLORS.forEach(col => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.title = col.name;
+      b.className = "color-dot" + (!col.val ? " none" : "") + (editingColorDraft === col.val ? " active" : "");
+      if (col.val) b.style.background = col.val;
+      else b.textContent = "∅";
+      b.addEventListener("click", () => { editingColorDraft = col.val; renderColorDots(); });
+      row.appendChild(b);
+    });
+  }
+
   function makeDrawerRow(c) {
     const row = document.createElement("div");
-    row.className = "drawer-row" + (activeChat && activeChat.id === c.id ? " active" : "");
+    const col = chatColor(c);
+    const pinned = isPinned(c.id, activeModelId);
+    row.className = "drawer-row" + (activeChat && activeChat.id === c.id ? " active" : "") + (col ? " has-color" : "");
+    if (col) row.style.setProperty("--row-color", col);
 
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "drawer-item";
     const t = document.createElement("div");
     t.className = "drawer-item-title";
-    t.textContent = c.title;
+    t.textContent = displayTitle(c);
     const s = document.createElement("div");
     s.className = "drawer-item-sub";
-    s.textContent = detectTopic(c) + " · " + (c.messages ? c.messages.length : 0) + " رسالة";
+    if (pinned) {
+      const pm = document.createElement("span");
+      pm.className = "pin-mark";
+      pm.appendChild(createIcon("pin", true));
+      s.appendChild(pm);
+    }
+    const metaTxt = document.createElement("span");
+    metaTxt.textContent = detectTopic(c) + " · " + (c.messages ? c.messages.length : 0) + " رسالة";
+    s.appendChild(metaTxt);
     btn.appendChild(t);
     btn.appendChild(s);
+
+    /* Long-press support on touch + contextmenu on desktop */
+    let lpTimer = null;
+    let didLongPress = false;
+    btn.addEventListener("pointerdown", () => {
+      didLongPress = false;
+      lpTimer = setTimeout(() => { didLongPress = true; openChatEditSheet(c); }, 520);
+    });
+    btn.addEventListener("pointerup", () => clearTimeout(lpTimer));
+    btn.addEventListener("pointerleave", () => clearTimeout(lpTimer));
+    btn.addEventListener("pointercancel", () => clearTimeout(lpTimer));
+    btn.addEventListener("contextmenu", ev => { ev.preventDefault(); openChatEditSheet(c); });
     btn.addEventListener("click", async () => {
+      if (didLongPress) return;
       activeChat = c;
       isTranslated = false;
       document.getElementById("translateBtn").classList.remove("active");
@@ -1216,25 +1556,22 @@
       window.scrollTo(0, 0);
     });
 
-    const pin = document.createElement("button");
-    pin.type = "button";
-    const pinned = isPinned(c.id, activeModelId);
-    pin.className = "pin-btn" + (pinned ? " pinned" : "");
-    pin.title = pinned ? "إلغاء التثبيت" : "تثبيت";
-    pin.appendChild(createIcon("pin", pinned));
-    pin.addEventListener("click", ev => { ev.stopPropagation(); togglePin(c, activeModelId); });
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "edit-row-btn";
+    editBtn.title = "تثبيت أو تعديل";
+    editBtn.setAttribute("aria-label", "تعديل المحادثة");
+    editBtn.appendChild(createIcon("pencil"));
+    editBtn.addEventListener("click", ev => { ev.stopPropagation(); openChatEditSheet(c); });
 
     row.appendChild(btn);
-    row.appendChild(pin);
+    row.appendChild(editBtn);
     return row;
   }
 
   function renderDrawerList() {
     const box = document.getElementById("drawerList");
     box.textContent = "";
-    document.getElementById("prevPageBtn").disabled = currentOffset === 0;
-    document.getElementById("nextPageBtn").disabled = currentOffset + PAGE_SIZE >= totalRows;
-    document.getElementById("pageInfo").textContent = "صفحة " + (Math.floor(currentOffset / PAGE_SIZE) + 1);
 
     const pinnedList = (prefs.pins || []).filter(p => p.modelId === activeModelId);
     const pinnedIds = new Set(pinnedList.map(p => p.id));
@@ -1254,20 +1591,33 @@
       h.textContent = "المحادثات";
       box.appendChild(h);
       others.forEach(c => box.appendChild(makeDrawerRow(c)));
-    } else if (!pinnedList.length) {
+    } else if (!pinnedList.length && !isLoadingMore) {
       const em = document.createElement("div");
       em.className = "empty-state";
       em.textContent = "لا توجد محادثات.";
       box.appendChild(em);
     }
+
+    const sent = document.createElement("div");
+    sent.className = "scroll-sentinel";
+    if (isLoadingMore) {
+      sent.appendChild(Object.assign(document.createElement("span"), { className:"loader" }));
+    } else if (hasMore) {
+      const mb = document.createElement("button");
+      mb.type = "button";
+      mb.className = "load-more-btn";
+      mb.textContent = "تحميل المزيد";
+      mb.addEventListener("click", () => loadMoreSidebar(false, false));
+      sent.appendChild(mb);
+    }
+    box.appendChild(sent);
   }
 
   /* Safe Code Highlight + Markdown Renderer */
   function highlightCode(preCode, codeStr, lang) {
     const l = String(lang || "").toLowerCase();
     if (!/py|js|ts|java|kt|go|rs|c|cpp|php|sql|sh|bash/.test(l) || codeStr.length > 25000) {
-      preCode.textContent = codeStr;
-      return;
+      preCode.textContent = codeStr; return;
     }
     const re = /(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:const|let|var|function|return|if|else|for|while|class|def|import|from|export|async|await|try|catch|new|true|false|null|None|True|False|SELECT|FROM|WHERE|INSERT|UPDATE|DELETE)\b|\b\d+(?:\.\d+)?\b)/g;
     let last = 0, m;
@@ -1395,8 +1745,12 @@
     const openBtn = document.getElementById("openInAppBtn");
     openBtn.href = (activeChat.sourceUrl && /^https?:\/\//i.test(activeChat.sourceUrl)) ? activeChat.sourceUrl : mObj.appUrl;
 
-    const head = document.createElement("div"); head.className = "thread-head";
-    const h1 = document.createElement("h1"); h1.className = "thread-title"; h1.textContent = activeChat.title;
+    const col = chatColor(activeChat);
+    const head = document.createElement("div");
+    head.className = "thread-head" + (col ? " has-color" : "");
+    if (col) head.style.borderInlineStartColor = col;
+
+    const h1 = document.createElement("h1"); h1.className = "thread-title"; h1.textContent = displayTitle(activeChat);
     const sub = document.createElement("div"); sub.className = "thread-sub";
     const tc = document.createElement("span"); tc.className = "chip"; tc.textContent = detectTopic(activeChat);
     const mc = document.createElement("span"); mc.textContent = activeChat.messages.length + " رسالة";
@@ -1488,7 +1842,10 @@
     } catch (e) { showToast("تعذّرت الترجمة حالياً"); }
   }
 
-  function closePopovers() { document.getElementById("exportPopover").classList.add("hidden"); }
+  function closePopovers() {
+    document.getElementById("exportPopover").classList.add("hidden");
+    document.getElementById("filterPopover").classList.add("hidden");
+  }
   function openSettings() { document.getElementById("settingsBackdrop").classList.remove("hidden"); document.getElementById("settingsSheet").classList.remove("hidden"); }
   function closeSettings() { document.getElementById("settingsBackdrop").classList.add("hidden"); document.getElementById("settingsSheet").classList.add("hidden"); }
   function openDrawer() { document.getElementById("modelDrawer").classList.add("open"); document.getElementById("drawerBackdrop").classList.add("open"); }
@@ -1499,6 +1856,7 @@
     document.body.removeAttribute("data-model");
     document.getElementById("readerView").classList.add("hidden");
     document.getElementById("homeView").classList.remove("hidden");
+    syncHomeMode();
     window.scrollTo(0, 0);
   }
 
@@ -1508,13 +1866,71 @@
   document.getElementById("settingsCloseBtn").addEventListener("click", closeSettings);
   document.getElementById("settingsBackdrop").addEventListener("click", closeSettings);
 
-  document.getElementById("homeFavToggle").addEventListener("click", () => { showOnlyFavs = !showOnlyFavs; updateFavUI(); loadHomeFeed(); });
-  document.getElementById("homeSearchBtn").addEventListener("click", () => { showOnlyFavs = false; updateFavUI(); loadHomeFeed(); });
-  document.getElementById("homeSearch").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("homeSearchBtn").click(); });
+  document.getElementById("chatEditCloseBtn").addEventListener("click", closeChatEditSheet);
+  document.getElementById("chatEditBackdrop").addEventListener("click", closeChatEditSheet);
+  document.getElementById("chatPinActionBtn").addEventListener("click", () => {
+    if (!editingChat) return;
+    togglePin(editingChat, activeModelId);
+    closeChatEditSheet();
+  });
+  document.getElementById("chatEditSaveBtn").addEventListener("click", () => {
+    if (!editingChat) return;
+    const newTitle = (document.getElementById("chatRenameInput").value || "").trim();
+    prefs.chatMeta[editingChat.id] = { title: newTitle, color: editingColorDraft };
+    savePrefs();
+    renderDrawerList();
+    if (activeChat && activeChat.id === editingChat.id) renderThread();
+    renderResumeStrip();
+    closeChatEditSheet();
+    showToast("تم حفظ التخصيص");
+  });
+  document.getElementById("chatEditResetBtn").addEventListener("click", () => {
+    if (!editingChat) return;
+    delete prefs.chatMeta[editingChat.id];
+    savePrefs();
+    renderDrawerList();
+    if (activeChat && activeChat.id === editingChat.id) renderThread();
+    renderResumeStrip();
+    closeChatEditSheet();
+    showToast("تمت إعادة التعيين");
+  });
 
-  document.getElementById("filterNoShort").addEventListener("click", function () { filterNoShort = !filterNoShort; this.classList.toggle("active", filterNoShort); applyHomeFilters(); });
-  document.getElementById("filterCodeOnly").addEventListener("click", function () { filterCodeOnly = !filterCodeOnly; this.classList.toggle("active", filterCodeOnly); applyHomeFilters(); });
-  document.getElementById("filterLang").addEventListener("change", function () { filterLang = this.value; applyHomeFilters(); });
+  document.getElementById("homeFavToggle").addEventListener("click", () => {
+    showOnlyFavs = !showOnlyFavs;
+    updateFavUI();
+    renderHomeResults();
+  });
+  document.getElementById("homeSearchBtn").addEventListener("click", () => { closePopovers(); runHomeSearch(); });
+  document.getElementById("homeSearch").addEventListener("input", function () {
+    document.getElementById("searchClearBtn").classList.toggle("hidden", !this.value.length);
+  });
+  document.getElementById("homeSearch").addEventListener("keydown", e => { if (e.key === "Enter") { closePopovers(); runHomeSearch(); } });
+  document.getElementById("searchClearBtn").addEventListener("click", () => {
+    document.getElementById("homeSearch").value = "";
+    activeHomeQuery = "";
+    searchResults = [];
+    syncHomeMode();
+  });
+  document.getElementById("searchFilterBtn").addEventListener("click", ev => {
+    ev.stopPropagation();
+    document.getElementById("filterPopover").classList.toggle("hidden");
+  });
+  document.getElementById("filterPopover").addEventListener("click", ev => ev.stopPropagation());
+  document.getElementById("filterModel").addEventListener("change", function () {
+    filterModel = this.value; updateFilterIndicator();
+    if (activeHomeQuery) runHomeSearch(); else if (showOnlyFavs) renderHomeResults();
+  });
+  document.getElementById("filterLang").addEventListener("change", function () {
+    filterLang = this.value; updateFilterIndicator(); renderHomeResults();
+  });
+  document.getElementById("filterNoShort").addEventListener("click", function () {
+    filterNoShort = !filterNoShort; this.classList.toggle("active", filterNoShort);
+    updateFilterIndicator(); renderHomeResults();
+  });
+  document.getElementById("filterCodeOnly").addEventListener("click", function () {
+    filterCodeOnly = !filterCodeOnly; this.classList.toggle("active", filterCodeOnly);
+    updateFilterIndicator(); renderHomeResults();
+  });
 
   document.querySelectorAll("#themeSeg button").forEach(b => b.addEventListener("click", () => { prefs.theme = b.dataset.themeVal; savePrefs(); applyPrefs(); }));
   document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("click", () => { prefs.fontSize = b.dataset.fontVal; savePrefs(); applyPrefs(); }));
@@ -1528,11 +1944,17 @@
   document.getElementById("drawerSearchBtn").addEventListener("click", () => {
     const q = (document.getElementById("drawerSearch").value || "").trim();
     if (q.length === 1) { showToast("اكتب حرفين على الأقل"); return; }
-    activeQuery = q; currentOffset = 0; loadReaderPage(true);
+    activeQuery = q; activeChat = null; loadMoreSidebar(true, true);
   });
   document.getElementById("drawerSearch").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("drawerSearchBtn").click(); });
-  document.getElementById("prevPageBtn").addEventListener("click", () => { currentOffset = Math.max(0, currentOffset - PAGE_SIZE); loadReaderPage(true); });
-  document.getElementById("nextPageBtn").addEventListener("click", () => { currentOffset += PAGE_SIZE; loadReaderPage(true); });
+
+  /* Infinite Scroll inside Sidebar */
+  document.getElementById("drawerList").addEventListener("scroll", function () {
+    if (this.scrollTop + this.clientHeight >= this.scrollHeight - 160) {
+      loadMoreSidebar(false, false);
+    }
+  });
+
   document.getElementById("translateBtn").addEventListener("click", toggleTranslate);
   document.getElementById("readerFavBtn").addEventListener("click", () => toggleFav(activeChat));
 
@@ -1553,10 +1975,12 @@
   populateStaticIcons();
   applyPrefs();
   updateFavUI();
+  updateFilterIndicator();
   renderModelGrid();
   renderResumeStrip();
-  loadHomeFeed();
+  syncHomeMode();
 })();
 </script>
 </body>
 </html>
+```
