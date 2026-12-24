@@ -6,6 +6,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 API = "https://datasets-server.huggingface.co"
+HUB_API = "https://huggingface.co/api/datasets"
 TOKEN = os.environ.get("HF_TOKEN", "").strip()
 
 SOURCES = [
@@ -19,36 +20,76 @@ SOURCES = [
 ]
 
 
-def get_json(path, params, token=None):
-    url = API + path + "?" + urlencode(params)
+class HttpFailure(RuntimeError):
+    def __init__(self, status, url, body):
+        super().__init__(f"HTTP {status} for {url}: {body}")
+        self.status = status
+
+
+def request_bytes(url, token=None):
     headers = {"Accept": "application/json", "User-Agent": "ai-chats-archive-source-smoke/1.0"}
     if token:
         headers["Authorization"] = "Bearer " + token
     request = Request(url, headers=headers)
     try:
         with urlopen(request, timeout=60) as response:
-            status = response.status
-            body = response.read()
+            return response.read()
     except HTTPError as error:
         body = error.read().decode("utf-8", errors="replace")[:500]
-        raise RuntimeError(f"HTTP {error.code} for {url}: {body}") from error
+        raise HttpFailure(error.code, url, body) from error
     except URLError as error:
         raise RuntimeError(f"Network error for {url}: {error}") from error
-    if status != 200:
-        raise RuntimeError(f"HTTP {status} for {url}")
+
+
+def get_json(base, path, params, token=None):
+    url = base + path + "?" + urlencode(params)
+    body = request_bytes(url, token)
     try:
         return json.loads(body)
     except json.JSONDecodeError as error:
         raise RuntimeError(f"Non-JSON response from {url}") from error
 
 
+def probe_sharechat_export_paths():
+    dataset = "sharechat-corpus/ShareChat"
+    print("DIAGNOSTIC: probing alternate exports for the ShareChat Viewer conversion failure")
+    try:
+        parquet = get_json(API, "/parquet", {"dataset": dataset}, TOKEN)
+        files = parquet.get("parquet_files") or []
+        print(f"PARQUET_EXPORT_OK dataset={dataset} files={len(files)}")
+        for item in files[:12]:
+            print("PARQUET_FILE " + json.dumps({
+                key: item.get(key) for key in ("config", "split", "filename", "url", "size")
+                if item.get(key) is not None
+            }, ensure_ascii=False))
+    except Exception as error:
+        print(f"PARQUET_EXPORT_UNAVAILABLE dataset={dataset}: {error}")
+
+    try:
+        tree = get_json(
+            "https://huggingface.co",
+            f"/api/datasets/{dataset}/tree/main",
+            {"recursive": "true", "expand": "false"},
+            TOKEN,
+        )
+        files = [item for item in tree if item.get("type") == "file"]
+        print(f"HUB_TREE_OK dataset={dataset} files={len(files)}")
+        for item in files[:30]:
+            print("HUB_FILE " + json.dumps({
+                key: item.get(key) for key in ("path", "size", "lfs")
+                if item.get(key) is not None
+            }, ensure_ascii=False))
+    except Exception as error:
+        print(f"HUB_TREE_UNAVAILABLE dataset={dataset}: {error}")
+
+
 def validate_source(dataset, required_configs, gated):
     token = TOKEN if gated else None
     if gated and not token:
         print(f"SKIP gated dataset={dataset}: HF_TOKEN secret is unavailable")
-        return
+        return [], []
 
-    split_data = get_json("/splits", {"dataset": dataset}, token)
+    split_data = get_json(API, "/splits", {"dataset": dataset}, token)
     split_rows = split_data.get("splits") or []
     available = {}
     for item in split_rows:
@@ -59,41 +100,65 @@ def validate_source(dataset, required_configs, gated):
         raise RuntimeError(f"{dataset}: missing train configs: {', '.join(missing)}")
     print(f"SPLITS_OK dataset={dataset} configs={len(required_configs)}")
 
+    failures = []
+    unavailable = []
     for config in sorted(required_configs):
-        payload = get_json("/rows", {
-            "dataset": dataset,
-            "config": config,
-            "split": "train",
-            "offset": 0,
-            "length": 2,
-        }, token)
-        rows = payload.get("rows") or []
-        if not rows:
-            raise RuntimeError(f"{dataset}/{config}: HTTP 200 but rows is empty")
-        row = rows[0].get("row") or {}
-        if not isinstance(row, dict):
-            raise RuntimeError(f"{dataset}/{config}: malformed row payload")
-        if dataset == "anoynsharechat/sharechat":
-            has_messages = any(isinstance(row.get(key), list) for key in ("conversation", "messages", "turns", "chat"))
-            has_text = bool(row.get("plain_text") or row.get("text"))
-            if not (has_messages or has_text):
-                raise RuntimeError(f"{dataset}/{config}: row has no recognized conversation content fields: {sorted(row)}")
-        print(f"ROWS_OK dataset={dataset} config={config} rows={len(rows)} fields={len(row)}")
+        try:
+            payload = get_json(API, "/rows", {
+                "dataset": dataset,
+                "config": config,
+                "split": "train",
+                "offset": 0,
+                "length": 2,
+            }, token)
+            rows = payload.get("rows") or []
+            if not rows:
+                raise RuntimeError(f"{dataset}/{config}: HTTP 200 but rows is empty")
+            row = rows[0].get("row") or {}
+            if not isinstance(row, dict):
+                raise RuntimeError(f"{dataset}/{config}: malformed row payload")
+            if dataset == "anoynsharechat/sharechat":
+                has_messages = any(isinstance(row.get(key), list) for key in ("conversation", "messages", "turns", "chat"))
+                has_text = bool(row.get("plain_text") or row.get("text"))
+                if not (has_messages or has_text):
+                    raise RuntimeError(f"{dataset}/{config}: no recognized conversation fields: {sorted(row)}")
+            print(f"ROWS_OK dataset={dataset} config={config} rows={len(rows)} fields={len(row)}")
+        except HttpFailure as error:
+            if error.status == 501 and dataset == "sharechat-corpus/ShareChat":
+                unavailable.append((dataset, config, str(error)))
+                print(f"UNAVAILABLE_HTTP_501 dataset={dataset} config={config}: Dataset Viewer could not generate rows", flush=True)
+            else:
+                failures.append((dataset, config, str(error)))
+                print(f"FAILED dataset={dataset} config={config}: {error}", flush=True)
+        except Exception as error:
+            failures.append((dataset, config, str(error)))
+            print(f"FAILED dataset={dataset} config={config}: {error}", flush=True)
+    return failures, unavailable
 
 
 def main():
     failures = []
+    unavailable = []
     for dataset, configs, gated in SOURCES:
         try:
-            validate_source(dataset, configs, gated)
+            failed, blocked = validate_source(dataset, configs, gated)
+            failures.extend(failed)
+            unavailable.extend(blocked)
         except Exception as error:
-            failures.append((dataset, str(error)))
+            failures.append((dataset, "*", str(error)))
             print(f"FAILED dataset={dataset}: {error}", flush=True)
+
+    if unavailable:
+        probe_sharechat_export_paths()
     if failures:
-        for dataset, error in failures:
-            print(f"ERROR {dataset}: {error}", file=sys.stderr)
+        for dataset, config, error in failures:
+            print(f"ERROR {dataset}/{config}: {error}", file=sys.stderr)
         raise SystemExit(1)
-    print("SUCCESS: all configured live Hugging Face sources returned train splits and sample rows")
+    if unavailable:
+        print(f"PARTIAL: {len(unavailable)} ShareChat v2 configs are listed but their Dataset Viewer rows endpoint returns HTTP 501.")
+        print("These configs must remain unavailable in the UI until an alternate parser/export is validated.")
+    else:
+        print("SUCCESS: all configured live Hugging Face sources returned train splits and sample rows")
 
 
 if __name__ == "__main__":
