@@ -1095,6 +1095,7 @@
         id: "sc:" + config + ":" + (r.conversation_id || raw.row_idx),
         conversationId: r.conversation_id || "",
         isShareChat: true,
+        completeMessages: false,
         sourceKey: "sharechat",
         config: String(config || ""),
         title: String(r.title || r.topic || text.slice(0, 88) || "محادثة"),
@@ -1139,6 +1140,7 @@
       id: sourceKey + ":" + (r.conversation_id || r.id || r.content_hash || raw.row_idx),
       sourceKey: sourceKey,
       isShareChat: sourceKey === "sharechat_open",
+      completeMessages: sourceKey === "sharechat_open" ? false : true,
       conversationId: String(r.conversation_id || ""),
       config: String(r.config || (sourceKey === "sharechat_open" ? config : "")),
       title: title,
@@ -1201,7 +1203,7 @@
     if (sourceKey === "sharechat" || sourceKey === "sharechat_open") {
       const grouped = new Map();
       items.forEach(item => {
-        if (!grouped.has(item.id)) grouped.set(item.id, Object.assign({}, item, { messages:[] }));
+        if (!grouped.has(item.id)) grouped.set(item.id, Object.assign({}, item, { messages:[], completeMessages:false }));
         grouped.get(item.id).messages.push(...item.messages);
       });
       items = Array.from(grouped.values());
@@ -1465,7 +1467,7 @@
     if (activeChat) {
       pushHistory(activeChat);
       renderThread();
-      if (activeChat.isShareChat && (activeChat.messages || []).length <= 1) {
+      if (activeChat.isShareChat && !activeChat.completeMessages) {
         const current = activeChat;
         openFullShareChat(current).then(() => {
           rememberSessionChat(current);
@@ -1647,23 +1649,41 @@
     renderModelLanding();
   }
   async function openFullShareChat(chat) {
-    if (!chat || !chat.isShareChat || !chat.conversationId) return;
+    if (!chat || !chat.isShareChat || !chat.conversationId || chat.completeMessages) return;
     const sourceKey = chat.sourceKey === "sharechat_open" ? "sharechat_open" : "sharechat";
     try {
-      const params = new URLSearchParams({
-        source:sourceKey,
-        op:"conversation",
-        config:chat.config,
-        split:"train",
-        cid:chat.conversationId,
-        length:"100"
-      });
-      const response = await fetchWithTimeout(API + "?" + params.toString(), 9000);
-      if (!response.ok) return;
-      const data = await response.json();
+      const allRows = [];
+      let offset = 0;
+      let totalRows = Infinity;
+      let pageCount = 0;
+      let reachedEnd = false;
+
+      while (offset < totalRows && pageCount < 20) {
+        const params = new URLSearchParams({
+          source:sourceKey,
+          op:"conversation",
+          config:chat.config,
+          split:"train",
+          cid:chat.conversationId,
+          offset:String(offset),
+          length:"100"
+        });
+        const response = await fetchWithTimeout(API + "?" + params.toString(), 9000);
+        if (!response.ok) break;
+        const data = await response.json();
+        const pageRows = (data.rows || []).map(item => item.row || item);
+        if (!pageRows.length) { reachedEnd = true; break; }
+        allRows.push(...pageRows);
+        const reportedTotal = Number(data.num_rows_total);
+        if (Number.isFinite(reportedTotal) && reportedTotal >= 0) totalRows = reportedTotal;
+        offset += pageRows.length;
+        pageCount++;
+        if (pageRows.length < 100) { reachedEnd = true; break; }
+      }
+
       let messages = [];
       if (sourceKey === "sharechat") {
-        messages = (data.rows || []).map(item => item.row || item)
+        messages = allRows
           .sort((a, b) => (Number(a.message_index) || 0) - (Number(b.message_index) || 0))
           .map(message => ({
             role:String(message.role || "assistant").toLowerCase() === "user" ? "user" : "assistant",
@@ -1673,11 +1693,13 @@
           }))
           .filter(message => message.content);
       } else {
-        messages = (data.rows || []).flatMap(row => normalizeRow(row, sourceKey, chat.config).messages || [])
+        messages = allRows.flatMap(row => normalizeRow(row, sourceKey, chat.config).messages || [])
           .sort((a, b) => (Number(a.messageIndex) || 0) - (Number(b.messageIndex) || 0));
       }
+
       if (messages.length) {
         chat.messages = messages;
+        chat.completeMessages = reachedEnd || offset >= totalRows;
         rememberSessionChat(chat);
       }
     } catch (error) {}
@@ -1761,7 +1783,7 @@
       const realModel = resolveTrueModel(c);
       if (!realModel) { showToast("تعذّر تحديد النموذج الحقيقي لهذه المحادثة"); return; }
       const cachedChat = readSessionChat(c.id);
-      const shouldFetchFullConversation = !cachedChat && !!c.isShareChat;
+      const shouldFetchFullConversation = !cachedChat && !!c.isShareChat && !c.completeMessages;
       activeModelId = realModel;
       activeChat = cachedChat || c;
       isTranslated = false;
