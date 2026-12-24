@@ -1845,146 +1845,447 @@
     }
   }
 
+  function extractCodeBlocks(text) {
+    const blocks = [];
+    const re = /\x60{3}([^\n\x60]*)\n([\s\S]*?)\x60{3}/g;
+    let match;
+    while ((match = re.exec(String(text || ""))) !== null) {
+      const header = (match[1] || "").trim();
+      const lang = (header.split(/\s+/)[0] || "text").toLowerCase();
+      const named = header.match(/(?:file|filename)=([^\s]+)/i);
+      const extension = LANG_EXT[lang] || "txt";
+      const name = named ? named[1].replace(/^.*[\\/]/, "").replace(/[^a-zA-Z0-9._-]/g, "_") : "";
+      blocks.push({ lang:lang, ext:extension, name:name, code:match[2].replace(/\n$/, "") });
+    }
+    return blocks;
+  }
+
+  function collectChatCodeFiles(chat) {
+    const files = [];
+    (chat.messages || []).forEach(message => {
+      extractCodeBlocks(message.content).forEach(block => {
+        const sequence = files.length + 1;
+        files.push({
+          name:block.name || ("code-" + String(sequence).padStart(2, "0") + "." + block.ext),
+          content:block.code
+        });
+      });
+    });
+    return files;
+  }
+
+  function concatBytes(chunks) {
+    const length = chunks.reduce((sum, part) => sum + part.length, 0);
+    const output = new Uint8Array(length);
+    let position = 0;
+    chunks.forEach(part => { output.set(part, position); position += part.length; });
+    return output;
+  }
+
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) {
+      crc ^= bytes[i];
+      for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function zipWrite16(view, offset, value) { view.setUint16(offset, value, true); }
+  function zipWrite32(view, offset, value) { view.setUint32(offset, value >>> 0, true); }
+
+  function buildStoredZip(files) {
+    const encoder = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let localOffset = 0;
+
+    files.forEach(file => {
+      const name = encoder.encode(file.name);
+      const data = encoder.encode(file.content);
+      const checksum = crc32(data);
+
+      const local = new Uint8Array(30 + name.length + data.length);
+      const localView = new DataView(local.buffer);
+      zipWrite32(localView, 0, 0x04034b50);
+      zipWrite16(localView, 4, 20);
+      zipWrite16(localView, 6, 0x0800);
+      zipWrite16(localView, 8, 0);
+      zipWrite16(localView, 10, 0);
+      zipWrite16(localView, 12, 0);
+      zipWrite32(localView, 14, checksum);
+      zipWrite32(localView, 18, data.length);
+      zipWrite32(localView, 22, data.length);
+      zipWrite16(localView, 26, name.length);
+      zipWrite16(localView, 28, 0);
+      local.set(name, 30);
+      local.set(data, 30 + name.length);
+      localParts.push(local);
+
+      const central = new Uint8Array(46 + name.length);
+      const centralView = new DataView(central.buffer);
+      zipWrite32(centralView, 0, 0x02014b50);
+      zipWrite16(centralView, 4, 20);
+      zipWrite16(centralView, 6, 20);
+      zipWrite16(centralView, 8, 0x0800);
+      zipWrite16(centralView, 10, 0);
+      zipWrite16(centralView, 12, 0);
+      zipWrite16(centralView, 14, 0);
+      zipWrite32(centralView, 16, checksum);
+      zipWrite32(centralView, 20, data.length);
+      zipWrite32(centralView, 24, data.length);
+      zipWrite16(centralView, 28, name.length);
+      zipWrite16(centralView, 30, 0);
+      zipWrite16(centralView, 32, 0);
+      zipWrite16(centralView, 34, 0);
+      zipWrite16(centralView, 36, 0);
+      zipWrite32(centralView, 38, 0);
+      zipWrite32(centralView, 42, localOffset);
+      central.set(name, 46);
+      centralParts.push(central);
+      localOffset += local.length;
+    });
+
+    const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0);
+    const end = new Uint8Array(22);
+    const endView = new DataView(end.buffer);
+    zipWrite32(endView, 0, 0x06054b50);
+    zipWrite16(endView, 4, 0);
+    zipWrite16(endView, 6, 0);
+    zipWrite16(endView, 8, files.length);
+    zipWrite16(endView, 10, files.length);
+    zipWrite32(endView, 12, centralSize);
+    zipWrite32(endView, 16, localOffset);
+    zipWrite16(endView, 20, 0);
+    return concatBytes(localParts.concat(centralParts, [end]));
+  }
+
+  function downloadAllCodes(chat) {
+    const files = collectChatCodeFiles(chat);
+    if (files.length < 2) return;
+    const archive = buildStoredZip(files);
+    const blob = new Blob([archive], { type:"application/zip" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "conversation-code.zip";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+    showToast("تم تجهيز ملف ZIP يضم " + files.length + " ملفات");
+  }
+
   function renderRichContent(container, rawText) {
     const text = String(rawText || "");
-    const re = /```([^\n`]*)\n([\s\S]*?)```/g;
-    let last = 0, m;
-    while ((m = re.exec(text)) !== null) {
-      if (m.index > last) renderPlainMD(container, text.slice(last, m.index));
-      const lang = (m[1] || "Code").trim() || "Code";
-      const codeStr = m[2].replace(/\n$/, "");
-      const ext = LANG_EXT[lang.toLowerCase()] || "txt";
-      const card = document.createElement("div"); card.className = "code-card";
-      const head = document.createElement("div"); head.className = "code-head";
-      const ls = document.createElement("span"); ls.textContent = lang;
-      const acts = document.createElement("div"); acts.className = "code-head-actions";
-      const dl = document.createElement("button"); dl.type = "button"; dl.className = "code-action-btn"; dl.title = "تنزيل"; dl.appendChild(createIcon("download"));
-      dl.addEventListener("click", () => downloadFile(codeStr, "code." + ext, "text/plain;charset=utf-8"));
-      const cp = document.createElement("button"); cp.type = "button"; cp.className = "code-action-btn"; cp.title = "نسخ"; cp.appendChild(createIcon("copy"));
-      cp.addEventListener("click", () => copyText(codeStr, cp));
-      acts.appendChild(dl); acts.appendChild(cp); head.appendChild(ls); head.appendChild(acts);
-      const pre = document.createElement("pre"); const ce = document.createElement("code"); highlightCode(ce, codeStr, lang); pre.appendChild(ce);
-      card.appendChild(head); card.appendChild(pre); container.appendChild(card);
+    const re = /\x60{3}([^\n\x60]*)\n([\s\S]*?)\x60{3}/g;
+    let last = 0;
+    let match;
+    while ((match = re.exec(text)) !== null) {
+      if (match.index > last) renderPlainMD(container, text.slice(last, match.index));
+      const header = (match[1] || "").trim();
+      const lang = (header.split(/\s+/)[0] || "Code").trim();
+      const codeText = match[2].replace(/\n$/, "");
+      const extension = LANG_EXT[lang.toLowerCase()] || "txt";
+      const card = document.createElement("div");
+      card.className = "code-card";
+      const head = document.createElement("div");
+      head.className = "code-head";
+      const language = document.createElement("span");
+      language.textContent = lang;
+      const actions = document.createElement("div");
+      actions.className = "code-head-actions";
+
+      const download = document.createElement("button");
+      download.type = "button";
+      download.className = "code-action-btn";
+      download.title = "تنزيل";
+      download.appendChild(createIcon("download"));
+      download.addEventListener("click", () => downloadFile(codeText, "code." + extension, "text/plain;charset=utf-8"));
+
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "code-action-btn";
+      copy.title = "نسخ";
+      copy.appendChild(createIcon("copy"));
+      copy.addEventListener("click", () => copyText(codeText, copy));
+      actions.appendChild(download);
+      actions.appendChild(copy);
+      head.appendChild(language);
+      head.appendChild(actions);
+
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      highlightCode(code, codeText, lang);
+      pre.appendChild(code);
+      card.appendChild(head);
+      card.appendChild(pre);
+
+      if (lang.toLowerCase() === "html" || extension === "html") {
+        const previewButton = document.createElement("button");
+        previewButton.type = "button";
+        previewButton.className = "code-preview-toggle";
+        previewButton.textContent = "معاينة";
+        const frame = document.createElement("iframe");
+        frame.className = "html-preview-frame";
+        frame.title = "معاينة HTML معزولة";
+        frame.setAttribute("sandbox", "allow-scripts");
+        frame.hidden = true;
+        previewButton.addEventListener("click", () => {
+          const show = frame.hidden;
+          frame.hidden = !show;
+          if (show) frame.srcdoc = codeText;
+          previewButton.textContent = show ? "إخفاء المعاينة" : "معاينة";
+        });
+        actions.appendChild(previewButton);
+        card.appendChild(frame);
+      }
+
+      container.appendChild(card);
       last = re.lastIndex;
     }
     if (last < text.length) renderPlainMD(container, text.slice(last));
   }
 
+  function findUnarchivedBinaryNames(chat) {
+    const names = new Set();
+    const filePattern = /\b([a-zA-Z0-9_.() -]{1,100}\.(?:zip|7z|rar|png|jpe?g|webp|gif|pdf|docx?|xlsx?|pptx?|mp4|mp3))\b/gi;
+    (chat.messages || []).forEach(message => {
+      const narrative = String(message.content || "").replace(/\x60{3}[\s\S]*?\x60{3}/g, " ");
+      let match;
+      while ((match = filePattern.exec(narrative)) !== null) names.add(match[1].trim());
+    });
+    return Array.from(names);
+  }
   function renderThread() {
     const wrap = document.getElementById("threadContainer");
     wrap.textContent = "";
     if (!activeChat) {
-      const em = document.createElement("div"); em.className = "empty-state"; em.textContent = "اختر محادثة من القائمة الجانبية."; wrap.appendChild(em); return;
+      document.getElementById("downloadCodesBtn").classList.add("hidden");
+      renderModelLanding(isLoadingMore ? "loading" : undefined);
+      return;
     }
+
+    const trueModelId = resolveTrueModel(activeChat);
+    if (!trueModelId) {
+      activeChat = null;
+      document.getElementById("downloadCodesBtn").classList.add("hidden");
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "تم إخفاء السجل لأن حقلي model وconfig لا يثبتان نموذجاً معروفاً.";
+      wrap.appendChild(empty);
+      return;
+    }
+
+    activeModelId = trueModelId;
+    document.body.setAttribute("data-model", trueModelId);
     updateFavUI();
     try {
-      const u = new URL(window.location.href);
-      u.searchParams.set("model", activeModelId);
-      u.searchParams.set("id", activeChat.id);
-      window.history.replaceState({}, "", u.pathname + u.search);
+      const url = new URL(window.location.href);
+      url.searchParams.set("model", trueModelId);
+      url.searchParams.set("id", activeChat.id);
+      window.history.replaceState({}, "", url.pathname + url.search);
     } catch (e) {}
 
-    const mObj = MODELS.find(m => m.id === activeModelId) || MODELS[0];
-    const openBtn = document.getElementById("openInAppBtn");
-    openBtn.href = (activeChat.sourceUrl && /^https?:\/\//i.test(activeChat.sourceUrl)) ? activeChat.sourceUrl : mObj.appUrl;
+    const model = MODELS.find(item => item.id === trueModelId) || MODELS[0];
+    const openButton = document.getElementById("openInAppBtn");
+    openButton.href = activeChat.sourceUrl && /^https?:\/\//i.test(activeChat.sourceUrl) ? activeChat.sourceUrl : model.appUrl;
 
-    const col = chatColor(activeChat);
-    const head = document.createElement("div");
-    head.className = "thread-head" + (col ? " has-color" : "");
-    if (col) head.style.borderInlineStartColor = col;
+    const codeFiles = collectChatCodeFiles(activeChat);
+    document.getElementById("downloadCodesBtn").classList.toggle("hidden", codeFiles.length < 2);
 
-    const h1 = document.createElement("h1"); h1.className = "thread-title"; h1.textContent = displayTitle(activeChat);
-    const sub = document.createElement("div"); sub.className = "thread-sub";
-    const tc = document.createElement("span"); tc.className = "chip"; tc.textContent = detectTopic(activeChat);
-    const mc = document.createElement("span"); mc.textContent = activeChat.messages.length + " رسالة";
-    sub.appendChild(tc); sub.appendChild(mc);
-    head.appendChild(h1); head.appendChild(sub);
-    wrap.appendChild(head);
+    const color = chatColor(activeChat);
+    const header = document.createElement("div");
+    header.className = "thread-head" + (color ? " has-color" : "");
+    if (color) header.style.borderInlineStartColor = color;
 
-    const tr = (isTranslated && translationCache[activeChat.id]) || null;
+    const title = document.createElement("h1");
+    title.className = "thread-title";
+    title.textContent = displayTitle(activeChat);
+    const subtitle = document.createElement("div");
+    subtitle.className = "thread-sub";
+    const modelChip = document.createElement("span");
+    modelChip.className = "chip";
+    modelChip.textContent = model.name;
+    const topicChip = document.createElement("span");
+    topicChip.className = "chip";
+    topicChip.textContent = detectTopic(activeChat);
+    const count = document.createElement("span");
+    count.textContent = (activeChat.messages || []).length + " رسالة";
+    subtitle.appendChild(modelChip);
+    subtitle.appendChild(topicChip);
+    subtitle.appendChild(count);
+    header.appendChild(title);
+    header.appendChild(subtitle);
+    wrap.appendChild(header);
 
-    activeChat.messages.forEach((m, i) => {
-      const isUser = m.role.includes("user") || m.role === "human" || m.role === "prompter";
-      const text = (tr && tr[i]) ? tr[i] : m.content;
-      if (isUser) {
-        const uw = document.createElement("div"); uw.className = "user-wrap";
-        const u = document.createElement("div"); u.className = "user-msg"; u.textContent = text;
-        uw.appendChild(u);
-        if (text.length > 650) {
-          u.classList.add("collapsed");
-          const exp = document.createElement("button"); exp.type = "button"; exp.className = "expand-btn"; exp.textContent = "عرض كامل الرسالة";
-          exp.addEventListener("click", () => {
-            const c = u.classList.toggle("collapsed");
-            exp.textContent = c ? "عرض كامل الرسالة" : "إخفاء";
+    const cacheKey = activeChat.id + ":" + (prefs.translationLang || "ar");
+    const translatedMessages = (isTranslated && translationCache[cacheKey]) || null;
+    (activeChat.messages || []).forEach((message, index) => {
+      const userMessage = /user/.test(message.role || "") || message.role === "human" || message.role === "prompter";
+      const renderedText = translatedMessages && translatedMessages[index] ? translatedMessages[index] : String(message.content || "");
+      if (userMessage) {
+        const userWrap = document.createElement("div");
+        userWrap.className = "user-wrap";
+        const userBubble = document.createElement("div");
+        userBubble.className = "user-msg";
+        userBubble.textContent = renderedText;
+        userWrap.appendChild(userBubble);
+        if (renderedText.length > 650) {
+          userBubble.classList.add("collapsed");
+          const expand = document.createElement("button");
+          expand.type = "button";
+          expand.className = "expand-btn";
+          expand.textContent = "عرض كامل الرسالة";
+          expand.addEventListener("click", () => {
+            const collapsed = userBubble.classList.toggle("collapsed");
+            expand.textContent = collapsed ? "عرض كامل الرسالة" : "إخفاء";
           });
-          uw.appendChild(exp);
+          userWrap.appendChild(expand);
         }
-        wrap.appendChild(uw);
+        wrap.appendChild(userWrap);
       } else {
-        const ai = document.createElement("div"); ai.className = "ai-msg";
-        const ah = document.createElement("div"); ah.className = "ai-head";
-        ah.appendChild(createLogoSVG(activeModelId));
-        const ns = document.createElement("span"); ns.textContent = activeChat.model || mObj.name;
-        ah.appendChild(ns); ai.appendChild(ah);
+        const assistant = document.createElement("div");
+        assistant.className = "ai-msg";
+        const assistantHead = document.createElement("div");
+        assistantHead.className = "ai-head";
+        assistantHead.appendChild(createLogoSVG(trueModelId));
+        const modelName = document.createElement("span");
+        modelName.textContent = model.name;
+        assistantHead.appendChild(modelName);
+        assistant.appendChild(assistantHead);
 
-        if (prefs.showThinking && m.thinking) {
-          const det = document.createElement("details"); det.className = "thinking-box";
-          const sum = document.createElement("summary"); sum.textContent = "التفكير";
-          const tcDiv = document.createElement("div"); tcDiv.className = "thinking-content"; tcDiv.textContent = m.thinking;
-          det.appendChild(sum); det.appendChild(tcDiv); ai.appendChild(det);
+        if (prefs.showThinking && message.thinking) {
+          const details = document.createElement("details");
+          details.className = "thinking-box";
+          const summary = document.createElement("summary");
+          summary.textContent = "التفكير";
+          const thinking = document.createElement("div");
+          thinking.className = "thinking-content";
+          thinking.textContent = message.thinking;
+          details.appendChild(summary);
+          details.appendChild(thinking);
+          assistant.appendChild(details);
         }
 
-        const body = document.createElement("div"); body.className = "ai-body";
-        renderRichContent(body, text); ai.appendChild(body);
+        const body = document.createElement("div");
+        body.className = "ai-body";
+        renderRichContent(body, renderedText);
+        assistant.appendChild(body);
 
-        const acts = document.createElement("div"); acts.className = "msg-actions";
-        const cb = document.createElement("button"); cb.type = "button"; cb.className = "msg-copy-btn"; cb.title = "نسخ الرد"; cb.appendChild(createIcon("copy"));
-        cb.addEventListener("click", () => copyText(text, cb));
-        acts.appendChild(cb); ai.appendChild(acts);
-        wrap.appendChild(ai);
+        const actions = document.createElement("div");
+        actions.className = "msg-actions";
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "msg-copy-btn";
+        copy.title = "نسخ الرد";
+        copy.appendChild(createIcon("copy"));
+        copy.addEventListener("click", () => copyText(renderedText, copy));
+        actions.appendChild(copy);
+        assistant.appendChild(actions);
+        wrap.appendChild(assistant);
       }
     });
 
-    if (activeChat.sourceUrl) {
-      const pf = document.createElement("div"); pf.className = "prov-foot";
-      const sp = document.createElement("span"); sp.textContent = "الترخيص: " + (activeChat.license || "عام");
-      const a = document.createElement("a"); a.href = activeChat.sourceUrl; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "المصدر الأصلي ↗";
-      pf.appendChild(sp); pf.appendChild(a); wrap.appendChild(pf);
+    const missingFiles = findUnarchivedBinaryNames(activeChat);
+    if (missingFiles.length) {
+      const note = document.createElement("div");
+      note.className = "binary-note";
+      note.appendChild(document.createTextNode("هذا الملف غير مؤرشف في المصدر النصي — افتح المصدر الأصلي"));
+      const source = document.createElement("a");
+      source.href = activeChat.sourceUrl && /^https?:\/\//i.test(activeChat.sourceUrl) ? activeChat.sourceUrl : model.appUrl;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = " فتح المصدر";
+      note.appendChild(source);
+      wrap.appendChild(note);
     }
+
+    if (activeChat.sourceUrl) {
+      const footer = document.createElement("div");
+      footer.className = "prov-foot";
+      const license = document.createElement("span");
+      license.textContent = "الترخيص: " + (activeChat.license || "راجع المصدر");
+      const source = document.createElement("a");
+      source.href = activeChat.sourceUrl;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = "المصدر الأصلي ↗";
+      footer.appendChild(license);
+      footer.appendChild(source);
+      wrap.appendChild(footer);
+    }
+    rememberSessionChat(activeChat);
+  }
+  /* Translation */
+  async function translateText(value, targetLanguage) {
+    const text = String(value || "");
+    if (!text.trim()) return text;
+    const language = targetLanguage || prefs.translationLang || "ar";
+    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + encodeURIComponent(language) + "&dt=t&q=" + encodeURIComponent(text);
+    const response = await fetchWithTimeout(url, 12000);
+    if (!response.ok) throw new Error("Translation HTTP " + response.status);
+    const data = await response.json();
+    return Array.isArray(data) && Array.isArray(data[0]) ? data[0].map(part => part[0] || "").join("") : text;
   }
 
-  /* Translation */
-  async function translateText(str) {
-    const t = str.trim(); if (!t) return str;
-    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=" + encodeURIComponent(t);
-    const r = await fetchWithTimeout(url, 8000);
-    if (!r.ok) throw new Error("fail");
-    const d = await r.json();
-    return Array.isArray(d) && Array.isArray(d[0]) ? d[0].map(p => p[0] || "").join("") : str;
-  }
-  async function translateKeepingCode(str) {
-    const parts = String(str || "").split(/(```[\s\S]*?```)/g);
-    const out = [];
-    for (let i = 0; i < parts.length; i++) {
-      const p = parts[i]; if (!p) continue;
-      out.push((p.startsWith("```") && p.endsWith("```")) ? p : await translateText(p));
+  function splitTranslationText(value, maxLength) {
+    const text = String(value || "");
+    const chunks = [];
+    let start = 0;
+    while (start < text.length) {
+      let end = Math.min(start + (maxLength || 1800), text.length);
+      if (end < text.length) {
+        const boundary = text.lastIndexOf(" ", end);
+        if (boundary > start + 500) end = boundary;
+      }
+      chunks.push(text.slice(start, end));
+      start = end;
     }
-    return out.join("\n");
+    return chunks;
   }
+
+  async function translateKeepingCode(value, targetLanguage) {
+    const parts = String(value || "").split(/(\x60{3}[\s\S]*?\x60{3})/g);
+    const translations = parts.map(part => {
+      if (!part || /^\x60{3}[\s\S]*\x60{3}$/.test(part)) return Promise.resolve(part);
+      const chunks = splitTranslationText(part, 1800);
+      return Promise.all(chunks.map(chunk => translateText(chunk, targetLanguage))).then(result => result.join(""));
+    });
+    return (await Promise.all(translations)).join("");
+  }
+
   async function toggleTranslate() {
     if (!activeChat) return;
-    const btn = document.getElementById("translateBtn");
-    if (isTranslated) { isTranslated = false; btn.classList.remove("active"); renderThread(); return; }
-    if (translationCache[activeChat.id]) { isTranslated = true; btn.classList.add("active"); renderThread(); return; }
+    const button = document.getElementById("translateBtn");
+    if (isTranslated) {
+      isTranslated = false;
+      button.classList.remove("active");
+      renderThread();
+      return;
+    }
+
+    const targetLanguage = prefs.translationLang || "ar";
+    const cacheKey = activeChat.id + ":" + targetLanguage;
+    if (translationCache[cacheKey]) {
+      isTranslated = true;
+      button.classList.add("active");
+      renderThread();
+      return;
+    }
+
     showToast("جارٍ الترجمة…");
     try {
-      const out = [];
-      for (let i = 0; i < activeChat.messages.length; i++) out.push(await translateKeepingCode(activeChat.messages[i].content));
-      translationCache[activeChat.id] = out;
-      isTranslated = true; btn.classList.add("active"); renderThread(); showToast("تمت الترجمة");
-    } catch (e) { showToast("تعذّرت الترجمة حالياً"); }
+      const messages = await Promise.all((activeChat.messages || []).map(message => translateKeepingCode(message.content, targetLanguage)));
+      translationCache[cacheKey] = messages;
+      isTranslated = true;
+      button.classList.add("active");
+      renderThread();
+      showToast("اكتملت الترجمة");
+    } catch (error) {
+      showToast("تعذّرت الترجمة حالياً؛ لم تُغيّر نصوص المصدر");
+    }
   }
-
   function closePopovers() {
     document.getElementById("exportPopover").classList.add("hidden");
     document.getElementById("filterPopover").classList.add("hidden");
@@ -2099,6 +2400,15 @@
   });
 
   document.getElementById("translateBtn").addEventListener("click", toggleTranslate);
+  document.getElementById("downloadCodesBtn").addEventListener("click", () => { if (activeChat) downloadAllCodes(activeChat); });
+  document.getElementById("translationLang").addEventListener("change", function () {
+    prefs.translationLang = ["ar","en","fr","es","ru","de"].includes(this.value) ? this.value : "ar";
+    isTranslated = false;
+    document.getElementById("translateBtn").classList.remove("active");
+    savePrefs();
+    applyPrefs();
+    if (activeChat) renderThread();
+  });
   document.getElementById("readerFavBtn").addEventListener("click", () => toggleFav(activeChat));
 
   document.getElementById("exportMenuBtn").addEventListener("click", ev => {
