@@ -1,6 +1,7 @@
 import json
 import os
 import sys
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -41,9 +42,20 @@ def request_bytes(url, token=None):
         raise RuntimeError(f"Network error for {url}: {error}") from error
 
 
-def get_json(base, path, params, token=None):
+def get_json(base, path, params, token=None, retries=0):
     url = base + path + "?" + urlencode(params)
-    body = request_bytes(url, token)
+    body = None
+    for attempt in range(retries + 1):
+        try:
+            body = request_bytes(url, token)
+            break
+        except HttpFailure as error:
+            index_pending = path == "/filter" and error.status == 503 and "index is loading" in str(error).lower()
+            if not index_pending or attempt >= retries:
+                raise
+            delay = min(5 * (attempt + 1), 15)
+            print(f"RETRY_FILTER_503 attempt={attempt + 1} wait={delay}s url={url}", flush=True)
+            time.sleep(delay)
     try:
         return json.loads(body)
     except json.JSONDecodeError as error:
@@ -133,7 +145,7 @@ def validate_source(dataset, required_configs, gated):
                         "where": '"conversation_id"=' + "'" + conversation_id + "'",
                         "offset": 0,
                         "length": 20,
-                    }, token)
+                    }, token, retries=3)
                     conversation_rows = conversation.get("rows") or []
                     if not conversation_rows:
                         raise RuntimeError(f"{dataset}/{config}: conversation filter returned no rows")
