@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
     if (op === "conversation") {
       const cid = q.get("cid") || "";
       if (!/^[A-Za-z0-9._:-]{1,200}$/.test(cid)) return res.status(400).json({ error: "Invalid conversation id" });
-      url.searchParams.set("where", "conversation_id='" + cid + "'");
+      url.searchParams.set("where", '"conversation_id"=' + "'" + cid + "'");
     }
   }
   try {
