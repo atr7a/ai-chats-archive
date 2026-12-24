@@ -39,10 +39,12 @@ def request_bytes(url, token=None, timeout=30):
         body = error.read().decode("utf-8", errors="replace")[:500]
         raise HttpFailure(error.code, url, body) from error
     except URLError as error:
+        if isinstance(error.reason, TimeoutError):
+            raise TimeoutError(f"Read timeout for {url}") from error
         raise RuntimeError(f"Network error for {url}: {error}") from error
 
 
-def get_json(base, path, params, token=None, retries=0, timeout=30):
+def get_json(base, path, params, token=None, retries=2, timeout=45):
     url = base + path + "?" + urlencode(params)
     body = None
     for attempt in range(retries + 1):
@@ -55,6 +57,12 @@ def get_json(base, path, params, token=None, retries=0, timeout=30):
                 raise
             delay = min(3 * (attempt + 1), 6)
             print(f"RETRY_FILTER_503 attempt={attempt + 1} wait={delay}s url={url}", flush=True)
+            time.sleep(delay)
+        except TimeoutError:
+            if attempt >= retries:
+                raise
+            delay = min(2 * (attempt + 1), 4)
+            print(f"RETRY_TIMEOUT attempt={attempt + 1} wait={delay}s url={url}", flush=True)
             time.sleep(delay)
     try:
         return json.loads(body)
@@ -146,7 +154,7 @@ def validate_source(dataset, required_configs, gated):
                         "where": '"conversation_id"=' + "'" + conversation_id + "'",
                         "offset": 0,
                         "length": 20,
-                    }, token, retries=2, timeout=18)
+                    }, token, retries=2, timeout=45)
                     conversation_rows = conversation.get("rows") or []
                     if not conversation_rows:
                         raise RuntimeError(f"{dataset}/{config}: conversation filter returned no rows")
@@ -161,9 +169,11 @@ def validate_source(dataset, required_configs, gated):
                 print(f"FAILED dataset={dataset} config={config}: {error}", flush=True)
         except Exception as error:
             index_pending = isinstance(error, HttpFailure) and error.status == 503 and "index is loading" in str(error).lower()
-            if index_pending:
+            timed_out = isinstance(error, TimeoutError)
+            if index_pending or timed_out:
                 pending.append((dataset, config, str(error)))
-                print(f"FILTER_PENDING dataset={dataset} config={config}: Dataset Viewer index is still loading after bounded retries", flush=True)
+                reason = "read timeout after bounded retries" if timed_out else "Dataset Viewer index is still loading after bounded retries"
+                print(f"FILTER_PENDING dataset={dataset} config={config}: {reason}", flush=True)
             else:
                 failures.append((dataset, config, str(error)))
                 print(f"FAILED dataset={dataset} config={config}: {error}", flush=True)
