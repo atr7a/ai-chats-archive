@@ -3,31 +3,34 @@ const DATASETS = {
   tca003: "TheChatArchive/TCA-003",
   tca002: "TheChatArchive/TCA-002",
   tca001: "TheChatArchive/TCA-001",
-  wildchat: "allenai/WildChat-4.8M"
+  wildchat: "allenai/WildChat-4.8M",
+  sharechat: "sharechat-corpus/ShareChat"
 };
+const SHARECHAT_CONFIGS = new Set(["chatgpt","grok","gemini","perplexity","grok_in_x","claude","manus","deepseek","vercel_v0","kimi","qwen","copilot","doubao","zai","devv"]);
 const BASE = "https://datasets-server.huggingface.co";
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=900");
-  if (req.method !== "GET") {
-    res.setHeader("Allow", "GET");
-    return res.status(405).json({ error: "Method not allowed" });
-  }
+  if (req.method !== "GET") { res.setHeader("Allow", "GET"); return res.status(405).json({ error: "Method not allowed" }); }
   const q = new URL(req.url, "https://local.invalid").searchParams;
   const source = q.get("source") || "tca004";
   const dataset = DATASETS[source];
-  if (!dataset) return res.status(400).json({ error: "Unknown public dataset source" });
+  if (!dataset) return res.status(400).json({ error: "Unknown dataset source" });
+  const gated = source === "sharechat";
+  const token = process.env.HF_TOKEN;
+  if (gated && !token) return res.status(503).json({ error: "ShareChat v2 requires HF_TOKEN in Vercel project environment." });
+  res.setHeader("Cache-Control", gated ? "private, no-store" : "public, s-maxage=300, stale-while-revalidate=900");
   const op = q.get("op") || "rows";
-  if (!["splits", "rows", "search"].includes(op)) return res.status(400).json({ error: "Unsupported operation" });
-  const url = new URL(BASE + "/" + op);
+  if (!["splits", "rows", "search", "conversation"].includes(op)) return res.status(400).json({ error: "Unsupported operation" });
+  const url = new URL(BASE + (op === "conversation" ? "/filter" : "/" + op));
   url.searchParams.set("dataset", dataset);
   if (op !== "splits") {
     const config = q.get("config");
     const split = q.get("split") || "train";
     const offset = Number(q.get("offset") || 0);
-    const length = Number(q.get("length") || 30);
+    const length = Number(q.get("length") || (op === "conversation" ? 100 : 30));
     if (!config || !/^[A-Za-z0-9_.-]{1,100}$/.test(config)) return res.status(400).json({ error: "Invalid dataset config" });
+    if (gated && !SHARECHAT_CONFIGS.has(config)) return res.status(400).json({ error: "Unknown ShareChat platform configuration" });
     if (!/^[A-Za-z0-9_-]{1,50}$/.test(split)) return res.status(400).json({ error: "Invalid split" });
     if (!Number.isSafeInteger(offset) || offset < 0 || offset > 10000000) return res.status(400).json({ error: "Invalid offset" });
     if (!Number.isSafeInteger(length) || length < 1 || length > 100) return res.status(400).json({ error: "length must be between 1 and 100" });
@@ -40,16 +43,20 @@ module.exports = async (req, res) => {
       if (query.length < 2 || query.length > 200) return res.status(400).json({ error: "Search query must be 2–200 characters" });
       url.searchParams.set("query", query);
     }
+    if (op === "conversation") {
+      const cid = q.get("cid") || "";
+      if (!/^[A-Za-z0-9._:-]{1,200}$/.test(cid)) return res.status(400).json({ error: "Invalid conversation id" });
+      url.searchParams.set("where", "conversation_id='" + cid + "'");
+    }
   }
   try {
-    const upstream = await fetch(url.toString(), { headers: { "User-Agent": "OpenConversationsArchive/1.0" } });
+    const headers = { "User-Agent": "OpenConversationsArchive/1.0" };
+    if (gated) headers.Authorization = "Bearer " + token;
+    const upstream = await fetch(url.toString(), { headers });
     const body = await upstream.text();
     let data;
     try { data = JSON.parse(body); } catch { data = { error: "Dataset service returned invalid JSON" }; }
-    if (!upstream.ok) {
-      res.setHeader("Cache-Control", "no-store");
-      return res.status(upstream.status).json({ error: data.error || "Dataset service request failed", source, status: upstream.status });
-    }
+    if (!upstream.ok) { res.setHeader("Cache-Control", "no-store"); return res.status(upstream.status).json({ error: data.error || "Dataset service request failed", source, status: upstream.status }); }
     return res.status(200).json(data);
   } catch (error) {
     res.setHeader("Cache-Control", "no-store");
