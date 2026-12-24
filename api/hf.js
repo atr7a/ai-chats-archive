@@ -4,8 +4,10 @@ const DATASETS = {
   tca002: "TheChatArchive/TCA-002",
   tca001: "TheChatArchive/TCA-001",
   wildchat: "allenai/WildChat-4.8M",
-  sharechat: "sharechat-corpus/ShareChat"
+  sharechat: "sharechat-corpus/ShareChat",
+  sharechat_open: "anoynsharechat/sharechat"
 };
+const OPEN_SHARECHAT_CONFIGS = new Set(["chatgpt","claude","gemini","grok","perplexity"]);
 const SHARECHAT_CONFIGS = new Set(["chatgpt","grok_in_x","manus","deepseek","vercel_v0","kimi","qwen","copilot","doubao","zai","devv"]);
 const SHARECHAT_UNAVAILABLE_CONFIGS = new Set(["claude","gemini","perplexity"]);
 const BASE = "https://datasets-server.huggingface.co";
@@ -20,6 +22,7 @@ module.exports = async (req, res) => {
   const gated = source === "sharechat";
   const token = process.env.HF_TOKEN;
   const requestedConfig = q.get("config") || "";
+  if (source === "sharechat_open" && requestedConfig && !OPEN_SHARECHAT_CONFIGS.has(requestedConfig)) return res.status(400).json({ error: "Unknown public ShareChat model configuration", source, config: requestedConfig });
   if (gated && SHARECHAT_UNAVAILABLE_CONFIGS.has(requestedConfig)) {
     res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300");
     return res.status(501).json({ error: "This ShareChat configuration is not currently served by the live dataset viewer.", source, config: requestedConfig, status: 501 });
