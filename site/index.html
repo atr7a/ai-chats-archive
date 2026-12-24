@@ -505,7 +505,8 @@
     </div>
 
     <div class="tb-right">
-      <button id="translateBtn" class="icon-btn" type="button" title="ترجمة للعربية" aria-label="ترجمة"></button>
+      <button id="translateBtn" class="icon-btn" type="button" title="ترجمة" aria-label="ترجمة"></button>
+      <button id="downloadCodesBtn" class="icon-btn hidden" type="button" title="تنزيل جميع الأكواد (.zip)" aria-label="تنزيل جميع الأكواد"></button>
       <button id="readerFavBtn" class="icon-btn" type="button" title="حفظ في المفضلة" aria-label="مفضلة"></button>
       <button id="exportMenuBtn" class="icon-btn" type="button" title="نسخ أو تنزيل" aria-label="نسخ أو تنزيل"></button>
       <a id="openInAppBtn" class="icon-btn" href="#" target="_blank" rel="noopener noreferrer" title="فتح في التطبيق الأصلي" aria-label="فتح"></a>
@@ -574,6 +575,13 @@
       <button type="button" data-think-val="1">إظهار</button>
       <button type="button" data-think-val="0">إخفاء</button>
     </div>
+  </div>
+  <div class="setting-row">
+    <label for="translationLang">لغة الترجمة</label>
+    <select id="translationLang" class="fp-select">
+      <option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option>
+      <option value="es">Español</option><option value="ru">Русский</option><option value="de">Deutsch</option>
+    </select>
   </div>
 </div>
 
@@ -793,6 +801,10 @@
     document.querySelectorAll("#themeSeg button").forEach(b => b.classList.toggle("active", b.dataset.themeVal === prefs.theme));
     document.querySelectorAll("#fontSeg button").forEach(b => b.classList.toggle("active", b.dataset.fontVal === prefs.fontSize));
     document.querySelectorAll("#thinkSeg button").forEach(b => b.classList.toggle("active", (b.dataset.thinkVal === "1") === !!prefs.showThinking));
+    const languageSelect = document.getElementById("translationLang");
+    if (languageSelect) languageSelect.value = prefs.translationLang || "ar";
+    const translateButton = document.getElementById("translateBtn");
+    if (translateButton) translateButton.title = "ترجمة إلى " + ({ar:"العربية",en:"الإنجليزية",fr:"الفرنسية",es:"الإسبانية",ru:"الروسية",de:"الألمانية"}[prefs.translationLang || "ar"]);
   }
 
   function populateStaticIcons() {
@@ -800,6 +812,7 @@
     document.getElementById("homeSettingsBtn").appendChild(createIcon("gear"));
     document.getElementById("searchFilterBtn").appendChild(createIcon("filter"));
     document.getElementById("translateBtn").appendChild(createIcon("globe"));
+    document.getElementById("downloadCodesBtn").appendChild(createIcon("download"));
     document.getElementById("readerFavBtn").appendChild(createIcon("star"));
     document.getElementById("exportMenuBtn").appendChild(createIcon("copy"));
     document.getElementById("openInAppBtn").appendChild(createIcon("ext"));
@@ -934,7 +947,9 @@
   let readerRows = [];
   let activeChat = null;
   let isTranslated = false;
-  const translationCache = {};
+  const translationCache = Object.create(null);
+  let landingSuggested = [];
+  let landingLoading = false;
   let editingChat = null;
   let editingColorDraft = "";
 
@@ -983,6 +998,9 @@
   }
   function togglePin(chat, modelId) {
     if (!chat) return;
+    const trueModel = resolveTrueModel(chat);
+    if (!trueModel) return;
+    modelId = trueModel;
     const arr = prefs.pins || [];
     const idx = arr.findIndex(p => p.id === chat.id && p.modelId === modelId);
     if (idx >= 0) { arr.splice(idx, 1); showToast("أُلغي التثبيت"); }
@@ -990,6 +1008,22 @@
     prefs.pins = arr;
     savePrefs();
     renderDrawerList();
+  }
+
+  const SESSION_CHAT_KEY = "open_archive_read_cache_v6";
+  function readSessionChat(id) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SESSION_CHAT_KEY) || "[]");
+      return saved.find(entry => entry && entry.id === id) || null;
+    } catch (e) { return null; }
+  }
+  function rememberSessionChat(chat) {
+    if (!chat || !chat.id) return;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SESSION_CHAT_KEY) || "[]").filter(entry => entry && entry.id !== chat.id);
+      saved.unshift(chat);
+      sessionStorage.setItem(SESSION_CHAT_KEY, JSON.stringify(saved.slice(0, 15)));
+    } catch (e) {}
   }
 
   function pushHistory(chat) {
@@ -1354,13 +1388,18 @@
   /* Model Dedicated Workspace with Infinite Scroll Sidebar */
   function openModelWorkspace(modelId, preselectedChat) {
     activeModelId = modelId || "chatgpt";
-    const mObj = MODELS.find(m => m.id === activeModelId) || MODELS[0];
+    const mObj = MODELS.find(model => model.id === activeModelId) || MODELS[0];
+    if (preselectedChat && !isTrueModelChat(preselectedChat, activeModelId)) preselectedChat = null;
     activeQuery = "";
     nextOffset = 0;
     hasMore = true;
     isLoadingMore = false;
+    totalRows = 0;
     readerRows = [];
+    landingSuggested = [];
+    landingLoading = false;
     isTranslated = false;
+    activeChat = preselectedChat ? (readSessionChat(preselectedChat.id) || preselectedChat) : null;
     closePopovers();
 
     document.body.setAttribute("data-model", activeModelId);
@@ -1369,27 +1408,28 @@
     document.getElementById("readerModelName").textContent = mObj.name;
     document.getElementById("drawerSearch").value = "";
     document.getElementById("translateBtn").classList.remove("active");
+    document.getElementById("downloadCodesBtn").classList.add("hidden");
 
     document.getElementById("homeView").classList.add("hidden");
     document.getElementById("readerView").classList.remove("hidden");
 
-    if (preselectedChat) {
-      activeChat = preselectedChat;
+    if (activeChat) {
       pushHistory(activeChat);
       renderThread();
+      if (activeChat.isShareChat && (activeChat.messages || []).length <= 1) {
+        const current = activeChat;
+        openFullShareChat(current).then(() => {
+          rememberSessionChat(current);
+          if (activeChat === current) renderThread();
+        });
+      }
     } else {
-      const wrap = document.getElementById("threadContainer");
-      wrap.textContent = "";
-      const ld = document.createElement("div");
-      ld.className = "empty-state";
-      ld.appendChild(Object.assign(document.createElement("span"), { className:"loader" }));
-      wrap.appendChild(ld);
+      renderModelLanding("loading");
     }
 
-    loadMoreSidebar(!preselectedChat, true);
+    loadMoreSidebar(true);
     window.scrollTo(0, 0);
   }
-
   function mergeChats(existing, incoming) {
     const map = new Map();
     existing.forEach(c => map.set(c.id, c));
@@ -1409,58 +1449,150 @@
     return Array.from(map.values());
   }
 
-  async function loadMoreSidebar(autoSelectFirst, isReset) {
+  async function loadMoreSidebar(isReset) {
     if (isLoadingMore || (!hasMore && !isReset)) return;
     isLoadingMore = true;
-    const mObj = MODELS.find(m => m.id === activeModelId) || MODELS[0];
+    const model = MODELS.find(item => item.id === activeModelId) || MODELS[0];
     if (isReset) {
-      nextOffset = 0; hasMore = true; readerRows = [];
-      const box = document.getElementById("drawerList");
-      box.textContent = "";
-      const ld = document.createElement("div");
-      ld.className = "empty-state";
-      ld.appendChild(Object.assign(document.createElement("span"), { className:"loader" }));
-      box.appendChild(ld);
+      nextOffset = 0;
+      hasMore = true;
+      readerRows = [];
+      const list = document.getElementById("drawerList");
+      list.textContent = "";
+      const loader = document.createElement("div");
+      loader.className = "empty-state";
+      loader.appendChild(Object.assign(document.createElement("span"), { className:"loader" }));
+      list.appendChild(loader);
+      if (!activeChat) renderModelLanding("loading");
     } else {
       renderDrawerList();
     }
 
     try {
-      let loops = 0;
-      const targetMin = isReset ? 8 : readerRows.length + 1;
-      while (loops < 3 && hasMore && readerRows.length < targetMin) {
-        const res = await fetchModelBatch(mObj, activeQuery, nextOffset);
-        const step = res.sourceKey === "sharechat" ? (res.rawCount || 100) : (res.rawCount || 25);
-        nextOffset += step;
-        totalRows = res.total || 0;
-        if (!res.rawCount || (res.sourceKey === "sharechat" ? res.rawCount < 10 : res.rawCount < 5)) hasMore = false;
-        readerRows = mergeChats(readerRows, res.items);
-        loops++;
-        if (res.sourceKey !== "sharechat") break;
+      let batches = 0;
+      const requiredCount = isReset ? 6 : readerRows.length + 1;
+      while (batches < 3 && hasMore && readerRows.length < requiredCount) {
+        const result = await fetchModelBatch(model, activeQuery, nextOffset);
+        const consumed = Math.max(1, Number(result.rawCount) || 0);
+        nextOffset += consumed;
+        totalRows = result.total || totalRows;
+        if (!result.rawCount || result.rawCount < (result.pageLength || 100)) hasMore = false;
+        readerRows = mergeChats(readerRows, result.items.filter(item => isTrueModelChat(item, activeModelId)));
+        batches++;
       }
-
       isLoadingMore = false;
-      if (autoSelectFirst && !activeChat && readerRows.length) {
-        activeChat = readerRows[0];
-        await openFullShareChat(activeChat);
-        pushHistory(activeChat);
-        renderThread();
-      } else if (autoSelectFirst && isReset && !readerRows.length) {
-        const wrap = document.getElementById("threadContainer");
-        wrap.textContent = "";
-        const em = document.createElement("div");
-        em.className = "empty-state";
-        em.textContent = "لا توجد محادثات مطابقة.";
-        wrap.appendChild(em);
+      renderDrawerList();
+      if (!activeChat && isReset) {
+        landingSuggested = readerRows.filter(item => isTrueModelChat(item, activeModelId)).slice(0, 6);
+        renderModelLanding();
       }
-      renderDrawerList();
-    } catch (e) {
+    } catch (error) {
       isLoadingMore = false;
-      hasMore = false;
+      if (error && error.status === 501) hasMore = false;
       renderDrawerList();
+      if (!activeChat && isReset) renderModelLanding("unavailable");
     }
   }
 
+  function renderModelLanding(status) {
+    const wrap = document.getElementById("threadContainer");
+    wrap.textContent = "";
+    const model = MODELS.find(item => item.id === activeModelId) || MODELS[0];
+    const shell = document.createElement("section");
+    shell.className = "landing-view";
+
+    const header = document.createElement("div");
+    header.className = "landing-head";
+    const title = document.createElement("h1");
+    title.textContent = "محادثات " + model.name;
+    const source = document.createElement("p");
+    source.textContent = model.id === "chatgpt"
+      ? "المصادر الحية: sharechat/chatgpt وallenai/WildChat-4.8M"
+      : (model.sourceType === "tca004"
+        ? "المصدر الحي: TheChatArchive/TCA-004 · تطابق model/config فقط"
+        : "المصدر الحي: ShareChat v2 · " + model.scConfig);
+    header.appendChild(title);
+    header.appendChild(source);
+    shell.appendChild(header);
+
+    const grid = document.createElement("div");
+    grid.className = "chat-grid";
+    const visible = (landingSuggested.length ? landingSuggested : readerRows)
+      .filter(chat => isTrueModelChat(chat, activeModelId)).slice(0, 6);
+
+    if (status === "loading" || (landingLoading && !visible.length)) {
+      const message = document.createElement("div");
+      message.className = "empty-state";
+      message.textContent = "جارٍ جلب محادثات حقيقية من المصدر المحدد…";
+      grid.appendChild(message);
+    } else if (!visible.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = ["claude","gemini","perplexity"].includes(activeModelId)
+        ? "لا توجد حالياً محادثة يثبت فيها حقل model أو config هذا النموذج حرفياً. لا نعرض محادثات من نماذج أخرى بديلاً عنها."
+        : (status === "unavailable"
+          ? "المصدر الحي غير متاح حالياً. لم تُعرض أي بيانات بديلة أو تجريبية."
+          : "لم تصل سجلات مطابقة لهذا النموذج من مصدره الحي.");
+      grid.appendChild(empty);
+    } else {
+      visible.forEach(chat => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "chat-card";
+        const cardTitle = document.createElement("div");
+        cardTitle.className = "chat-card-title";
+        cardTitle.textContent = displayTitle(chat);
+        const firstUser = (chat.messages || []).find(message => /user|human|prompter/.test(message.role || ""));
+        const preview = document.createElement("div");
+        preview.className = "chat-card-desc";
+        preview.textContent = firstUser ? String(firstUser.content || "").replace(/\s+/g, " ").slice(0, 130) : "لا توجد رسالة مستخدم في العينة النصية.";
+        const footer = document.createElement("div");
+        footer.className = "chat-card-foot";
+        const count = document.createElement("span");
+        count.textContent = (chat.messages || []).length + " رسالة";
+        const kind = document.createElement("span");
+        kind.textContent = hasCode(chat) ? "كود" : "محادثة";
+        footer.appendChild(count);
+        footer.appendChild(kind);
+        card.appendChild(cardTitle);
+        card.appendChild(preview);
+        card.appendChild(footer);
+        card.addEventListener("click", () => openModelWorkspace(activeModelId, chat));
+        grid.appendChild(card);
+      });
+    }
+    shell.appendChild(grid);
+
+    const actions = document.createElement("div");
+    actions.className = "landing-suggest";
+    const suggest = document.createElement("button");
+    suggest.type = "button";
+    suggest.textContent = "اقتراح محادثات أخرى";
+    suggest.disabled = landingLoading || (!hasMore && !visible.length);
+    suggest.addEventListener("click", suggestMoreModelChats);
+    actions.appendChild(suggest);
+    shell.appendChild(actions);
+    wrap.appendChild(shell);
+  }
+
+  async function suggestMoreModelChats() {
+    if (landingLoading) return;
+    landingLoading = true;
+    renderModelLanding();
+    const previous = new Set(landingSuggested.map(chat => chat.id));
+    const start = readerRows.length;
+    if (hasMore) await loadMoreSidebar(false);
+    let candidates = readerRows.slice(start).filter(chat => isTrueModelChat(chat, activeModelId) && !previous.has(chat.id));
+    if (!candidates.length) candidates = readerRows.filter(chat => isTrueModelChat(chat, activeModelId) && !previous.has(chat.id));
+    if (!candidates.length) {
+      landingLoading = false;
+      renderModelLanding();
+      return;
+    }
+    landingSuggested = candidates.slice(0, 6);
+    landingLoading = false;
+    renderModelLanding();
+  }
   async function openFullShareChat(chat) {
     if (!chat || !chat.isShareChat || !chat.conversationId) return;
     try {
@@ -1482,7 +1614,7 @@
     editingColorDraft = chatColor(chat);
     document.getElementById("chatRenameInput").value = getChatMeta(chat.id).title || chat.title || "";
     const pinBtn = document.getElementById("chatPinActionBtn");
-    const pinned = isPinned(chat.id, activeModelId);
+    const pinned = isPinned(chat.id, resolveTrueModel(chat));
     pinBtn.textContent = "";
     pinBtn.appendChild(createIcon("pin", pinned));
     const ps = document.createElement("span");
@@ -1515,7 +1647,7 @@
   function makeDrawerRow(c) {
     const row = document.createElement("div");
     const col = chatColor(c);
-    const pinned = isPinned(c.id, activeModelId);
+    const pinned = isPinned(c.id, resolveTrueModel(c));
     row.className = "drawer-row" + (activeChat && activeChat.id === c.id ? " active" : "") + (col ? " has-color" : "");
     if (col) row.style.setProperty("--row-color", col);
 
@@ -1552,13 +1684,22 @@
     btn.addEventListener("contextmenu", ev => { ev.preventDefault(); openChatEditSheet(c); });
     btn.addEventListener("click", async () => {
       if (didLongPress) return;
-      activeChat = c;
+      const realModel = resolveTrueModel(c);
+      if (!realModel) { showToast("تعذّر تحديد النموذج الحقيقي لهذه المحادثة"); return; }
+      activeModelId = realModel;
+      activeChat = readSessionChat(c.id) || c;
       isTranslated = false;
       document.getElementById("translateBtn").classList.remove("active");
+      document.body.setAttribute("data-model", realModel);
+      document.getElementById("readerModelLogo").textContent = "";
+      document.getElementById("readerModelLogo").appendChild(createLogoSVG(realModel));
+      document.getElementById("readerModelName").textContent = (MODELS.find(item => item.id === realModel) || MODELS[0]).name;
       renderDrawerList();
       closeDrawer();
-      await openFullShareChat(activeChat);
+      renderThread();
       pushHistory(activeChat);
+      if (!readSessionChat(c.id) && activeChat.isShareChat) await openFullShareChat(activeChat);
+      rememberSessionChat(activeChat);
       renderThread();
       window.scrollTo(0, 0);
     });
@@ -1580,7 +1721,7 @@
     const box = document.getElementById("drawerList");
     box.textContent = "";
 
-    const pinnedList = (prefs.pins || []).filter(p => p.modelId === activeModelId);
+    const pinnedList = (prefs.pins || []).filter(p => p.modelId === activeModelId && isTrueModelChat(p, activeModelId));
     const pinnedIds = new Set(pinnedList.map(p => p.id));
 
     if (pinnedList.length) {
@@ -1591,7 +1732,7 @@
       pinnedList.forEach(c => box.appendChild(makeDrawerRow(c)));
     }
 
-    const others = readerRows.filter(c => !pinnedIds.has(c.id));
+    const others = readerRows.filter(c => !pinnedIds.has(c.id) && isTrueModelChat(c, activeModelId));
     if (others.length) {
       const h = document.createElement("div");
       h.className = "drawer-sec-lbl";
@@ -1610,12 +1751,7 @@
     if (isLoadingMore) {
       sent.appendChild(Object.assign(document.createElement("span"), { className:"loader" }));
     } else if (hasMore) {
-      const mb = document.createElement("button");
-      mb.type = "button";
-      mb.className = "load-more-btn";
-      mb.textContent = "تحميل المزيد";
-      mb.addEventListener("click", () => loadMoreSidebar(false, false));
-      sent.appendChild(mb);
+      sent.setAttribute("aria-label", "مرر لتحميل المزيد");
     }
     box.appendChild(sent);
   }
@@ -1877,7 +2013,7 @@
   document.getElementById("chatEditBackdrop").addEventListener("click", closeChatEditSheet);
   document.getElementById("chatPinActionBtn").addEventListener("click", () => {
     if (!editingChat) return;
-    togglePin(editingChat, activeModelId);
+    togglePin(editingChat, resolveTrueModel(editingChat));
     closeChatEditSheet();
   });
   document.getElementById("chatEditSaveBtn").addEventListener("click", () => {
@@ -1951,14 +2087,14 @@
   document.getElementById("drawerSearchBtn").addEventListener("click", () => {
     const q = (document.getElementById("drawerSearch").value || "").trim();
     if (q.length === 1) { showToast("اكتب حرفين على الأقل"); return; }
-    activeQuery = q; activeChat = null; loadMoreSidebar(true, true);
+    activeQuery = q; activeChat = null; loadMoreSidebar(true);
   });
   document.getElementById("drawerSearch").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("drawerSearchBtn").click(); });
 
   /* Infinite Scroll inside Sidebar */
   document.getElementById("drawerList").addEventListener("scroll", function () {
     if (this.scrollTop + this.clientHeight >= this.scrollHeight - 160) {
-      loadMoreSidebar(false, false);
+      loadMoreSidebar(false);
     }
   });
 
