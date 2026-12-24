@@ -617,17 +617,18 @@
   const SOURCE_LABELS = {
     tca004: "TheChatArchive/TCA-004",
     wildchat: "allenai/WildChat-4.8M",
-    sharechat: "ShareChat v2"
+    sharechat: "ShareChat v2",
+    sharechat_open: "anoynsharechat/sharechat"
   };
 
   /* 10 Real Models — 8 live directly from ShareChat v2 (HTTP 200!) + verified fallbacks */
   const MODELS = [
     { id:"chatgpt", name:"ChatGPT", color:"#10A37F", bg:"rgba(16,163,127,.10)", appUrl:"https://chatgpt.com/", sourceType:"combined", scConfig:"chatgpt" },
-    { id:"claude", name:"Claude", color:"#D97757", bg:"rgba(217,119,87,.12)", appUrl:"https://claude.ai/", sourceType:"tca004", scConfig:"claude" },
-    { id:"gemini", name:"Gemini", color:"#1A73E8", bg:"rgba(26,115,232,.10)", appUrl:"https://gemini.google.com/", sourceType:"tca004", scConfig:"gemini" },
+    { id:"claude", name:"Claude", color:"#D97757", bg:"rgba(217,119,87,.12)", appUrl:"https://claude.ai/", sourceType:"sharechat_open", scConfig:"claude" },
+    { id:"gemini", name:"Gemini", color:"#1A73E8", bg:"rgba(26,115,232,.10)", appUrl:"https://gemini.google.com/", sourceType:"sharechat_open", scConfig:"gemini" },
     { id:"grok", name:"Grok", color:"#111827", bg:"rgba(17,24,39,.08)", appUrl:"https://grok.com/", sourceType:"sharechat", scConfig:"grok_in_x" },
     { id:"deepseek", name:"DeepSeek", color:"#4D6BFE", bg:"rgba(77,107,254,.10)", appUrl:"https://chat.deepseek.com/", sourceType:"sharechat", scConfig:"deepseek" },
-    { id:"perplexity", name:"Perplexity", color:"#20808D", bg:"rgba(32,128,141,.10)", appUrl:"https://www.perplexity.ai/", sourceType:"tca004", scConfig:"perplexity" },
+    { id:"perplexity", name:"Perplexity", color:"#20808D", bg:"rgba(32,128,141,.10)", appUrl:"https://www.perplexity.ai/", sourceType:"sharechat_open", scConfig:"perplexity" },
     { id:"kimi", name:"Kimi", color:"#111827", bg:"rgba(17,24,39,.08)", appUrl:"https://kimi.moonshot.cn/", sourceType:"sharechat", scConfig:"kimi" },
     { id:"qwen", name:"Qwen", color:"#615CED", bg:"rgba(97,92,237,.11)", appUrl:"https://chat.qwen.ai/", sourceType:"sharechat", scConfig:"qwen" },
     { id:"copilot", name:"Copilot", color:"#0F6CBD", bg:"rgba(15,108,189,.10)", appUrl:"https://copilot.microsoft.com/", sourceType:"sharechat", scConfig:"copilot" },
@@ -1106,14 +1107,14 @@
     return {
       id: sourceKey + ":" + (r.conversation_id || r.id || r.content_hash || raw.row_idx),
       sourceKey: sourceKey,
-      config: String(r.config || ""),
+      config: String(r.config || (sourceKey === "sharechat_open" ? config : "")),
       title: title,
       model: String(r.model || r.model_name || srcMeta.model || (sourceKey === "wildchat" ? "ChatGPT" : "")),
       language: String(r.language || r.detected_language_final || ""),
       source: String(srcMeta.dataset || dsName),
       sourceUrl: String(srcMeta.source_url || r.source_url || ("https://huggingface.co/datasets/" + dsName)),
-      license: String(srcMeta.license || r.license || "راجع المصدر"),
-      licenseUrl: String(srcMeta.license_url || ("https://huggingface.co/datasets/" + dsName)),
+      license: String(srcMeta.license || r.license || (sourceKey === "sharechat_open" ? "CC BY-NC 4.0" : "راجع المصدر")),
+      licenseUrl: String(srcMeta.license_url || (sourceKey === "sharechat_open" ? "https://huggingface.co/datasets/anoynsharechat/sharechat" : ("https://huggingface.co/datasets/" + dsName))),
       messages: msgs
     };
   }
@@ -1193,6 +1194,20 @@
         total:good.reduce((sum, result) => sum + (result.total || 0), 0),
         sourceKey:good.some(result => result.sourceKey === "sharechat") ? "sharechat" : "wildchat"
       };
+    }
+    if (modelObj.sourceType === "sharechat_open") {
+      let primaryError = null;
+      try {
+        const primary = await fetchLive("sharechat_open", modelObj.scConfig, query, offset, 100, 9000);
+        primary.items = primary.items.filter(item => isTrueModelChat(item, modelObj.id));
+        if (primary.items.length) return primary;
+      } catch (error) {
+        primaryError = error;
+      }
+      const verifiedFallback = await fetchLive("tca004", "default", query, offset, 100, 9000);
+      verifiedFallback.items = verifiedFallback.items.filter(item => isTrueModelChat(item, modelObj.id));
+      if (verifiedFallback.items.length || !primaryError) return verifiedFallback;
+      throw primaryError;
     }
     if (modelObj.sourceType === "tca004") {
       const result = await fetchLive("tca004", "default", query, offset, 100, 9000);
@@ -1508,9 +1523,11 @@
     const source = document.createElement("p");
     source.textContent = model.id === "chatgpt"
       ? "المصادر الحية: sharechat/chatgpt وallenai/WildChat-4.8M"
-      : (model.sourceType === "tca004"
-        ? "المصدر الحي: TheChatArchive/TCA-004 · تطابق model/config فقط"
-        : "المصدر الحي: ShareChat v2 · " + model.scConfig);
+      : (model.sourceType === "sharechat_open"
+        ? "المصدر الحي البديل: anoynsharechat/sharechat · config مطابق حرفياً"
+        : (model.sourceType === "tca004"
+          ? "المصدر الحي: TheChatArchive/TCA-004 · تطابق model/config فقط"
+          : "المصدر الحي: ShareChat v2 · " + model.scConfig));
     header.appendChild(title);
     header.appendChild(source);
     shell.appendChild(header);
