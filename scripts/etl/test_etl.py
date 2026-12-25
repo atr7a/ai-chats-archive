@@ -39,6 +39,23 @@ class EtlRegressionTests(unittest.TestCase):
         self.assertIn("API_KEY=[REDACTED_SECRET]", redacted)
         self.assertTrue(redacted.endswith("\n"))
 
+    def test_devgpt_code_blocks_use_real_newlines(self):
+        parent = {"URL": "https://github.com/example/project/issues/1"}
+        share = {
+            "Status": 200,
+            "URL": "https://chatgpt.com/share/example",
+            "Conversations": [{
+                "Prompt": "Build a small example",
+                "Answer": "Here is the implementation",
+                "ListOfCode": [{"Type": "python", "Content": "print('ok')"}],
+            }],
+        }
+        row = sync._share_to_row(parent, share)
+        self.assertIsNotNone(row)
+        answer = row["messages"][1]["content"]
+        self.assertIn("\n\n```python", answer)
+        self.assertNotIn("\\n\\n", answer)
+
     def test_clean_transcript_is_not_changed(self):
         source = "The API_KEY variable is loaded from the environment."
         self.assertEqual(sync.redact_text(source), source)
