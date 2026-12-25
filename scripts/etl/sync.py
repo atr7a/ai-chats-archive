@@ -55,7 +55,15 @@ SECRET_PATTERNS = [
     re.compile(r"(?<![A-Za-z0-9])xox[baprs]-[A-Za-z0-9-]{10,}"),
     re.compile(r"(?<![A-Za-z0-9])(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}"),
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
-    re.compile(r"(?i)\b(?:OPENAI|ANTHROPIC|GEMINI|AWS|GITHUB|STRIPE|SLACK)_?(?:API_)?KEY\s*[:=]\s*['\"]?[^\s'\"]{16,}")
+    re.compile(r"(?i)\b(?:OPENAI|ANTHROPIC|GEMINI|AWS|GITHUB|STRIPE|SLACK|META|FACEBOOK|INSTAGRAM)_?(?:API_)?KEY\s*[:=]\s*['\"]?[^\s'\"]{16,}"),
+    re.compile(r"\bIGQV[A-Za-z0-9_-]{20,}\b"),
+    re.compile(r"\bEAA[A-Za-z0-9]{30,}\b"),
+    re.compile(r"\bIG[A-Z0-9]{30,}\b"),
+    re.compile(r"\bya29\.[A-Za-z0-9_-]{20,}\b"),
+    re.compile(r"\bGOCSPX-[A-Za-z0-9_-]{20,}\b"),
+    re.compile(r"(?i)\b(?:access_token|client_secret|refresh_token)\s*[:=]\s*['\"]?[A-Za-z0-9._~+/-]{20,}"),
+    re.compile(r"(?i)\bauthorization\s*:\s*bearer\s+[A-Za-z0-9._~+/-]{24,}"),
+    re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b")
 ]
 FENCE = chr(96) * 3
 FENCE_RE = re.compile(re.escape(FENCE) + r"([A-Za-z0-9_+.-]*)\s*\n([\s\S]*?)" + re.escape(FENCE))

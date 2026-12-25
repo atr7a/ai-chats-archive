@@ -26,7 +26,14 @@ cases = [
     "xoxb-" + "a-" * 10,
     "sk_live_" + "x" * 24,
     "OPENAI_API_KEY=" + "x" * 24,
-    "-----BEGIN PRIVATE KEY-----"
+    "-----BEGIN PRIVATE KEY-----",
+    "IGQV" + "a" * 40,
+    "EAAJ" + "B" * 40,
+    "ya29." + "q" * 30,
+    "GOCSPX-" + "x" * 30,
+    "access_token=" + "t" * 30,
+    "Authorization: Bearer " + "b" * 32,
+    "eyJ" + "a" * 12 + "." + "b" * 12 + "." + "c" * 12
 ]
 for sample in cases:
     assert detected(sample), "Credential-like string not detected: " + sample[:12]
