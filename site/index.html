@@ -319,6 +319,25 @@
 
   /* Thread Area */
   .thread-wrap { width:100%; max-width:760px; margin:0 auto; padding:22px 16px 76px; display:flex; flex-direction:column; gap:20px; }
+
+  .thread-scroll-controls {
+    position:fixed; inset-inline-end:14px; bottom:calc(22px + env(safe-area-inset-bottom));
+    z-index:48; display:flex; flex-direction:column; align-items:center; gap:7px;
+    pointer-events:none;
+  }
+  .thread-scroll-btn {
+    width:34px; height:34px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+    color:var(--text-2); background:color-mix(in srgb, var(--surface) 88%, transparent);
+    border:1px solid color-mix(in srgb, var(--border) 78%, transparent);
+    box-shadow:0 2px 9px rgba(15,23,42,.10); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    opacity:.88; pointer-events:auto; transition:opacity .16s ease, transform .16s ease, background .16s ease;
+    touch-action:manipulation;
+  }
+  .thread-scroll-btn:active { transform:scale(.92); }
+  .thread-scroll-btn:hover { opacity:1; background:var(--surface); }
+  .thread-scroll-btn .ico { width:17px; height:17px; }
+  @media (min-width:900px) { .thread-scroll-controls { inset-inline-end:max(22px, calc((100vw - 760px)/2 - 48px)); } }
+  @media (prefers-reduced-motion: reduce) { .thread-scroll-btn { transition:none; } }
   .thread-head { padding-bottom:12px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:6px; border-inline-start:3px solid transparent; }
   .thread-head.has-color { padding-inline-start:12px; }
   .thread-title { margin:0; font-size:19px; line-height:1.45; font-weight:700; word-break:break-word; direction:auto; text-align:start; }
@@ -558,6 +577,15 @@
 
     <main id="threadContainer" class="thread-wrap"></main>
   </div>
+</div>
+
+<div id="threadScrollControls" class="thread-scroll-controls hidden" aria-label="التنقل داخل المحادثة">
+  <button id="scrollThreadTop" class="thread-scroll-btn hidden" type="button" aria-label="العودة إلى أعلى المحادثة" title="إلى الأعلى">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+  <button id="scrollThreadBottom" class="thread-scroll-btn hidden" type="button" aria-label="الانتقال إلى أسفل المحادثة" title="إلى الأسفل">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
 </div>
 
 <!-- SETTINGS SHEET -->
@@ -2476,6 +2504,29 @@
     window.scrollTo(0, 0);
   }
 
+  function updateThreadScrollControls() {
+    const controls = document.getElementById("threadScrollControls");
+    const topButton = document.getElementById("scrollThreadTop");
+    const bottomButton = document.getElementById("scrollThreadBottom");
+    if (!controls || !topButton || !bottomButton) return;
+    const readerVisible = !document.getElementById("readerView").classList.contains("hidden");
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const hasLongThread = maxScroll > 220;
+    controls.classList.toggle("hidden", !readerVisible || !hasLongThread);
+    topButton.classList.toggle("hidden", !readerVisible || !hasLongThread || window.scrollY < 220);
+    bottomButton.classList.toggle("hidden", !readerVisible || !hasLongThread || maxScroll - window.scrollY < 220);
+  }
+  document.getElementById("scrollThreadTop").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  document.getElementById("scrollThreadBottom").addEventListener("click", () => {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  window.addEventListener("scroll", updateThreadScrollControls, { passive: true });
+  window.addEventListener("resize", updateThreadScrollControls, { passive: true });
+  const threadScrollObserver = new MutationObserver(updateThreadScrollControls);
+  threadScrollObserver.observe(document.getElementById("threadContainer"), { childList: true, subtree: true });
+
   /* Bind Events */
   document.getElementById("homeThemeBtn").addEventListener("click", () => { prefs.theme = prefs.theme === "dark" ? "light" : "dark"; savePrefs(); applyPrefs(); });
   document.getElementById("homeSettingsBtn").addEventListener("click", openSettings);
@@ -2611,6 +2662,7 @@
   renderModelGrid();
   renderResumeStrip();
   syncHomeMode();
+  updateThreadScrollControls();
 })();
 </script>
 </body>
