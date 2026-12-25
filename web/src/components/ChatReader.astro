@@ -35,7 +35,7 @@
   }
   function renderMarkdown(source: string) {
     let html = marked.parse(source, { gfm: true, breaks: false }) as string;
-    html = html.replace(/<pre><code/g, '<pre><bdi dir="ltr"><code').replace(/<\\/code><\\/pre>/g, "</code></bdi></pre>");
+    html = html.replace(/<pre><code/g, '<pre><bdi dir="ltr"><code').split("</code></pre>").join("</code></bdi></pre>");
     html = html.replace(/\$\$([\s\S]+?)\$\$/g, (_m, tex: string) => {
       try { return katex.renderToString(tex, { displayMode: true, throwOnError: false }); } catch { return escapeHtml(tex); }
     });
