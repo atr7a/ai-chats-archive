@@ -387,6 +387,11 @@ def main() -> None:
     for meta in SOURCES:
         dataset = meta["dataset"]
         stats = {"status":"pending","configs":{},"scanned_rows":0,"parquet_files":0}
+        if not NONCOMMERCIAL and (meta["license"] == "CC-BY-NC-4.0" or dataset == "TheChatArchive/TCA-004"):
+            stats["status"] = "skipped_noncommercial_policy"
+            source_stats[dataset] = stats
+            print(f"SKIP_SOURCE dataset={dataset} reason=non_commercial_license_policy_disabled", flush=True)
+            continue
         if meta["gated"] and not HF_TOKEN:
             stats["status"]="skipped_missing_hf_token"
             source_stats[dataset]=stats
@@ -473,7 +478,7 @@ def main() -> None:
         by_model_count[record["model"]]+=1
     manifest = {
         "schema_version":"1.0.0","generated_at":datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00","Z"),
-        "sync_status":"complete" if all(item["status"] in ("ok","skipped_missing_hf_token") for item in source_stats.values()) else "partial",
+        "sync_status":"complete" if all(item["status"] in ("ok","skipped_missing_hf_token","skipped_noncommercial_policy") for item in source_stats.values()) else "partial",
         "noncommercial_republish_enabled":NONCOMMERCIAL,
         "counts":{"indexed_conversations":len(selected),"unique_content_hashes":len({r["content_hash"] for r in selected}),
                   "completed_projects":len(completed),"seo_project_pages":min(MAX_PROJECT_PAGES,len(completed)),
