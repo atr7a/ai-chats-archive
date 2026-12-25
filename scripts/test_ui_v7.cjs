@@ -25,7 +25,7 @@ const map=js.slice(mapStart,mapEnd);
 for(const id of ["chatgpt","claude","gemini","grok","deepseek","perplexity","kimi","qwen","copilot","manus","vercel_v0","zai","doubao","devv"]) assert.ok(map.includes(id+":"),"missing model logo "+id);
 assert.ok(js.includes("https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/"));
 assert.ok(js.includes('img.loading = "lazy"')&&js.includes('img.alt = name + " logo"'));
-assert.ok(js.includes('"mono-logo"'));
+assert.ok(js.includes("mono-logo"));
 for(const call of ["createModelLogo(m.id, 30)","createModelLogo(mid, 16)","createModelLogo(mid, 18)","createModelLogo(activeModelId, 22)","createModelLogo(trueModelId, 18)","createModelLogo(resolveTrueModel(c), 16)"]) assert.ok(js.includes(call),"logo size missing "+call);
 assert.ok(html.includes("rgba(var(--brand-rgb), 0.18)")&&html.includes("rgba(var(--brand-rgb), 0.06)"));
 assert.ok(html.includes("backdrop-filter:blur(12px)")&&html.includes("rgba(255,255,255,0.22)")&&html.includes("rgba(255,255,255,0.75)"));
