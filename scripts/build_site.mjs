@@ -5,11 +5,11 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = path.join(ROOT, "site");
 const ARCH = path.join(SITE, "data", "archive");
-const BASE = "https://ai-chats-archive.vercel.app";
+const BASE = "https://atr7a.github.io/ai-chats-archive";
 const MAX_PAGES = Number(process.env.MAX_PROJECT_PAGES || 1000);
 const MODELS = {chatgpt:"ChatGPT",claude:"Claude",gemini:"Gemini",grok:"Grok",deepseek:"DeepSeek",perplexity:"Perplexity",kimi:"Kimi",qwen:"Qwen",copilot:"Copilot",manus:"Manus",devv:"Devv",vercel_v0:"Vercel v0",doubao:"Doubao",zai:"Z.ai"};
 const TAGS = {"completed-project":"Completed projects",programming:"Programming & development","design-frontend":"Design & interfaces","research-analysis":"Research & analysis","prompt-engineering":"Prompt engineering",general:"General"};
-const SOURCES = {"sharechat-corpus/ShareChat":"https://huggingface.co/datasets/sharechat-corpus/ShareChat","anoynsharechat/sharechat":"https://huggingface.co/datasets/anoynsharechat/sharechat","allenai/WildChat-4.8M":"https://huggingface.co/datasets/allenai/WildChat-4.8M","TheChatArchive/TCA-004":"https://huggingface.co/datasets/TheChatArchive/TCA-004","NAIST-SE/DevGPT v10":"https://zenodo.org/records/16392320"};
+const SOURCES = {"allenai/WildChat-4.8M":"https://huggingface.co/datasets/allenai/WildChat-4.8M","NAIST-SE/DevGPT v10":"https://zenodo.org/records/16392320"};
 function escapeHtml(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function safeJson(v){return JSON.stringify(v).replaceAll("<","\\\u003c").replaceAll(">","\\\u003e").replaceAll("&","\\\u0026");}
 function walk(dir){if(!fs.existsSync(dir))return[];return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):(e.isFile()&&e.name.endsWith(".json")&&e.name!=="manifest.json"?[p]:[]);});}
@@ -46,10 +46,7 @@ function docsPage(kind,manifest){
  if(kind==="sources"){
   const meta={
    "NAIST-SE/DevGPT v10":{url:"https://zenodo.org/records/16392320",original:"17,913 prompt/response pairs; 11,751 code snippets (not unique chats)",license:"CC-BY-4.0"},
-   "sharechat-corpus/ShareChat":{url:"https://huggingface.co/datasets/sharechat-corpus/ShareChat",original:"264,823 conversations reported for the source release",license:"CC-BY-NC-4.0"},
-   "anoynsharechat/sharechat":{url:"https://huggingface.co/datasets/anoynsharechat/sharechat",original:"142,808 conversations across five platforms",license:"CC-BY-NC-4.0"},
-   "allenai/WildChat-4.8M":{url:"https://huggingface.co/datasets/allenai/WildChat-4.8M",original:"3,199,860 conversations reported for the source release",license:"ODC-BY-1.0"},
-   "TheChatArchive/TCA-004":{url:"https://huggingface.co/datasets/TheChatArchive/TCA-004",original:"227,192 conversations reported for the collection",license:"Mixed per-record; collection non-commercial"}
+   "allenai/WildChat-4.8M":{url:"https://huggingface.co/datasets/allenai/WildChat-4.8M",original:"3,199,860 conversations reported for the source release",license:"ODC-BY-1.0"}
   };
   const sourceStats=manifest?.sources||{};
   const rows=Object.entries(meta).map(([name,m])=>{
