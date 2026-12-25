@@ -39,6 +39,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     checksums: list[str] = []
     shards: dict[str, str] = {}
+    asset_checksums: dict[str, str] = {}
     release_base = f"https://github.com/{REPOSITORY}/releases/download/{TAG}"
     for source in chunks:
         key = source.relative_to(ARCHIVE).as_posix()
@@ -50,10 +51,13 @@ def main() -> None:
                     zipped.write(block)
         digest = sha256(target)
         checksums.append(f"{digest}  {asset_name}")
+        asset_checksums[asset_name] = digest
         shards[key] = f"{release_base}/{asset_name}"
     index_target = OUT / "search-index.json"
     index_target.write_bytes(index_path.read_bytes())
-    checksums.append(f"{sha256(index_target)}  search-index.json")
+    index_digest = sha256(index_target)
+    checksums.append(f"{index_digest}  search-index.json")
+    asset_checksums["search-index.json"] = index_digest
     manifest = {
         "schema_version": "1.0.0",
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
@@ -64,6 +68,7 @@ def main() -> None:
             "shards": shards,
         },
         "checksums_file": f"{release_base}/SHA256SUMS",
+        "checksums": asset_checksums,
         "conversation_count": len(json.loads(index_path.read_text(encoding="utf-8")).get("documents", [])),
         "shard_count": len(shards),
     }
