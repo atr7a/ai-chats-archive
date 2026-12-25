@@ -7,7 +7,7 @@ export interface ArchiveConversation {
   messages: ArchiveMessage[]; artifacts?: { filename: string; language: string; content: string }[];
 }
 export interface ArchiveManifest {
-  schema_version: string; generated_at: string; assets: { index: string; shards: string[] };
+  schema_version: string; generated_at: string; assets: { index: string; shards: Record<string, string> };
   checksums: Record<string, string>;
 }
 const base = import.meta.env.BASE_URL;
@@ -25,3 +25,20 @@ export async function loadIndex(url: string): Promise<ArchiveConversation[]> {
   return Array.isArray(payload) ? payload : payload.documents ?? [];
 }
 export { base };
+
+export async function loadConversation(manifest: ArchiveManifest, entry: ArchiveConversation): Promise<ArchiveConversation> {
+  const asset = manifest.assets.shards[entry.shard || ""];
+  if (!asset) throw new Error("Conversation shard is missing from the release manifest.");
+  const response = await fetch(asset);
+  if (!response.ok) throw new Error(`Conversation shard unavailable (HTTP ${response.status}).`);
+  let payload: Blob = await response.blob();
+  if (asset.endsWith(".gz")) {
+    if (!("DecompressionStream" in globalThis)) throw new Error("This browser cannot decompress the archive shard.");
+    const stream = payload.stream().pipeThrough(new DecompressionStream("gzip"));
+    payload = await new Response(stream).blob();
+  }
+  const rows = JSON.parse(await payload.text()) as ArchiveConversation[];
+  const found = rows.find(row => row.id === entry.id);
+  if (!found) throw new Error("Conversation is not present in the referenced shard.");
+  return found;
+}
