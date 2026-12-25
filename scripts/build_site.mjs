@@ -27,8 +27,9 @@ function collectionLd(name,url,records){return {"@context":"https://schema.org",
 function seoDescription(record) {
  const source = [record.summary,...(record.messages||[]).map(message=>message.content)].join(" ");
  const fence = String.fromCharCode(96).repeat(3);
- const withoutCode = source.replace(new RegExp(fence+"[\\\\s\\\\S]*?"+fence,"g")," ");
- return withoutCode.replace(/https?:\\\\/\\\\/\\\\S+/g," ").replace(/\\\\s+/g," ").trim().slice(0,160);
+ const segments = source.split(fence).filter((_,index)=>index%2===0);
+ const withoutUrls = segments.join(" ").split(/\s+/).filter(token=>!/^https?:\/\//i.test(token)).join(" ");
+ return withoutUrls.replace(/\s+/g," ").trim().slice(0,160);
 }
 function projectPage(r){
 const model=MODELS[r.model]||r.model;const description=seoDescription(r);
@@ -59,7 +60,7 @@ const records=readRecords(),eligible=records.filter(r=>r.is_completed_project&&N
 eligible.sort((a,b)=>b.quality_score-a.quality_score||String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
 const selected=eligible.slice(0,MAX_PAGES);fs.mkdirSync(path.join(SITE,'projects'),{recursive:true});
 const desc='Explore verified public AI projects, practical solutions, source conversations, real code artifacts and complete implementation workflows curated by Open Archive.';
-const projectsHtml=shell('Completed AI projects and practical solutions | Open Archive',desc,'/projects/',listPage(selected),selected.length?'index,follow':'noindex,follow',selected.length?{"@context":"https://schema.org","@type":"CollectionPage",name:"Completed AI projects",description:desc,url:BASE+"/projects/",mainEntity:{"@type":"ItemList",numberOfItems:selected.length}}:null).replace("</body>","<script src=\\"/archive-search.js\\" defer></script></body>");
+const projectsHtml=shell('Completed AI projects and practical solutions | Open Archive',desc,'/projects/',listPage(selected),selected.length?'index,follow':'noindex,follow',selected.length?{"@context":"https://schema.org","@type":"CollectionPage",name:"Completed AI projects",description:desc,url:BASE+"/projects/",mainEntity:{"@type":"ItemList",numberOfItems:selected.length}}:null).replace("</body>",'<script src="/archive-search.js" defer></script></body>');
 fs.writeFileSync(path.join(SITE,'projects','index.html'),projectsHtml);
 for(const id of Object.keys(MODELS)){const rows=selected.filter(r=>r.model===id),dir=path.join(SITE,'models',id);fs.mkdirSync(dir,{recursive:true});const title=MODELS[id]+' public AI projects | Open Archive',d='Explore source-backed '+MODELS[id]+' projects with completed workflows, real code artifacts, useful context and practical implementation outcomes.';fs.writeFileSync(path.join(dir,'index.html'),shell(title,d,'/models/'+id+'/',"<main><section class=\"hero\"><div class=\"eyebrow\">MODEL ARCHIVE</div><h1>"+escapeHtml(MODELS[id])+" projects</h1><p class=\"lead\">"+escapeHtml(d)+"</p></section><section class=\"cards\">"+rows.slice(0,60).map(card).join("")+"</section></main>",rows.length>=10?'index,follow':'noindex,follow',rows.length>=10?{"@context":"https://schema.org","@type":"CollectionPage",name:title,url:BASE+'/models/'+id+'/'}:null));}
 const chatUrls=[];for(const r of selected){const dir=path.join(SITE,'chat',r.slug);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),projectPage(r));chatUrls.push('/chat/'+r.slug+'/');}
