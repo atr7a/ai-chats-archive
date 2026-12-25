@@ -31,7 +31,8 @@ assert.ok(html.includes("rgba(var(--brand-rgb), 0.18)")&&html.includes("rgba(var
 assert.ok(html.includes("backdrop-filter:blur(12px)")&&html.includes("rgba(255,255,255,0.22)")&&html.includes("rgba(255,255,255,0.75)"));
 const css=html.slice(html.indexOf("<style>"),html.indexOf("</style>"));
 const sides=[...css.matchAll(/(?:^|[;{]\s*)(left|right|border-left|border-right|padding-left|padding-right|margin-left|margin-right)\s*:\s*([^;}]+)/gm)].map(m=>({p:m[1],v:m[2].trim()}));
-assert.equal(sides.length,0,"physical CSS side properties must be removed");
+assert.equal(sides.length,2,"only the centered settings dialog may use physical left/right");
+assert.deepEqual(sides.map(x=>[x.p,x.v]).sort(),[["left","50%"],["right","auto"]],"settings sheet must use left:50% and right:auto");
 assert.ok(css.includes('html[dir="rtl"] .model-drawer')&&css.includes("transform:translateX(100%)"));
 assert.ok(css.includes('html[dir="ltr"] .model-drawer')&&css.includes("transform:translateX(-100%)"));
 assert.ok(css.includes("inset-inline-end:6px; min-width:215px;"));

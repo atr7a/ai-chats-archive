@@ -35,6 +35,10 @@ jobs:
         run: node scripts/test_ui_v7.cjs
       - name: Test ShareChat v2 routing and upstream 501 handling
         run: node scripts/test_sharechat_routing.cjs
+      - name: Check archive builder and ETL syntax
+        run: |
+          node --check scripts/build_site.mjs
+          python -m py_compile scripts/etl/sync.py scripts/validate_archive.py
       - name: Check Vercel API syntax
         run: node --check api/hf.js
       - name: Smoke-test live Hugging Face dataset APIs
