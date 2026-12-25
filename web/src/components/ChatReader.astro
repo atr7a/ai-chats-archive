@@ -39,7 +39,7 @@
   async function initIndex() {
     manifest = await loadManifest();
     if (!manifest.assets?.index) throw new Error("Release manifest has no index asset.");
-    index = await loadIndex(manifest.assets.index);
+    index = await loadIndex(manifest.assets.index, manifest);
   }
   function renderMarkdown(source: string) {
     let html = marked.parse(source, { gfm: true, breaks: false }) as string;
