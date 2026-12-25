@@ -419,7 +419,7 @@ def redact_text(value: Any) -> str:
     text = BEARER_RE.sub(lambda m: m.group(1) + "[REDACTED_SECRET]", text)
     text = DISCORD_WEBHOOK_RE.sub(lambda m: m.group(1) + "[REDACTED_SECRET]", text)
     text = PRIVATE_KEY_RE.sub(lambda m: m.group(1) + "[REDACTED_SECRET]" + m.group(3), text)
-    for pattern in VALUE_PATTERNS:
+    for pattern in SECRET_PATTERNS:
         text = pattern.sub("[REDACTED_SECRET]", text)
     return text
 
