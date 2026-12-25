@@ -36,10 +36,7 @@ CONFIG_TO_MODEL = {
     "vercel_v0":"vercel_v0", "zai":"zai"
 }
 SOURCES = [
-    {"dataset":"sharechat-corpus/ShareChat","configs":["grok_in_x","deepseek","kimi","qwen","copilot","manus","devv","doubao","vercel_v0","zai"],"gated":True,"kind":"flat","license":"CC-BY-NC-4.0"},
-    {"dataset":"anoynsharechat/sharechat","configs":["chatgpt","claude","gemini","grok","perplexity"],"gated":False,"kind":"url-group","license":"CC-BY-NC-4.0"},
     {"dataset":"allenai/WildChat-4.8M","configs":["default"],"gated":False,"kind":"record","license":"ODC-BY-1.0"},
-    {"dataset":"TheChatArchive/TCA-004","configs":["default"],"gated":False,"kind":"record","license":"unknown"}
 ]
 LICENSE_ALLOWLIST = {"ODC-BY-1.0","CC-BY-4.0","CC-BY-3.0","CC-BY-NC-4.0","MIT","APACHE-2.0","CC0-1.0","PUBLIC-DOMAIN"}
 CODE_EXT = {"html":"html","htm":"html","svg":"svg","js":"js","javascript":"js","jsx":"jsx","ts":"ts","tsx":"tsx","py":"py","python":"py","sql":"sql","json":"json","css":"css","md":"md","markdown":"md","sh":"sh","bash":"sh","yaml":"yml","yml":"yml","xml":"xml","java":"java","go":"go","rs":"rs"}
