@@ -1,30 +1,31 @@
-# سجل مصادر أرشيف المحادثات
+# Source ledger — Open Archive
 
-آخر مراجعة: 2026-12-24
+Last updated: 2026-12-25
 
-## مفهرسة داخل الموقع
+This archive publishes only the curated records written by the latest successful GitHub Actions ETL run. The original corpus population is an upstream property; it is not the number of records stored by Open Archive.
 
-| المصدر | الحجم المنشور | النوع | الترخيص/الوصول |
+| Source | Upstream volume (source-reported) | License / access | Adapter |
 |---|---:|---|---|
-| [TheChatArchive/TCA-004](https://huggingface.co/datasets/TheChatArchive/TCA-004) | 227,192 محادثة / 1,175,840 رسالة | محادثات بشرية فعلية من 23 مجموعة | استخدام بحثي غير تجاري للمجموعة ككل بسبب تراخيص بعض المصادر |
-| [TheChatArchive/TCA-003](https://huggingface.co/datasets/TheChatArchive/TCA-003) | 250,374 محادثة / 1,168,746 رسالة | مزيج من جلسات بشرية ومحتوى مولّد | تراخيص متعددة؛ يتم الاحتفاظ ببيانات المصدر |
-| [TheChatArchive/TCA-002](https://huggingface.co/datasets/TheChatArchive/TCA-002) | 10,000 محادثة | محادثات برمجة وجلسات coding agents | ترخيص متعدد المصادر |
-| [TheChatArchive/TCA-001](https://huggingface.co/datasets/TheChatArchive/TCA-001) | 276 محادثة طويلة | جلسات متعددة الأدوار | ترخيص متعدد المصادر |
-| [allenai/WildChat-4.8M](https://huggingface.co/datasets/allenai/WildChat-4.8M) | 3,199,860 محادثة في الإصدار الموصوف | محادثات ChatGPT opt-in بعد التصفية | ODC-BY-1.0 |
+| [DevGPT v10](https://zenodo.org/records/16392320) | 17,913 prompt/response pairs; 11,751 code snippets (not a unique-chat count) | CC-BY-4.0 | Zenodo ZIP read with HTTP Range; latest snapshot per source category |
+| [ShareChat v2](https://huggingface.co/datasets/sharechat-corpus/ShareChat) | 264,823 conversations reported for the source | CC-BY-NC-4.0; gated | Only the ten working configurations are attempted |
+| [anoynsharechat/sharechat](https://huggingface.co/datasets/anoynsharechat/sharechat) | Not stated in the source metadata | CC-BY-NC-4.0 | Conversation grouping uses r.url |
+| [WildChat-4.8M](https://huggingface.co/datasets/allenai/WildChat-4.8M) | 3,199,860 conversations reported for the source release | ODC-BY-1.0 | Bounded Parquet range reads |
+| [TCA-004](https://huggingface.co/datasets/TheChatArchive/TCA-004) | 227,192 conversations reported for the collection | Mixed row-level licenses; collection non-commercial | Only allowlisted row licenses are published |
 
-الموقع يستعلم من Dataset Viewer عند الطلب ويحمّل الصفحات فقط؛ لا ينسخ كامل المجموعات إلى مستودع Git أو حزمة Vercel. قد تتداخل بعض المجموعات، لذلك لا يُجمع عدد صفوفها على أنه عدد محادثات فريدة.
+## Counting rules
 
-## مصادر معروفة لم تُفهرس بعد
+- rows_scanned is the number of upstream rows inspected in the current ETL run.
+- published_unique_conversations is the number of selected, de-duplicated records actually written to the generated archive for that source.
+- Original source population is shown separately and must never be described as imported records.
+- DevGPT's prompt/response pair count is not equivalent to a unique-conversation count.
+- Duplicate conversation content is removed using SHA-256 over normalized role/content pairs.
 
-- [ShareChat v2](https://huggingface.co/datasets/sharechat-corpus/ShareChat): 264,823 محادثة و2,482,272 رسالة عبر 15 منصة. الوصول gated. نجح التحقق من صلاحية حساب Hugging Face وقراءة عينات streaming من 15 إعدادًا. يتطلب عرض المجموعة كاملة إضافة `HF_TOKEN` إلى Environment Variables في مشروع Vercel. لا تُعرض روابط المشاركة الأصلية لأن الإصدار v2 لا ينشرها.
-- [DevGPT v10](https://zenodo.org/records/16392320): 17,913 prompt/response و11,751 code snippets. CC-BY-4.0. ملف ZIP حجمه نحو 926.8 MB؛ يحتاج محولًا وفهرسًا منفصلًا قبل إدخاله في البحث الحي.
-- [LMSYS-Chat-1M](https://huggingface.co/datasets/lmsys/lmsys-chat-1m): مليون محادثة و25 نموذجًا. مجموعة gated وتتطلب قبول اتفاقيتها بشكل مستقل.
-- [OpenAssistant OASST2](https://huggingface.co/datasets/OpenAssistant/oasst2): مجموعة متعددة اللغات من أشجار الرسائل؛ يلزم بناء المحادثات من parent/child قبل عرضها كمحادثات كاملة.
+## License and privacy rules
 
-## قواعد النزاهة والخصوصية
+- ShareChat v2 and anoynsharechat/sharechat are non-commercial-only. Publishing them here does not grant commercial reuse rights.
+- TCA-004 is non-commercial at collection level and has per-record licenses. Unknown, incompatible, or unallowlisted record licenses are excluded.
+- DevGPT v10 retains CC-BY-4.0 attribution; WildChat retains ODC-BY-1.0.
+- Secret-like values are replaced in-place with [REDACTED_SECRET]; surrounding text, code, and conversation are retained.
+- The workflow reads bounded source rows and streams DevGPT JSON from Zenodo using HTTP Range. It does not commit raw source archives.
 
-1. لا تُجلب محادثات الحسابات الخاصة أو تتجاوز المصادقة أو الحذف.
-2. لا يُنشأ رابط مشاركة أصلي غير موجود في المصدر.
-3. يحتفظ كل سجل بمعرّف مصدره ورابط المجموعة والترخيص عندما تكون هذه البيانات متاحة.
-4. لا تُخلط المحادثات البشرية بالمحتوى الاصطناعي دون وسم واضح.
-5. لا يُستنتج أن مجموع السجلات في مجموعات متداخلة يساوي عدد محادثات فريدة.
+The live /sources/ page is generated from the actual ETL manifest after each successful run and reports real per-source scans, accepted records and status.

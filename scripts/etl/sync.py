@@ -66,6 +66,7 @@ SECRET_PATTERNS = [
     re.compile(r"(?i)\bauthorization\s*:\s*bearer\s+[A-Za-z0-9._~+/-]{24,}"),
     re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b"),
     re.compile(r"\bIG[A-Za-z0-9_-]{28,}\b"),
+    re.compile(r"(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{23,28}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{25,110}(?![A-Za-z0-9_-])"),
     re.compile(r"\bEA[A-Z]{1,3}[A-Za-z0-9_-]{28,}\b"),
     re.compile(r"(?<![A-Za-z0-9])(?=[A-Za-z0-9_-]{40,}(?![A-Za-z0-9]))(?=[A-Za-z0-9_-]*[a-z])(?=[A-Za-z0-9_-]*[A-Z])(?=[A-Za-z0-9_-]*\d)[A-Za-z0-9_-]{40,}\b")
 ]
@@ -361,7 +362,7 @@ def to_record(row: dict,dataset: str,config: str,source_meta: dict) -> tuple[dic
     completed = bool(complete and score>=70 and artifacts)
     tags = tags_for(messages,completed)
     source_url = source_url_for(row,dataset)
-    identity = source_url or "\n".join(re.sub(r"\s+"," ",m["content"]).strip().lower() for m in messages[:2])
+    identity = "\n".join(m["role"] + ":" + re.sub(r"\s+"," ",m["content"]).strip().lower() for m in messages)
     content_hash = hashlib.sha256(identity.encode("utf-8")).hexdigest()
     language = clean_text(pick(row,"language","lang") or "und").lower()
     if not re.fullmatch(r"[a-z]{2,3}(?:-[a-z0-9]{2,8})?",language): language="und"
@@ -373,7 +374,7 @@ def to_record(row: dict,dataset: str,config: str,source_meta: dict) -> tuple[dic
         "message_count":len(messages),"code_block_count":block_count,"has_artifacts":bool(artifacts),
         "artifacts":artifacts,"redacted_ratio":redacted,"quality_score":score,
         "is_completed_project":completed,"content_hash":content_hash,"updated_at":updated_at(row),
-        "messages":messages,"license":license_value,"license_url":license_url,
+        "messages":messages,"license":license_value,"is_non_commercial":(license_value == "CC-BY-NC-4.0" or dataset == "TheChatArchive/TCA-004"),"license_url":license_url,
         "attribution":attribution,"also_seen_in":[]
     },"accepted"
 

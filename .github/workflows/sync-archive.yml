@@ -2,7 +2,7 @@ name: Sync curated archive
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 5 * * 1"
+    - cron: "17 5 */3 * *"
   push:
     branches: [main]
     paths:
@@ -25,12 +25,13 @@ jobs:
     timeout-minutes: 360
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      ALLOW_NONCOMMERCIAL_REPUBLISH: ${{ vars.ALLOW_NONCOMMERCIAL_REPUBLISH || 'false' }}
-      MAX_SCAN_ROWS_PER_CONFIG: ${{ vars.MAX_SCAN_ROWS_PER_CONFIG || '50000' }}
-      MAX_OUTPUT_PER_MODEL: ${{ vars.MAX_OUTPUT_PER_MODEL || '5000' }}
-      MAX_ARCHIVE_RECORDS: ${{ vars.MAX_ARCHIVE_RECORDS || '20000' }}
+      ALLOW_NONCOMMERCIAL_REPUBLISH: ${{ vars.ALLOW_NONCOMMERCIAL_REPUBLISH || 'true' }}
+      MAX_SCAN_ROWS_PER_CONFIG: ${{ vars.MAX_SCAN_ROWS_PER_CONFIG || '25000' }}
+      MAX_OUTPUT_PER_MODEL: ${{ vars.MAX_OUTPUT_PER_MODEL || '2500' }}
+      MAX_ARCHIVE_RECORDS: ${{ vars.MAX_ARCHIVE_RECORDS || '12000' }}
       MAX_PROJECT_PAGES: ${{ vars.MAX_PROJECT_PAGES || '1000' }}
       MIN_QUALITY_SCORE: ${{ vars.MIN_QUALITY_SCORE || '45' }}
+      MAX_DEVGPT_ROWS: ${{ vars.MAX_DEVGPT_ROWS || '5000' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,15 +43,17 @@ jobs:
         with:
           node-version: "24"
       - name: Install Parquet and validation dependencies
-        run: python -m pip install --disable-pip-version-check pyarrow "fsspec[http]" requests Unidecode aiohttp
+        run: python -m pip install --disable-pip-version-check pyarrow "fsspec[http]" requests Unidecode aiohttp ijson
       - name: Check ETL and pre-render script syntax
         run: |
-          python -m py_compile scripts/etl/sync.py scripts/validate_archive.py
+          python -m py_compile scripts/etl/sync.py scripts/etl/run_sync.py scripts/etl/test_streaming_redaction.py scripts/validate_archive.py
           node --check scripts/build_site.mjs
       - name: Test ETL credential exclusion rules
         run: python scripts/etl/test_security.py
-      - name: Read real Hugging Face Parquet exports and curate records
-        run: python scripts/etl/sync.py
+      - name: Test value-only secret redaction and DevGPT adapter
+        run: python scripts/etl/test_streaming_redaction.py
+      - name: Read real Hugging Face datasets and DevGPT v10 with bounded streaming
+        run: python scripts/etl/run_sync.py
       - name: Pre-render SEO pages and search index
         run: node scripts/build_site.mjs
       - name: Validate schema, hashes, links, page quality and sitemap
