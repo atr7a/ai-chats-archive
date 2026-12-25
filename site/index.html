@@ -896,7 +896,7 @@
       svg.setAttribute("stroke-width", "2.2"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
       svg.appendChild(el("path", { d:"m8.5 5-6 7 6 7M23.5 5l-6 7 6 7M15 3l-6 18" }));
     } else if (id === "zai") {
-      const defs = el("defs", {}), gid = "zai-mark-gradient";
+      const defs = el("defs", {}), gid = "zai-mark-gradient-" + Math.random().toString(36).slice(2,8);
       const grad = el("linearGradient", { id:gid, x1:"0%", y1:"0%", x2:"100%", y2:"100%" });
       grad.appendChild(el("stop", { offset:"0%", "stop-color":"#A5B4FC" }));
       grad.appendChild(el("stop", { offset:"52%", "stop-color":"#64748B" }));
@@ -904,7 +904,7 @@
       defs.appendChild(grad); svg.appendChild(defs);
       svg.appendChild(el("path", { d:"M3 4h18v3L8 18h13v3H3v-3L16 7H3z", fill:"url(#" + gid + ")" }));
     } else if (id === "doubao") {
-      const defs = el("defs", {}), gid = "doubao-mark-gradient";
+      const defs = el("defs", {}), gid = "doubao-mark-gradient-" + Math.random().toString(36).slice(2,8);
       const grad = el("linearGradient", { id:gid, x1:"0%", y1:"100%", x2:"100%", y2:"0%" });
       grad.appendChild(el("stop", { offset:"0%", "stop-color":"#4F7DF3" }));
       grad.appendChild(el("stop", { offset:"52%", "stop-color":"#7C5CFF" }));
@@ -1088,6 +1088,7 @@
     uiLanguage = language === "ar" ? "ar" : "en";
     const previousY = window.scrollY;
     applyUiLanguage();
+    applyPrefs();
     renderResumeStrip();
     if (showOnlyFavs || activeHomeQuery.length >= 2) renderHomeResults();
     if (!document.getElementById("readerView").classList.contains("hidden")) {
