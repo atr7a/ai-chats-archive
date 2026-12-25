@@ -2,7 +2,10 @@
 """Regression tests for the canonical Open Archive ETL."""
 import unittest
 from pathlib import Path
-import sync
+try:
+    from . import sync
+except ImportError:
+    import sync
 
 class EtlRegressionTests(unittest.TestCase):
     def test_paused_sources_are_hard_excluded(self):
