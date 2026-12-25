@@ -441,6 +441,95 @@
   .html-preview-frame { display:block; width:100%; min-height:280px; border:1px solid var(--border); border-radius:10px; background:#fff; margin-top:10px; }
   .code-preview-toggle { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border:1px solid var(--border); border-radius:7px; font-size:11px; color:var(--text-2); background:var(--surface); }
   @media (max-width:560px) { .landing-view { padding:18px 12px 50px; } .landing-head h1 { font-size:19px; } .landing-view .chat-grid { grid-template-columns:1fr; } }
+
+  /* v7 — restrained glass system, consistent across models */
+  :root {
+    --bg:#F8F9FB; --surface:rgba(255,255,255,.82); --surface-2:rgba(244,246,249,.88);
+    --text:#151923; --text-2:#505968; --text-3:#7A8493; --border:#E5E7EB;
+    --accent:#667085; --user-bg:#F0F2F5; --code-bg:#F8F9FB; --code-head:#EDF0F4; --code-text:#202938;
+    --v0-mark:#111827;
+  }
+  html[data-theme="dark"], body[data-theme="dark"] {
+    --bg:#0B0D12; --surface:rgba(21,25,34,.72); --surface-2:rgba(28,33,44,.78);
+    --text:#ECEEF2; --text-2:#C0C6D0; --text-3:#8D96A5; --border:rgba(255,255,255,.08);
+    --accent:#ECEEF2; --user-bg:#1E222B; --code-bg:#0E1117; --code-head:#171C25; --code-text:#E6EAF0;
+    --shadow-sm:0 6px 22px rgba(0,0,0,.16); --shadow-md:0 16px 42px rgba(0,0,0,.38); --v0-mark:#F8FAFC;
+  }
+  body[data-theme="dark"] { background:#0B0D12; color:#ECEEF2; }
+  body[data-theme="dark"][data-model] {
+    --bg:#13151B; --surface:rgba(21,25,34,.76); --surface-2:rgba(29,34,44,.82);
+    --text:#ECEEF2; --text-2:#C0C6D0; --text-3:#9099A8; --border:rgba(255,255,255,.08);
+    --user-bg:#1E222B; --code-bg:#0E1117; --code-head:#171C25; --code-text:#E6EAF0; --accent:#ECEEF2;
+  }
+  body[data-theme="dark"] #homeView { min-height:100vh; background:#0B0D12; }
+  body[data-theme="dark"] .reader-shell { background:#13151B; }
+  body[data-theme="light"], body[data-theme="light"] #homeView, body[data-theme="light"] .reader-shell { background:#F8F9FB; }
+  .topbar {
+    background:color-mix(in srgb, var(--surface) 92%, transparent);
+    border-bottom:1px solid var(--border); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  }
+  .model-tile,.chat-card,.resume-card,.popover,.filter-popover,.settings-sheet,.model-drawer,
+  .search-wrap,.drawer-search input,.thread-scroll-btn {
+    background:var(--surface); border-color:var(--border);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  }
+  .model-tile,.chat-card,.resume-card { box-shadow:var(--shadow-sm); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+  .model-tile:hover {
+    transform:translateY(-2px); border-color:color-mix(in srgb,var(--tile-accent) 36%,var(--border));
+    box-shadow:0 12px 34px color-mix(in srgb,var(--tile-accent) 13%,transparent),var(--shadow-md);
+  }
+  .chat-card:hover,.resume-card:hover { border-color:color-mix(in srgb,var(--accent) 30%,var(--border)); }
+  .model-tile-icon {
+    width:54px;height:54px;border:1px solid color-mix(in srgb,var(--tile-accent) 18%,var(--border));
+    border-radius:17px;background:color-mix(in srgb,var(--tile-bg) 78%,var(--surface));
+  }
+  .model-tile .logo-svg { width:30px;height:30px; }
+  .logo-svg { flex-shrink:0; }
+  .brand-home { border:0;background:transparent;cursor:pointer; }
+  .brand-home:hover { opacity:.82; }
+  .lang-switch {
+    display:inline-flex;align-items:center;gap:2px;padding:3px;min-height:32px;
+    border:1px solid var(--border);border-radius:999px;background:color-mix(in srgb,var(--surface-2) 82%,transparent);
+    box-shadow:var(--shadow-sm);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+  .lang-option { min-width:31px;height:24px;padding:0 7px;border-radius:999px;color:var(--text-3);font-size:11px;font-weight:750;letter-spacing:.02em; }
+  .lang-option.active { background:var(--surface);color:var(--text);box-shadow:0 1px 5px rgba(0,0,0,.12); }
+  .lang-divider { color:var(--text-3);opacity:.55;font-size:10px; }
+  .home-back-btn {
+    display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;
+    border:1px solid var(--border);border-radius:999px;color:var(--text);background:var(--surface);
+    box-shadow:var(--shadow-sm);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    font-size:12.5px;font-weight:700;white-space:nowrap;
+  }
+  .home-back-btn.hidden { display:none !important; }
+  .home-back-btn:hover,.reader-home-btn:hover { border-color:color-mix(in srgb,var(--accent) 30%,var(--border)); }
+  .reader-home-btn { border:1px solid var(--border);background:var(--surface-2); }
+  .tb-left { gap:8px; } .tb-right { gap:5px; }
+  .brand-pill { max-width:min(42vw,260px); }
+  .search-wrap { border-radius:16px; }
+  .filter-popover,.popover,.settings-sheet { box-shadow:var(--shadow-md); }
+  .thread-wrap { padding-top:24px; }
+  .user-msg { background:var(--user-bg); }
+  .code-block,pre,.code-wrap { background:var(--code-bg);color:var(--code-text); }
+  .code-head,.code-toolbar { background:var(--code-head); }
+  .thread-title,.chat-card-title { color:var(--text); }
+  input,select,textarea { color:var(--text); }
+  @media (max-width:560px) {
+    .topbar { padding-inline:8px;gap:4px; }
+    .tb-left { gap:3px; } .tb-right { gap:2px; }
+    .brand-home { gap:5px;font-size:13px;padding:3px; }
+    .brand-home .logo-svg { width:20px;height:20px; }
+    .icon-btn { width:34px;height:34px; }
+    .lang-switch { min-height:30px;padding:2px; }
+    .lang-option { min-width:27px;height:23px;padding:0 5px; }
+    .home-back-btn { min-height:32px;gap:4px;padding:0 9px;font-size:11px; }
+    .home-back-btn .ico { width:15px;height:15px; }
+    .reader-home-btn { width:32px;height:32px; }
+    .brand-pill { gap:4px;padding-inline:3px;font-size:13px;max-width:31vw; }
+    .model-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+  }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important; } }
+
 </style>
 </head>
 <body data-theme="light">
@@ -449,18 +538,25 @@
 <div id="homeView">
   <header class="topbar">
     <div class="tb-left">
-      <div class="brand-home">
+      <button id="brandHomeBtn" class="brand-home" type="button" title="Home" aria-label="Home">
         <svg class="logo-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="16" rx="5" stroke="currentColor" stroke-width="1.9"/>
-          <path d="M7.5 10h9M7.5 14h5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M12 2.7 21 7.8v8.4L12 21.3 3 16.2V7.8L12 2.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="m3.4 7.9 8.6 5 8.6-5M12 13v8" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
         </svg>
-        <span>أرشيف المحادثات</span>
-      </div>
+        <span id="brandHomeName">Open Archive</span>
+      </button>
+      <button id="homeBackBtn" class="home-back-btn hidden" type="button" aria-label="Home">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+        <span id="homeBackLabel">Home</span>
+      </button>
     </div>
     <div class="tb-right">
-      <button id="homeFavToggle" class="icon-btn" type="button" title="المفضلة" aria-label="المفضلة"></button>
-      <button id="homeThemeBtn" class="icon-btn" type="button" title="المظهر" aria-label="تبديل المظهر"></button>
-      <button id="homeSettingsBtn" class="icon-btn" type="button" title="الإعدادات" aria-label="الإعدادات"></button>
+      <div class="lang-switch" role="group" aria-label="Interface language">
+        <button type="button" class="lang-option" data-ui-lang="en">EN</button><span class="lang-divider">|</span><button type="button" class="lang-option" data-ui-lang="ar">AR</button>
+      </div>
+      <button id="homeFavToggle" class="icon-btn" type="button" title="Favorites" aria-label="Favorites"></button>
+      <button id="homeThemeBtn" class="icon-btn" type="button" title="Theme" aria-label="Toggle theme"></button>
+      <button id="homeSettingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings"></button>
     </div>
   </header>
 
@@ -525,19 +621,23 @@
 <div id="readerView" class="reader-shell hidden">
   <header class="topbar">
     <div class="tb-left">
-      <button id="drawerOpenBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="القائمة">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M4 7h16M4 12h16M4 17h16"/>
-        </svg>
+      <button id="drawerOpenBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Conversation list">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <button id="brandBackBtn" class="brand-pill" type="button" title="العودة للرئيسية">
-        <span id="readerModelLogo"></span>
-        <span id="readerModelName"></span>
+      <button id="readerHomeBtn" class="icon-btn reader-home-btn" type="button" title="Home" aria-label="Home">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10Z"/></svg>
+      </button>
+      <button id="brandBackBtn" class="brand-pill" type="button" title="Home">
+        <span id="readerModelLogo"></span><span id="readerModelName"></span>
       </button>
     </div>
 
     <div class="tb-right">
-      <button id="translateBtn" class="icon-btn" type="button" title="ترجمة" aria-label="ترجمة"></button>
+      <div class="lang-switch" role="group" aria-label="Interface language">
+        <button type="button" class="lang-option" data-ui-lang="en">EN</button><span class="lang-divider">|</span><button type="button" class="lang-option" data-ui-lang="ar">AR</button>
+      </div>
+      <button id="readerThemeBtn" class="icon-btn" type="button" title="Theme" aria-label="Toggle theme"></button>
+      <button id="translateBtn" class="icon-btn" type="button" title="Translate" aria-label="Translate"></button>
       <button id="downloadCodesBtn" class="icon-btn hidden" type="button" title="تنزيل جميع الأكواد (.zip)" aria-label="تنزيل جميع الأكواد"></button>
       <button id="readerFavBtn" class="icon-btn" type="button" title="حفظ في المفضلة" aria-label="مفضلة"></button>
       <button id="exportMenuBtn" class="icon-btn" type="button" title="نسخ أو تنزيل" aria-label="نسخ أو تنزيل"></button>
@@ -765,10 +865,33 @@
       svg.setAttribute("stroke-linecap", "round");
       svg.appendChild(el("circle", { cx:"12", cy:"12", r:"8.5" }));
       svg.appendChild(el("path", { d:"M7.5 14.5c1.2-3.5 3-5.5 4.5-5.5s1.8 2.5 2.8 4.5c.8 1.5 1.8 1.8 2.7.5" }));
+    } else if (id === "vercel_v0") {
+      svg.setAttribute("viewBox", "0 0 32 24");
+      svg.setAttribute("fill", "var(--v0-mark)");
+      const word = el("text", { x:"1", y:"19", "font-size":"18", "font-family":"Arial, sans-serif", "font-weight":"800", "letter-spacing":"-1.2" });
+      word.textContent = "v0"; svg.appendChild(word);
+    } else if (id === "devv") {
+      svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "#6366F1");
+      svg.setAttribute("stroke-width", "2.2"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(el("path", { d:"m8.5 5-6 7 6 7M23.5 5l-6 7 6 7M15 3l-6 18" }));
+    } else if (id === "zai") {
+      const defs = el("defs", {}), gid = "zai-mark-gradient";
+      const grad = el("linearGradient", { id:gid, x1:"0%", y1:"0%", x2:"100%", y2:"100%" });
+      grad.appendChild(el("stop", { offset:"0%", "stop-color":"#A5B4FC" }));
+      grad.appendChild(el("stop", { offset:"52%", "stop-color":"#64748B" }));
+      grad.appendChild(el("stop", { offset:"100%", "stop-color":"#E2E8F0" }));
+      defs.appendChild(grad); svg.appendChild(defs);
+      svg.appendChild(el("path", { d:"M3 4h18v3L8 18h13v3H3v-3L16 7H3z", fill:"url(#" + gid + ")" }));
+    } else if (id === "doubao") {
+      const defs = el("defs", {}), gid = "doubao-mark-gradient";
+      const grad = el("linearGradient", { id:gid, x1:"0%", y1:"100%", x2:"100%", y2:"0%" });
+      grad.appendChild(el("stop", { offset:"0%", "stop-color":"#4F7DF3" }));
+      grad.appendChild(el("stop", { offset:"52%", "stop-color":"#7C5CFF" }));
+      grad.appendChild(el("stop", { offset:"100%", "stop-color":"#B7A7FF" }));
+      defs.appendChild(grad); svg.appendChild(defs);
+      svg.appendChild(el("path", { d:"M5 2.8h8.6a9.2 9.2 0 0 1 0 18.4H5V2.8Zm4.1 4v10.4h4.4a5.2 5.2 0 0 0 0-10.4H9.1Z", fill:"url(#" + gid + ")" }));
     } else {
-      svg.setAttribute("fill", "none");
-      svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "1.8");
+      svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "1.8");
       svg.appendChild(el("circle", { cx:"12", cy:"12", r:"8" }));
     }
     return svg;
@@ -809,7 +932,7 @@
 
   /* Preferences, Favorites, Pins, Custom Meta (Rename/Color) & History */
   const STORAGE_KEY = "open_archive_v6";
-  const defaultPrefs = { theme:"light", fontSize:"15.5px", showThinking:true, translationLang:"ar", favorites:[], pins:[], chatMeta:{}, history:[] };
+  const defaultPrefs = { theme:"light", fontSize:"15.5px", showThinking:true, translationLang:"ar", language:"en", favorites:[], pins:[], chatMeta:{}, history:[] };
   let prefs = Object.assign({}, defaultPrefs);
   try {
     const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("open_archive_v5") || localStorage.getItem("open_archive_v4") || localStorage.getItem("open_archive_prefs_v3");
@@ -823,6 +946,140 @@
     }
   } catch (e) {}
 
+
+  const UI_TRANSLATIONS = {
+    "أرشيف المحادثات":"Open Archive","الرئيسية":"Home","← الرئيسية":"← Home",
+    "اختر نموذجاً للبدء بالقراءة":"Choose a model to read","ابحث في جميع النماذج…":"Search models, topics or prompts…","بحث":"Search",
+    "مسح البحث":"Clear search","خيارات الفلترة":"Search filters","فلترة":"Filter","خيارات البحث":"Search filters",
+    "نطاق البحث (النموذج)":"Search scope (model)","كل النماذج":"All models","اللغة":"Language","كل اللغات":"All languages",
+    "العربية":"Arabic","الإنجليزية":"English","بدون القصيرة":"Hide short chats","كود فقط":"Code only","تابع القراءة":"Continue reading",
+    "نتائج البحث":"Search results","المفضلة":"Favorites","المحادثات المحفوظة":"Saved conversations",
+    "لا توجد محادثات في المفضلة بعد.":"No saved conversations yet.","لا توجد نتائج تطابق البحث والفلاتر الحالية.":"No results match the current search and filters.",
+    "المظهر":"Appearance","تبديل المظهر":"Toggle appearance","الإعدادات":"Settings","القائمة":"Conversation list",
+    "العودة للرئيسية":"Back to home","ترجمة":"Translate","تنزيل جميع الأكواد (.zip)":"Download all code files (.zip)",
+    "حفظ في المفضلة":"Save to favorites","مفضلة":"Favorite","نسخ أو تنزيل":"Copy or download","فتح في التطبيق الأصلي":"Open original app","فتح":"Open",
+    "مشاركة وتصدير":"Share & export","محادثات النموذج":"Model conversations","إغلاق":"Close","بحث داخل هذا النموذج…":"Search this model…",
+    "التنقل داخل المحادثة":"Conversation navigation","العودة إلى أعلى المحادثة":"Back to top","إلى الأعلى":"Top",
+    "الانتقال إلى أسفل المحادثة":"Go to bottom","إلى الأسفل":"Bottom","إعدادات القراءة":"Reader settings",
+    "فاتح":"Light","داكن":"Dark","حجم الخط":"Font size","صغير":"Small","متوسط":"Medium","كبير":"Large",
+    "مقاطع التفكير (Thinking)":"Reasoning sections (Thinking)","إظهار":"Show","إخفاء":"Hide","لغة الترجمة":"Translation language",
+    "تخصيص المحادثة":"Customize conversation","إعادة التسمية":"Rename","عنوان مخصص للمحادثة…":"Custom conversation title…",
+    "لون التمييز":"Accent color","إعادة تعيين":"Reset","حفظ":"Save","بدون":"None","أخضر":"Green","أزرق":"Blue",
+    "برتقالي":"Orange","بنفسجي":"Purple","وردي":"Pink","بدون عنوان":"Untitled","المستخدم":"User","المساعد":"Assistant",
+    "موبايل":"Mobile","تطوير ويب":"Web development","خوادم وAPIs":"Servers & APIs","قواعد بيانات":"Databases",
+    "Python وAI":"Python & AI","برمجة":"Coding","عام":"General","تم النسخ":"Copied","تعذّر النسخ":"Copy failed",
+    "أُزيلت من المفضلة":"Removed from favorites","حُفظت في المفضلة":"Saved to favorites","أُلغي التثبيت":"Unpinned",
+    "تم التثبيت أعلى القائمة":"Pinned to the top","اكتب حرفين على الأقل":"Enter at least two characters",
+    "جارٍ البحث في المصادر الحية المعيّنة لكل نموذج…":"Searching the live sources assigned to each model…",
+    "المصادر الحية: sharechat/chatgpt (إن توفر) وanoynsharechat/chatgpt وallenai/WildChat-4.8M":"Live sources: sharechat/chatgpt (when available), anoynsharechat/chatgpt and allenai/WildChat-4.8M",
+    "المصدر الحي البديل: anoynsharechat/sharechat · config مطابق حرفياً":"Alternative live source: anoynsharechat/sharechat · exact config match",
+    "المصدر الحي: TheChatArchive/TCA-004 · تطابق model/config فقط":"Live source: TheChatArchive/TCA-004 · exact model/config match only",
+    "المصدر الحي: ShareChat v2 · ":"Live source: ShareChat v2 · ",
+    "جارٍ جلب محادثات حقيقية من المصدر المحدد…":"Loading real conversations from the selected source…",
+    "لا توجد حالياً محادثة يثبت فيها حقل model أو config هذا النموذج حرفياً. لا نعرض محادثات من نماذج أخرى بديلاً عنها.":"No conversation currently verifies this model in its model or config field. Other models are never substituted.",
+    "المصدر الحي غير متاح حالياً. لم تُعرض أي بيانات بديلة أو تجريبية.":"The live source is currently unavailable. No substitute or sample data is shown.",
+    "لم تصل سجلات مطابقة لهذا النموذج من مصدره الحي.":"No matching records were returned by this model's live source.",
+    "لا توجد رسالة مستخدم في العينة النصية.":"No user message is present in this text sample.","اقتراح محادثات أخرى":"Suggest more conversations",
+    "مثبتة":"Pinned","المحادثات":"Conversations","لا توجد محادثات.":"No conversations found.","مرر لتحميل المزيد":"Scroll to load more",
+    "تثبيت أو تعديل":"Pin or customize","تعديل المحادثة":"Edit conversation","تعذّر تحديد النموذج الحقيقي لهذه المحادثة":"Could not verify this conversation's model",
+    "جارٍ الترجمة…":"Translating…","اكتملت الترجمة":"Translation complete",
+    "تعذّرت الترجمة حالياً؛ لم تُغيّر نصوص المصدر":"Translation failed; source text was not changed",
+    "مرفقات مسجلة في بيانات المصدر":"Attachments recorded in source metadata",
+    "تم إخفاء السجل لأن حقلي model وconfig لا يثبتان نموذجاً معروفاً.":"This record is hidden because its model and config fields do not verify a known model.",
+    "عرض كامل الرسالة":"Show full message","التفكير":"Thinking","نسخ الرد":"Copy response",
+    "هذا الملف غير مؤرشف في المصدر النصي — افتح المصدر الأصلي":"This file is not archived in the text source — open the original source",
+    " فتح المصدر":" Open source","راجع المصدر":"See source","المصدر الأصلي ↗":"Original source ↗",
+    "تم حفظ التخصيص":"Customization saved","تمت إعادة التعيين":"Customization reset","معاينة":"Preview",
+    "إخفاء المعاينة":"Hide preview","معاينة HTML معزولة":"Isolated HTML preview","تنزيل":"Download","نسخ":"Copy"
+  };
+  const UI_REVERSE_TRANSLATIONS = Object.fromEntries(Object.entries(UI_TRANSLATIONS).map(([ar,en]) => [en,ar]));
+  let uiLanguage = "en";
+  try {
+    const storedLanguage = localStorage.getItem("open_archive_language");
+    uiLanguage = storedLanguage === "ar" ? "ar" : (storedLanguage === "en" ? "en" : (prefs.language === "ar" ? "ar" : "en"));
+  } catch (e) {}
+  function localizeUiText(value) {
+    const raw = String(value || ""), valueTrimmed = raw.trim();
+    if (!valueTrimmed) return raw;
+    if (uiLanguage === "en") {
+      if (Object.prototype.hasOwnProperty.call(UI_TRANSLATIONS, valueTrimmed)) return raw.replace(valueTrimmed, UI_TRANSLATIONS[valueTrimmed]);
+      let match = /^(\d+)\s+رسالة(?:\s*[·•]\s*كود)?$/.exec(valueTrimmed);
+      if (match) return match[1] + " messages" + (valueTrimmed.includes("كود") ? " · code" : "");
+      match = /^(\d+)\s+محادثة$/.exec(valueTrimmed);
+      if (match) return match[1] + " conversations";
+      match = /^نتائج "([\s\S]*)"$/.exec(valueTrimmed);
+      if (match) return 'Search results for "' + match[1] + '"';
+      match = /^محادثات (.+)$/.exec(valueTrimmed);
+      if (match) return "Conversations · " + match[1];
+      match = /^الترخيص: (.*)$/.exec(valueTrimmed);
+      if (match) return "License: " + match[1];
+    } else {
+      if (Object.prototype.hasOwnProperty.call(UI_REVERSE_TRANSLATIONS, valueTrimmed)) return raw.replace(valueTrimmed, UI_REVERSE_TRANSLATIONS[valueTrimmed]);
+      let match = /^(\d+) messages(?:\s*[·•]\s*code)?$/.exec(valueTrimmed);
+      if (match) return match[1] + " رسالة" + (valueTrimmed.includes("code") ? " · كود" : "");
+      match = /^(\d+) conversations$/.exec(valueTrimmed);
+      if (match) return match[1] + " محادثة";
+      match = /^Search results for "([\s\S]*)"$/.exec(valueTrimmed);
+      if (match) return 'نتائج "' + match[1] + '"';
+      match = /^Conversations · (.+)$/.exec(valueTrimmed);
+      if (match) return "محادثات " + match[1];
+      match = /^License: (.*)$/.exec(valueTrimmed);
+      if (match) return "الترخيص: " + match[1];
+    }
+    return raw;
+  }
+  function isSourceContentNode(node) {
+    const parent = node && node.parentElement;
+    return !!(parent && parent.closest("script, style, pre, code, .user-msg, .ai-body, .thinking-content, .chat-card-title, .chat-card-desc, .drawer-item-title, .resume-title, .thread-title, .artifact-row"));
+  }
+  function localizeUiTree(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (!isSourceContentNode(walker.currentNode)) nodes.push(walker.currentNode);
+    nodes.forEach(node => { node.nodeValue = localizeUiText(node.nodeValue); });
+    if (root.nodeType === 1) {
+      const elements = [root].concat(Array.from(root.querySelectorAll ? root.querySelectorAll("[placeholder],[title],[aria-label]") : []));
+      elements.forEach(el => ["placeholder","title","aria-label"].forEach(attr => {
+        if (el.hasAttribute && el.hasAttribute(attr)) el.setAttribute(attr, localizeUiText(el.getAttribute(attr)));
+      }));
+    }
+  }
+  function syncLanguageButtons() {
+    document.querySelectorAll("[data-ui-lang]").forEach(button => {
+      const active = button.dataset.uiLang === uiLanguage;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+  function applyUiLanguage() {
+    document.documentElement.lang = uiLanguage;
+    document.documentElement.dir = uiLanguage === "ar" ? "rtl" : "ltr";
+    try { localStorage.setItem("open_archive_language", uiLanguage); } catch (e) {}
+    prefs.language = uiLanguage;
+    savePrefs();
+    syncLanguageButtons();
+    localizeUiTree(document.body);
+    syncHomeMode();
+  }
+  function setUiLanguage(language) {
+    uiLanguage = language === "ar" ? "ar" : "en";
+    const previousY = window.scrollY;
+    applyUiLanguage();
+    renderResumeStrip();
+    if (showOnlyFavs || activeHomeQuery.length >= 2) renderHomeResults();
+    if (!document.getElementById("readerView").classList.contains("hidden")) {
+      renderDrawerList();
+      if (activeChat) renderThread();
+      window.scrollTo({ top:previousY, behavior:"auto" });
+    }
+    localizeUiTree(document.body);
+  }
+  function toggleTheme() {
+    prefs.theme = prefs.theme === "dark" ? "light" : "dark";
+    savePrefs();
+    applyPrefs();
+  }
   function savePrefs() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs)); } catch (e) {} }
   function getChatMeta(id) { return prefs.chatMeta[id] || {}; }
   function displayTitle(chat) {
@@ -836,9 +1093,12 @@
     document.body.setAttribute("data-theme", prefs.theme);
     document.documentElement.style.setProperty("--font-size", prefs.fontSize);
 
-    const ht = document.getElementById("homeThemeBtn");
-    ht.textContent = "";
-    ht.appendChild(createIcon(prefs.theme === "dark" ? "sun" : "moon"));
+    [document.getElementById("homeThemeBtn"), document.getElementById("readerThemeBtn")].forEach(button => {
+      if (!button) return;
+      button.textContent = "";
+      button.appendChild(createIcon(prefs.theme === "dark" ? "sun" : "moon"));
+    });
+    syncLanguageButtons();
 
     document.querySelectorAll("#themeSeg button").forEach(b => b.classList.toggle("active", b.dataset.themeVal === prefs.theme));
     document.querySelectorAll("#fontSeg button").forEach(b => b.classList.toggle("active", b.dataset.fontVal === prefs.fontSize));
@@ -1399,7 +1659,9 @@
     const showResults = showOnlyFavs || activeHomeQuery.length >= 2;
     document.getElementById("homeModelsSection").classList.toggle("hidden", showResults);
     document.getElementById("homeResultsSection").classList.toggle("hidden", !showResults);
-    document.getElementById("homeTitle").textContent = showOnlyFavs ? "المفضلة" : (activeHomeQuery.length >= 2 ? "نتائج البحث" : "اختر نموذجاً للبدء بالقراءة");
+    document.getElementById("homeTitle").textContent = showOnlyFavs ? (uiLanguage === "en" ? "Favorites" : "المفضلة") : (activeHomeQuery.length >= 2 ? (uiLanguage === "en" ? "Search results" : "نتائج البحث") : (uiLanguage === "en" ? "Choose a model to read" : "اختر نموذجاً للبدء بالقراءة"));
+    document.getElementById("homeBackBtn").classList.toggle("hidden", !showResults);
+    document.getElementById("homeBackLabel").textContent = uiLanguage === "en" ? "Home" : "الرئيسية";
     document.getElementById("searchClearBtn").classList.toggle("hidden", !(document.getElementById("homeSearch").value || "").length);
   }
 
@@ -1418,8 +1680,8 @@
 
     const grid = document.getElementById("homeChatGrid");
     grid.textContent = "";
-    document.getElementById("homeListTitle").textContent = showOnlyFavs ? "المحادثات المحفوظة" : ('نتائج "' + activeHomeQuery + '"');
-    document.getElementById("homeListCount").textContent = filtered.length ? (filtered.length + " محادثة") : "";
+    document.getElementById("homeListTitle").textContent = showOnlyFavs ? (uiLanguage === "en" ? "Saved conversations" : "المحادثات المحفوظة") : (uiLanguage === "en" ? 'Search results for "' + activeHomeQuery + '"' : 'نتائج "' + activeHomeQuery + '"');
+    document.getElementById("homeListCount").textContent = filtered.length ? (filtered.length + (uiLanguage === "en" ? " conversations" : " محادثة")) : "";
 
     if (!filtered.length) {
       const em = document.createElement("div");
@@ -1628,15 +1890,15 @@
     const header = document.createElement("div");
     header.className = "landing-head";
     const title = document.createElement("h1");
-    title.textContent = "محادثات " + model.name;
+    title.textContent = (uiLanguage === "en" ? "Conversations · " : "محادثات ") + model.name;
     const source = document.createElement("p");
     source.textContent = model.id === "chatgpt"
-      ? "المصادر الحية: sharechat/chatgpt (إن توفر) وanoynsharechat/chatgpt وallenai/WildChat-4.8M"
+      ? (uiLanguage === "en" ? "Live sources: sharechat/chatgpt (when available), anoynsharechat/chatgpt and allenai/WildChat-4.8M" : "المصادر الحية: sharechat/chatgpt (إن توفر) وanoynsharechat/chatgpt وallenai/WildChat-4.8M")
       : (model.sourceType === "sharechat_open"
-        ? "المصدر الحي البديل: anoynsharechat/sharechat · config مطابق حرفياً"
+        ? (uiLanguage === "en" ? "Alternative live source: anoynsharechat/sharechat · exact config match" : "المصدر الحي البديل: anoynsharechat/sharechat · config مطابق حرفياً")
         : (model.sourceType === "tca004"
-          ? "المصدر الحي: TheChatArchive/TCA-004 · تطابق model/config فقط"
-          : "المصدر الحي: ShareChat v2 · " + model.scConfig));
+          ? (uiLanguage === "en" ? "Live source: TheChatArchive/TCA-004 · exact model/config match only" : "المصدر الحي: TheChatArchive/TCA-004 · تطابق model/config فقط")
+          : (uiLanguage === "en" ? "Live source: ShareChat v2 · " : "المصدر الحي: ShareChat v2 · ") + model.scConfig));
     header.appendChild(title);
     header.appendChild(source);
     shell.appendChild(header);
@@ -2496,12 +2758,20 @@
   function closeDrawer() { document.getElementById("modelDrawer").classList.remove("open"); document.getElementById("drawerBackdrop").classList.remove("open"); }
   function backHome() {
     closePopovers(); closeDrawer();
+    showOnlyFavs = false; activeHomeQuery = ""; searchResults = [];
+    filterModel = "all"; filterLang = "all"; filterCodeOnly = false; filterNoShort = true;
+    document.getElementById("homeSearch").value = "";
+    document.getElementById("filterModel").value = "all";
+    document.getElementById("filterLang").value = "all";
+    document.getElementById("filterCodeOnly").classList.remove("active");
+    document.getElementById("filterNoShort").classList.add("active");
+    updateFavUI(); updateFilterIndicator();
     try { window.history.replaceState({}, "", window.location.pathname); } catch (e) {}
     document.body.removeAttribute("data-model");
     document.getElementById("readerView").classList.add("hidden");
     document.getElementById("homeView").classList.remove("hidden");
     syncHomeMode();
-    window.scrollTo(0, 0);
+    window.scrollTo({ top:0, behavior:"smooth" });
   }
 
   function updateThreadScrollControls() {
@@ -2528,7 +2798,12 @@
   threadScrollObserver.observe(document.getElementById("threadContainer"), { childList: true, subtree: true });
 
   /* Bind Events */
-  document.getElementById("homeThemeBtn").addEventListener("click", () => { prefs.theme = prefs.theme === "dark" ? "light" : "dark"; savePrefs(); applyPrefs(); });
+  document.getElementById("homeThemeBtn").addEventListener("click", toggleTheme);
+  document.getElementById("readerThemeBtn").addEventListener("click", toggleTheme);
+  document.querySelectorAll("[data-ui-lang]").forEach(button => button.addEventListener("click", () => setUiLanguage(button.dataset.uiLang)));
+  document.getElementById("brandHomeBtn").addEventListener("click", backHome);
+  document.getElementById("homeBackBtn").addEventListener("click", backHome);
+  document.getElementById("readerHomeBtn").addEventListener("click", backHome);
   document.getElementById("homeSettingsBtn").addEventListener("click", openSettings);
   document.getElementById("settingsCloseBtn").addEventListener("click", closeSettings);
   document.getElementById("settingsBackdrop").addEventListener("click", closeSettings);
@@ -2603,7 +2878,6 @@
   document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("click", () => { prefs.fontSize = b.dataset.fontVal; savePrefs(); applyPrefs(); }));
   document.querySelectorAll("#thinkSeg button").forEach(b => b.addEventListener("click", () => { prefs.showThinking = b.dataset.thinkVal === "1"; savePrefs(); applyPrefs(); if (activeChat) renderThread(); }));
 
-  document.getElementById("brandBackBtn").addEventListener("click", backHome);
   document.getElementById("drawerHomeBtn").addEventListener("click", backHome);
   document.getElementById("drawerOpenBtn").addEventListener("click", openDrawer);
   document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
@@ -2657,6 +2931,16 @@
   /* Init */
   populateStaticIcons();
   applyPrefs();
+  applyUiLanguage();
+  const uiMutationObserver = new MutationObserver(records => {
+    records.forEach(record => Array.from(record.addedNodes || []).forEach(node => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        if (!isSourceContentNode(node)) node.nodeValue = localizeUiText(node.nodeValue);
+      } else if (node.nodeType === Node.ELEMENT_NODE) localizeUiTree(node);
+    }));
+  });
+  uiMutationObserver.observe(document.body,{childList:true,subtree:true});
+  localizeUiTree(document.body);
   updateFavUI();
   updateFilterIndicator();
   renderModelGrid();
