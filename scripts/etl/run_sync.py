@@ -63,7 +63,6 @@ def message_from_with_redaction(item: Any):
     return message
 etl.message_from = message_from_with_redaction
 # Messages are sanitized before record creation, so keep the conversation rather than dropping it.
-etl.contains_credentials = lambda messages: False
 
 _original_source_url_for = etl.source_url_for
 def safe_source_url_for(row: dict, dataset: str):
@@ -219,7 +218,7 @@ def to_record_with_reference(row: dict, dataset: str, config: str, source_meta: 
     return record, reason
 etl.to_record = to_record_with_reference
 etl.SOURCES.append({"dataset": DEV_DATASET, "configs": ["default"], "gated": False, "kind": "record", "license": "CC-BY-4.0"})
-etl.NONCOMMERCIAL = os.getenv("ALLOW_NONCOMMERCIAL_REPUBLISH", "true").lower() == "true"
+etl.NONCOMMERCIAL = os.getenv("ALLOW_NONCOMMERCIAL_REPUBLISH", "false").lower() == "true"
 if not etl.NONCOMMERCIAL:
     raise RuntimeError("Non-commercial datasets are disabled; review licenses before running.")
 
