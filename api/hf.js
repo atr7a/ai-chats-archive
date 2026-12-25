@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
   if (source === "sharechat_open" && requestedConfig && !OPEN_SHARECHAT_CONFIGS.has(requestedConfig)) return res.status(400).json({ error: "Unknown public ShareChat model configuration", source, config: requestedConfig });
   if (gated && SHARECHAT_UNAVAILABLE_CONFIGS.has(requestedConfig)) {
     res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300");
-    return res.status(501).json({ error: "This ShareChat configuration is not currently served by the live dataset viewer.", source, config: requestedConfig, status: 501 });
+    return res.status(501).json({ error: "This ShareChat v2 config is upstream-disabled (HTTP 501); use the matching anoynsharechat/sharechat config instead.", source, config: requestedConfig, status: 501 });
   }
   if (gated && !token) return res.status(503).json({ error: "ShareChat v2 requires HF_TOKEN in Vercel project environment." });
   res.setHeader("Cache-Control", gated ? "private, no-store" : "public, s-maxage=300, stale-while-revalidate=900");

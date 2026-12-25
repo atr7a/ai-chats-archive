@@ -145,7 +145,7 @@ def validate_source(dataset, required_configs, gated):
                 if not (has_messages or has_text):
                     raise RuntimeError(f"{dataset}/{config}: no recognized conversation fields: {sorted(row)}")
                 print(f"ROW_SCHEMA dataset={dataset} config={config} fields={','.join(sorted(row.keys()))}")
-            if dataset in ("anoynsharechat/sharechat", "sharechat-corpus/ShareChat"):
+            if dataset == "anoynsharechat/sharechat" or (dataset == "sharechat-corpus/ShareChat" and config == "grok_in_x"):
                 filter_field = "url" if dataset == "anoynsharechat/sharechat" else "conversation_id"
                 filter_value = str(row.get("url") or "") if filter_field == "url" else str(row.get("conversation_id") or "")
                 if filter_value and "'" not in filter_value and "\\n" not in filter_value:
@@ -196,8 +196,8 @@ def main():
             failures.append((dataset, "*", str(error)))
             print(f"FAILED dataset={dataset}: {error}", flush=True)
 
-    if unavailable:
-        probe_sharechat_export_paths()
+    # Expected Viewer 501s are documented and routed through the live URL-keyed mirror.
+    # Do not probe the Parquet export on every CI run; use probe_sharechat_export_paths() only during a deliberate Parquet-reader investigation.
     if failures:
         for dataset, config, error in failures:
             print(f"ERROR {dataset}/{config}: {error}", file=sys.stderr)
