@@ -8,7 +8,7 @@ export interface ArchiveConversation {
 }
 export interface ArchiveManifest {
   schema_version: string; generated_at: string; assets: { index: string; shards: Record<string, string> };
-  checksums: Record<string, string>;
+  checksums_file?: string; conversation_count?: number; shard_count?: number;
 }
 const base = import.meta.env.BASE_URL;
 export async function loadManifest(): Promise<ArchiveManifest> {
