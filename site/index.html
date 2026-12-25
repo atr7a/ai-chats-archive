@@ -530,6 +530,27 @@
   }
   @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important; } }
 
+
+  body[data-theme="light"][data-model] {
+    --bg:#F8F9FB; --surface:rgba(255,255,255,.82); --surface-2:rgba(244,246,249,.88);
+    --text:#151923; --text-2:#505968; --text-3:#7A8493; --border:#E5E7EB;
+    --user-bg:#F0F2F5; --code-bg:#F8F9FB; --code-head:#EDF0F4; --code-text:#202938;
+  }
+  body[data-theme="dark"] .html-preview-frame { background:#0E1117; border-color:var(--border); }
+  body[data-theme="dark"] .code-block, body[data-theme="dark"] pre,
+  body[data-theme="dark"] .code-wrap, body[data-theme="dark"] .code-content {
+    background:#0E1117; color:#E6EAF0; border-color:rgba(255,255,255,.08);
+  }
+  body[data-theme="dark"] .code-head, body[data-theme="dark"] .code-toolbar {
+    background:#171C25; color:#C0C6D0; border-color:rgba(255,255,255,.08);
+  }
+  body[data-theme="dark"] .user-msg { background:#1E222B; color:#ECEEF2; }
+  body[data-theme="dark"] .chat-card, body[data-theme="dark"] .model-tile,
+  body[data-theme="dark"] .resume-card, body[data-theme="dark"] .settings-sheet,
+  body[data-theme="dark"] .popover, body[data-theme="dark"] .filter-popover {
+    color:#ECEEF2; background:rgba(21,25,34,.72); border-color:rgba(255,255,255,.08);
+  }
+
 </style>
 </head>
 <body data-theme="light">
@@ -555,7 +576,7 @@
         <button type="button" class="lang-option" data-ui-lang="en">EN</button><span class="lang-divider">|</span><button type="button" class="lang-option" data-ui-lang="ar">AR</button>
       </div>
       <button id="homeFavToggle" class="icon-btn" type="button" title="Favorites" aria-label="Favorites"></button>
-      <button id="homeThemeBtn" class="icon-btn" type="button" title="Theme" aria-label="Toggle theme"></button>
+      <button id="homeThemeBtn" class="icon-btn" type="button" title="Appearance" aria-label="Toggle appearance"></button>
       <button id="homeSettingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings"></button>
     </div>
   </header>
@@ -636,7 +657,7 @@
       <div class="lang-switch" role="group" aria-label="Interface language">
         <button type="button" class="lang-option" data-ui-lang="en">EN</button><span class="lang-divider">|</span><button type="button" class="lang-option" data-ui-lang="ar">AR</button>
       </div>
-      <button id="readerThemeBtn" class="icon-btn" type="button" title="Theme" aria-label="Toggle theme"></button>
+      <button id="readerThemeBtn" class="icon-btn" type="button" title="Appearance" aria-label="Toggle appearance"></button>
       <button id="translateBtn" class="icon-btn" type="button" title="Translate" aria-label="Translate"></button>
       <button id="downloadCodesBtn" class="icon-btn hidden" type="button" title="تنزيل جميع الأكواد (.zip)" aria-label="تنزيل جميع الأكواد"></button>
       <button id="readerFavBtn" class="icon-btn" type="button" title="حفظ في المفضلة" aria-label="مفضلة"></button>
@@ -932,7 +953,7 @@
 
   /* Preferences, Favorites, Pins, Custom Meta (Rename/Color) & History */
   const STORAGE_KEY = "open_archive_v6";
-  const defaultPrefs = { theme:"light", fontSize:"15.5px", showThinking:true, translationLang:"ar", language:"en", favorites:[], pins:[], chatMeta:{}, history:[] };
+  const defaultPrefs = { theme:"dark", fontSize:"15.5px", showThinking:true, translationLang:"ar", language:"en", favorites:[], pins:[], chatMeta:{}, history:[] };
   let prefs = Object.assign({}, defaultPrefs);
   try {
     const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("open_archive_v5") || localStorage.getItem("open_archive_v4") || localStorage.getItem("open_archive_prefs_v3");
@@ -955,7 +976,7 @@
     "العربية":"Arabic","الإنجليزية":"English","بدون القصيرة":"Hide short chats","كود فقط":"Code only","تابع القراءة":"Continue reading",
     "نتائج البحث":"Search results","المفضلة":"Favorites","المحادثات المحفوظة":"Saved conversations",
     "لا توجد محادثات في المفضلة بعد.":"No saved conversations yet.","لا توجد نتائج تطابق البحث والفلاتر الحالية.":"No results match the current search and filters.",
-    "المظهر":"Appearance","تبديل المظهر":"Toggle appearance","الإعدادات":"Settings","القائمة":"Conversation list",
+    "المظهر":"Appearance","تبديل المظهر":"Toggle appearance","لغة الواجهة":"Interface language","الإعدادات":"Settings","القائمة":"Conversation list",
     "العودة للرئيسية":"Back to home","ترجمة":"Translate","تنزيل جميع الأكواد (.zip)":"Download all code files (.zip)",
     "حفظ في المفضلة":"Save to favorites","مفضلة":"Favorite","نسخ أو تنزيل":"Copy or download","فتح في التطبيق الأصلي":"Open original app","فتح":"Open",
     "مشاركة وتصدير":"Share & export","محادثات النموذج":"Model conversations","إغلاق":"Close","بحث داخل هذا النموذج…":"Search this model…",
@@ -1055,6 +1076,7 @@
   function applyUiLanguage() {
     document.documentElement.lang = uiLanguage;
     document.documentElement.dir = uiLanguage === "ar" ? "rtl" : "ltr";
+    document.title = uiLanguage === "en" ? "Open Archive — Public AI Conversations" : "أرشيف المحادثات المفتوحة";
     try { localStorage.setItem("open_archive_language", uiLanguage); } catch (e) {}
     prefs.language = uiLanguage;
     savePrefs();
@@ -1070,7 +1092,7 @@
     if (showOnlyFavs || activeHomeQuery.length >= 2) renderHomeResults();
     if (!document.getElementById("readerView").classList.contains("hidden")) {
       renderDrawerList();
-      if (activeChat) renderThread();
+      renderThread();
       window.scrollTo({ top:previousY, behavior:"auto" });
     }
     localizeUiTree(document.body);
@@ -1106,7 +1128,7 @@
     const languageSelect = document.getElementById("translationLang");
     if (languageSelect) languageSelect.value = prefs.translationLang || "ar";
     const translateButton = document.getElementById("translateBtn");
-    if (translateButton) translateButton.title = "ترجمة إلى " + ({ar:"العربية",en:"الإنجليزية",fr:"الفرنسية",es:"الإسبانية",ru:"الروسية",de:"الألمانية"}[prefs.translationLang || "ar"]);
+    if (translateButton) translateButton.title = (uiLanguage === "en" ? "Translate to " : "ترجمة إلى ") + ({ar:(uiLanguage === "en" ? "Arabic" : "العربية"),en:(uiLanguage === "en" ? "English" : "الإنجليزية"),fr:(uiLanguage === "en" ? "French" : "الفرنسية"),es:(uiLanguage === "en" ? "Spanish" : "الإسبانية"),ru:(uiLanguage === "en" ? "Russian" : "الروسية"),de:(uiLanguage === "en" ? "German" : "الألمانية")}[prefs.translationLang || "ar"]);
   }
 
   function populateStaticIcons() {
@@ -2804,6 +2826,7 @@
   document.getElementById("brandHomeBtn").addEventListener("click", backHome);
   document.getElementById("homeBackBtn").addEventListener("click", backHome);
   document.getElementById("readerHomeBtn").addEventListener("click", backHome);
+  document.getElementById("brandBackBtn").addEventListener("click", backHome);
   document.getElementById("homeSettingsBtn").addEventListener("click", openSettings);
   document.getElementById("settingsCloseBtn").addEventListener("click", closeSettings);
   document.getElementById("settingsBackdrop").addEventListener("click", closeSettings);
