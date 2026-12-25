@@ -31,11 +31,14 @@ assert.ok(html.includes("rgba(var(--brand-rgb), 0.18)")&&html.includes("rgba(var
 assert.ok(html.includes("backdrop-filter:blur(12px)")&&html.includes("rgba(255,255,255,0.22)")&&html.includes("rgba(255,255,255,0.75)"));
 const css=html.slice(html.indexOf("<style>"),html.indexOf("</style>"));
 const sides=[...css.matchAll(/(?:^|[;{]\s*)(left|right|border-left|border-right|padding-left|padding-right|margin-left|margin-right)\s*:\s*([^;}]+)/gm)].map(m=>({p:m[1],v:m[2].trim()}));
-assert.equal(sides.length,2,"unexpected physical CSS sides");
-assert.ok(sides.every(x=>(x.p==="left"||x.p==="right")&&x.v==="auto"));
+assert.equal(sides.length,0,"physical CSS side properties must be removed");
 assert.ok(css.includes('html[dir="rtl"] .model-drawer')&&css.includes("transform:translateX(100%)"));
 assert.ok(css.includes('html[dir="ltr"] .model-drawer')&&css.includes("transform:translateX(-100%)"));
-assert.ok(css.includes("inset-inline-end:6px; left:auto; right:auto"));
+assert.ok(css.includes("inset-inline-end:6px; min-width:215px;"));
+assert.ok(css.includes("--page-gutter:14px") && css.includes("--page-gutter:12px"));
+assert.ok(css.includes("@media (max-width:380px)"));
+assert.equal((css.match(/@media \\(max-width:559px\\)/g)||[]).length,3,"mobile styles must stop at 559px");
+assert.ok(css.includes("@media (min-width: 560px)"));
 assert.ok(html.includes("#0B0D12")&&html.includes("#13151B")&&html.includes("#1E222B")&&html.includes("#0E1117")&&html.includes("#ECEEF2"));
 assert.ok(js.includes('document.documentElement.dir = uiLanguage === "ar" ? "rtl" : "ltr"'));
 assert.ok(js.includes('setAttribute("dir", "auto")')&&css.includes("unicode-bidi:plaintext"));
