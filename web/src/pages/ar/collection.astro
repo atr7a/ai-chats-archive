@@ -6,6 +6,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 <script>
 import { loadManifest, loadIndex } from "../../lib/archive";
 const base=import.meta.env.BASE_URL;const host=document.getElementById("saved-items")!;
-try{const ids=JSON.parse(localStorage.getItem("oa-saved-conversations")||"[]") as string[];if(ids.length){const m=await loadManifest();const docs=await loadIndex(m.assets.index);host.replaceChildren();for(const d of docs.filter(x=>ids.includes(x.id))){const a=document.createElement("a");a.className="surface card";a.href=base+"ar/read/?id="+encodeURIComponent(d.id);a.textContent=d.title;host.append(a)}}}catch(e){host.textContent=e instanceof Error?e.message:"تعذر تحميل العناصر المحفوظة."}
+try{const ids=JSON.parse(localStorage.getItem("oa-saved-conversations")||"[]") as string[];if(ids.length){const m=await loadManifest();const docs=await loadIndex(m.assets.index, m);host.replaceChildren();for(const d of docs.filter(x=>ids.includes(x.id))){const a=document.createElement("a");a.className="surface card";a.href=base+"ar/read/?id="+encodeURIComponent(d.id);a.textContent=d.title;host.append(a)}}}catch(e){host.textContent=e instanceof Error?e.message:"تعذر تحميل العناصر المحفوظة."}
 </script>
 </BaseLayout>
