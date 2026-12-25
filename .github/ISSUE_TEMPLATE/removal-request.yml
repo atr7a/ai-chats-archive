@@ -1,0 +1,41 @@
+name: Conversation removal request
+description: Request review of a public archive entry. Do not include private or sensitive information in this public issue.
+title: "[Removal request] "
+labels: ["data-removal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please provide only the archive URL or source record identifier. Do not post passwords, addresses, private conversation text, or other sensitive personal information here. Issues are public.
+  - type: input
+    id: archive_url
+    attributes:
+      label: Archive conversation URL
+      description: The exact /chat/ URL, if available.
+      placeholder: https://ai-chats-archive.vercel.app/chat/...
+    validations:
+      required: true
+  - type: input
+    id: source_id
+    attributes:
+      label: Source record identifier (optional)
+    validations:
+      required: false
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason for review
+      options:
+        - Personal information
+        - I am the author / rights holder
+        - License or attribution concern
+        - Safety or other concern
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional non-sensitive context
+      description: Keep this concise and do not paste private content.
+    validations:
+      required: false

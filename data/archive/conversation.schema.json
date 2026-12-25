@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-chats-archive.vercel.app/data/archive/conversation.schema.json",
+  "title": "Open Archive conversation",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id", "slug", "model", "source", "source_url", "title", "summary",
+    "language", "tags", "message_count", "code_block_count", "has_artifacts",
+    "redacted_ratio", "quality_score", "is_completed_project", "content_hash",
+    "updated_at", "messages", "license", "attribution"
+  ],
+  "properties": {
+    "id": {"type":"string","minLength":16},
+    "slug": {"type":"string","pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "model": {"type":"string","enum":["chatgpt","claude","gemini","grok","deepseek","perplexity","kimi","qwen","copilot","manus","devv","vercel_v0","doubao","zai"]},
+    "source": {"type":"string","minLength":1},
+    "source_url": {"type":["string","null"],"format":"uri"},
+    "source_record_id": {"type":["string","null"]},
+    "title": {"type":"string","minLength":3},
+    "summary": {"type":"string","minLength":1},
+    "language": {"type":"string","minLength":2},
+    "tags": {"type":"array","items":{"type":"string"},"uniqueItems":true},
+    "message_count": {"type":"integer","minimum":1},
+    "code_block_count": {"type":"integer","minimum":0},
+    "has_artifacts": {"type":"boolean"},
+    "artifacts": {"type":"array","items":{"type":"object","required":["filename","language","content"],"properties":{"filename":{"type":"string"},"language":{"type":"string"},"content":{"type":"string"}}}},
+    "redacted_ratio": {"type":"number","minimum":0,"maximum":1},
+    "quality_score": {"type":"integer","minimum":0,"maximum":100},
+    "is_completed_project": {"type":"boolean"},
+    "content_hash": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "updated_at": {"type":["string","null"]},
+    "license": {"type":"string","minLength":1},
+    "license_url": {"type":["string","null"]},
+    "attribution": {"type":"string","minLength":1},
+    "also_seen_in": {"type":"array","items":{"type":"string"}},
+    "messages": {"type":"array","minItems":1,"items":{"type":"object","required":["role","content"],"properties":{"role":{"type":"string"},"content":{"type":"string"}}}}
+  }
+}

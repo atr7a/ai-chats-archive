@@ -1,0 +1,61 @@
+name: Sync curated archive
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/etl/**"
+      - "scripts/build_site.mjs"
+      - "scripts/validate_archive.py"
+      - ".github/workflows/sync-archive.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-curated-archive
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      HF_TOKEN: \${{ secrets.HF_TOKEN }}
+      ALLOW_NONCOMMERCIAL_REPUBLISH: \${{ vars.ALLOW_NONCOMMERCIAL_REPUBLISH || 'false' }}
+      MAX_SCAN_ROWS_PER_CONFIG: \${{ vars.MAX_SCAN_ROWS_PER_CONFIG || '50000' }}
+      MAX_OUTPUT_PER_MODEL: \${{ vars.MAX_OUTPUT_PER_MODEL || '1500' }}
+      MAX_ARCHIVE_RECORDS: \${{ vars.MAX_ARCHIVE_RECORDS || '20000' }}
+      MAX_PROJECT_PAGES: \${{ vars.MAX_PROJECT_PAGES || '1000' }}
+      MIN_QUALITY_SCORE: \${{ vars.MIN_QUALITY_SCORE || '45' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Parquet and validation dependencies
+        run: python -m pip install --disable-pip-version-check pyarrow fsspec requests Unidecode
+      - name: Read real Hugging Face Parquet exports and curate records
+        run: python scripts/etl/sync.py
+      - name: Pre-render SEO pages and search index
+        run: node scripts/build_site.mjs
+      - name: Validate schema, hashes, links, page quality and sitemap
+        run: python scripts/validate_archive.py
+      - name: Commit generated archive only when output changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/archive site/projects site/models site/chat site/about site/sources site/removal site/search site/sitemap.xml site/robots.txt
+          if git diff --cached --quiet; then
+            echo "No archive changes to publish."
+          else
+            git commit -m "data: sync curated real conversation archive"
+            git push origin HEAD:main
+          fi
