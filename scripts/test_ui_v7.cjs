@@ -1,64 +1,48 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-
 const root = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-assert.equal(scripts.length, 1, "v7 must keep exactly one inline application script");
-assert.equal(html.includes("innerHTML"), false, "rendering must not use innerHTML");
-assert.ok(html.includes('lang="ar"') && html.includes('dir="rtl"'), "required Arabic source markers must remain");
-assert.ok(html.includes("TheChatArchive/TCA-004"), "TCA-004 source marker must remain");
-assert.ok(html.includes("allenai/WildChat-4.8M"), "WildChat source marker must remain");
-assert.ok(html.includes("ShareChat v2") && html.includes("sourceUrl") && html.includes("license"), "v6 source markers must remain");
-
-const js = scripts[0][1];
-for (const id of ["homeBackBtn", "readerHomeBtn", "brandHomeBtn", "brandBackBtn", "homeThemeBtn", "readerThemeBtn"]) {
-  assert.ok(html.includes('id="' + id + '"'), "missing navigation/theme control: " + id);
-}
-assert.equal((html.match(/data-ui-lang=/g) || []).length, 4, "EN/AR switches must exist in both top bars");
-for (const marker of [
-  'localStorage.setItem("open_archive_language"',
-  'document.documentElement.lang = uiLanguage',
-  'document.documentElement.dir = uiLanguage === "ar" ? "rtl" : "ltr"',
-  'function setUiLanguage(language)',
-  'function toggleTheme()',
-  'function backHome()',
-  'filterModel = "all"; filterLang = "all"; filterCodeOnly = false; filterNoShort = true'
-]) assert.ok(js.includes(marker), "missing v7 behavior: " + marker);
-
-for (const modelId of ["vercel_v0", "devv", "zai", "doubao"]) {
-  assert.ok(js.includes('id === "' + modelId + '"'), "missing custom SVG mark: " + modelId);
-}
-assert.ok(js.includes("#6366F1"), "Devv mark must use its indigo identity");
-assert.ok(html.includes("#0B0D12") && html.includes("#13151B"), "dark home and reader surfaces must be defined");
-assert.ok(html.includes("#1E222B") && html.includes("#0E1117") && html.includes("#ECEEF2"), "dark conversation and code contrast must be defined");
-assert.ok(js.includes('setAttribute("dir", "auto")') && html.includes("unicode-bidi:plaintext"), "conversation text must use browser-native automatic direction");
-assert.ok(js.includes('const API = "/api/hf"'), "live archive API must remain the only frontend data endpoint");
-
-// Exercise the actual UI string-localization function in isolation.
-const dictStart = js.indexOf("  const UI_TRANSLATIONS = {");
-const reverseStart = js.indexOf("\n  const UI_REVERSE_TRANSLATIONS", dictStart);
-const localizeStart = js.indexOf("  function localizeUiText(value)", reverseStart);
-const localizeEnd = js.indexOf("\n  function isSourceContentNode", localizeStart);
-assert.ok(dictStart >= 0 && reverseStart > dictStart && localizeStart > reverseStart && localizeEnd > localizeStart, "localization map and function must exist");
-const dictSource = js.slice(dictStart, reverseStart);
-const localizeSource = js.slice(localizeStart, localizeEnd);
-const localizer = new Function(dictSource + 
-  "\nconst UI_REVERSE_TRANSLATIONS = Object.fromEntries(Object.entries(UI_TRANSLATIONS).map(([ar,en]) => [en,ar]));" +
-  "\nlet uiLanguage='en';" + localizeSource +
-  "\nreturn { localizeUiText, setLanguage(value){uiLanguage=value;} };")();
-
-assert.equal(localizer.localizeUiText("المفضلة"), "Favorites");
-assert.equal(localizer.localizeUiText("إعدادات القراءة"), "Reader settings");
-assert.equal(localizer.localizeUiText("12 رسالة · كود"), "12 messages · code");
-assert.equal(localizer.localizeUiText('نتائج "python"'), 'Search results for "python"');
-assert.equal(localizer.localizeUiText("تطوير ويب"), "Web development");
-localizer.setLanguage("ar");
-assert.equal(localizer.localizeUiText("Favorites"), "المفضلة");
-assert.equal(localizer.localizeUiText("Reader settings"), "إعدادات القراءة");
-assert.equal(localizer.localizeUiText("12 messages · code"), "12 رسالة · كود");
-assert.equal(localizer.localizeUiText('Search results for "python"'), 'نتائج "python"');
-assert.equal(localizer.localizeUiText("Web development"), "تطوير ويب");
-
-console.log("v7 UI checks passed: bilingual strings, navigation, themes, SVG marks, live API and safe rendering.");
+assert.equal(scripts.length, 1, "exactly one script block is required");
+assert.equal(html.includes("innerHTML"), false, "innerHTML is forbidden");
+for (const marker of ['lang="ar"','dir="rtl"',"TheChatArchive/TCA-004","allenai/WildChat-4.8M","ShareChat v2","sourceUrl","license"]) assert.ok(html.includes(marker), "missing "+marker);
+const js=scripts[0][1];
+const readerStart=html.indexOf("<!-- READER VIEW");
+const readerEnd=html.indexOf("</header>",readerStart);
+const readerHeader=html.slice(readerStart,readerEnd);
+for (const id of ["drawerOpenBtn","brandBackBtn","translateBtn","readerFavBtn","exportMenuBtn"]) assert.ok(readerHeader.includes('id="'+id+'"'),"toolbar missing "+id);
+assert.equal((readerHeader.match(/<button\b/g)||[]).length,5,"reader toolbar must contain exactly five buttons");
+for (const id of ["readerHomeBtn","readerThemeBtn"]) assert.equal(html.includes('id="'+id+'"'),false,"duplicate toolbar control "+id);
+assert.equal((html.match(/data-ui-lang=/g)||[]).length,2,"language switch must only be in Settings");
+assert.ok(html.slice(html.indexOf('id="settingsSheet"'),html.indexOf("<!-- CHAT EDIT")).includes("settings-language-switch"));
+for (const id of ["popCopyMd","popCopyLink","popDlMd","popDlTxt","popDlJson","downloadCodesBtn","openInAppBtn","moreThemeBtn"]) assert.ok(readerHeader.includes('id="'+id+'"'),"More menu missing "+id);
+assert.ok(js.includes('createIcon("languages")')&&js.includes('createIcon("more")'),"Languages and More icons required");
+assert.ok(js.includes("function createModelLogo(modelId, size)")&&!js.includes("createLogoSVG("),"only the official image logo helper is allowed");
+const mapStart=js.indexOf("  const MODEL_LOGO_SOURCES = {"),mapEnd=js.indexOf("\n  };",mapStart);
+const map=js.slice(mapStart,mapEnd);
+for(const id of ["chatgpt","claude","gemini","grok","deepseek","perplexity","kimi","qwen","copilot","manus","vercel_v0","zai","doubao","devv"]) assert.ok(map.includes(id+":"),"missing model logo "+id);
+assert.ok(js.includes("https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/"));
+assert.ok(js.includes('img.loading = "lazy"')&&js.includes('img.alt = name + " logo"'));
+assert.ok(js.includes('"mono-logo"'));
+for(const call of ["createModelLogo(m.id, 30)","createModelLogo(mid, 16)","createModelLogo(mid, 18)","createModelLogo(activeModelId, 22)","createModelLogo(trueModelId, 18)","createModelLogo(resolveTrueModel(c), 16)"]) assert.ok(js.includes(call),"logo size missing "+call);
+assert.ok(html.includes("rgba(var(--brand-rgb), 0.18)")&&html.includes("rgba(var(--brand-rgb), 0.06)"));
+assert.ok(html.includes("backdrop-filter:blur(12px)")&&html.includes("rgba(255,255,255,0.22)")&&html.includes("rgba(255,255,255,0.75)"));
+const css=html.slice(html.indexOf("<style>"),html.indexOf("</style>"));
+const sides=[...css.matchAll(/(?:^|[;{]\s*)(left|right|border-left|border-right|padding-left|padding-right|margin-left|margin-right)\s*:\s*([^;}]+)/gm)].map(m=>({p:m[1],v:m[2].trim()}));
+assert.equal(sides.length,2,"unexpected physical CSS sides");
+assert.ok(sides.every(x=>(x.p==="left"||x.p==="right")&&x.v==="auto"));
+assert.ok(css.includes('html[dir="rtl"] .model-drawer')&&css.includes("transform:translateX(100%)"));
+assert.ok(css.includes('html[dir="ltr"] .model-drawer')&&css.includes("transform:translateX(-100%)"));
+assert.ok(css.includes("inset-inline-end:6px; left:auto; right:auto"));
+assert.ok(html.includes("#0B0D12")&&html.includes("#13151B")&&html.includes("#1E222B")&&html.includes("#0E1117")&&html.includes("#ECEEF2"));
+assert.ok(js.includes('document.documentElement.dir = uiLanguage === "ar" ? "rtl" : "ltr"'));
+assert.ok(js.includes('setAttribute("dir", "auto")')&&css.includes("unicode-bidi:plaintext"));
+assert.ok(js.includes('const cacheKey = activeChat.id + ":" + (prefs.translationLang || "ar")'));
+assert.ok(js.includes("const [translatedTitle, ...translatedMessages] = await Promise.all(["));
+assert.ok(js.includes("translationCache[cacheKey] = { title:translatedTitle, messages:translatedMessages }"));
+assert.ok(js.includes("const translatedTitle = translatedConversation && translatedConversation.title"));
+assert.ok(js.includes("document.title = translatedTitle +"));
+for(const marker of ["function resolveTrueModel(item)","function groupConversationRows(items)","function mergeChats(existing, incoming)","function makeDrawerRow(c)","function loadMoreSidebar",'const API = "/api/hf"','sourceKey === "sharechat_open" ? r.url']) assert.ok(js.includes(marker),"v6 invariant missing: "+marker);
+assert.ok(!/type=["']submit["']/.test(html),"read-only reader cannot contain submit controls");
+console.log("v8 checks passed: 5-item toolbar, 14 official logos, Settings language, RTL/LTR, translated title+messages, live-only data.");

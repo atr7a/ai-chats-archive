@@ -135,7 +135,7 @@
   .search-clear:hover { background:var(--surface-2); color:var(--text); }
   .search-filter-btn { width:34px; height:34px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; color:var(--text-2); position:relative; }
   .search-filter-btn:hover, .search-filter-btn.active { background:var(--surface-2); color:var(--text); }
-  .search-filter-dot { position:absolute; top:6px; left:6px; width:7px; height:7px; border-radius:50%; background:#2563eb; }
+  .search-filter-dot { position:absolute; top:6px; inset-inline-start:6px; width:7px; height:7px; border-radius:50%; background:#2563eb; }
   .search-go {
     height:34px; padding:0 15px; border-radius:999px; background:var(--text); color:var(--bg);
     font-size:13px; font-weight:700; flex-shrink:0;
@@ -143,7 +143,7 @@
 
   /* Filter Popover */
   .filter-popover {
-    position:absolute; top:54px; left:0; width:min(320px, 92vw);
+    position:absolute; top:54px; inset-inline-start:0; width:min(320px, 92vw);
     background:var(--surface); border:1px solid var(--border); border-radius:18px;
     box-shadow:var(--shadow-md); padding:14px; z-index:65;
     display:flex; flex-direction:column; gap:12px;
@@ -194,7 +194,7 @@
   .resume-strip::-webkit-scrollbar { display:none; }
   .resume-card {
     flex:0 0 225px; background:var(--surface); border:1px solid var(--border);
-    border-radius:14px; padding:11px 12px; text-align:right;
+    border-radius:14px; padding:11px 12px; text-align:end;
     display:flex; flex-direction:column; gap:6px; box-shadow:var(--shadow-sm);
   }
   .resume-title { font-size:13px; font-weight:700; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; unicode-bidi:plaintext; }
@@ -207,7 +207,7 @@
   .chat-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:10px; }
   .chat-card {
     background:var(--surface); border:1px solid var(--border); border-radius:16px;
-    padding:14px; display:flex; flex-direction:column; gap:7px; text-align:right;
+    padding:14px; display:flex; flex-direction:column; gap:7px; text-align:end;
     box-shadow:var(--shadow-sm); transition:border-color .15s;
   }
   .chat-card:hover { border-color:var(--text-3); }
@@ -221,7 +221,7 @@
 
   /* Popover Menus */
   .popover {
-    position:absolute; top:48px; left:6px; min-width:215px;
+    position:absolute; top:48px; inset-inline-end:6px; left:auto; right:auto; min-width:215px;
     background:var(--surface); border:1px solid var(--border); border-radius:16px;
     box-shadow:var(--shadow-md); padding:6px; z-index:90;
     display:flex; flex-direction:column; gap:2px;
@@ -229,7 +229,7 @@
   .pop-item {
     width:100%; padding:10px 12px; border-radius:10px;
     display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:600;
-    color:var(--text); text-align:right;
+    color:var(--text); text-align:end;
   }
   .pop-item:hover { background:var(--surface-2); }
   .pop-sep { height:1px; background:var(--border); margin:4px 6px; }
@@ -238,7 +238,7 @@
   /* Sheets / Modals (Settings + Chat Edit Action Sheet) */
   .sheet-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.38); z-index:85; }
   .settings-sheet {
-    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+    position:fixed; top:50%; inset-inline-start:50%; transform:translate(-50%,-50%);
     width:min(365px, 92vw); background:var(--surface); border:1px solid var(--border);
     border-radius:20px; padding:18px; z-index:95; box-shadow:var(--shadow-md);
     display:flex; flex-direction:column; gap:15px;
@@ -277,11 +277,13 @@
   .drawer-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:60; opacity:0; pointer-events:none; transition:opacity .2s; }
   .drawer-backdrop.open { opacity:1; pointer-events:auto; }
   .model-drawer {
-    position:fixed; top:0; right:0; bottom:0; width:min(var(--sidebar-w), 86vw);
-    background:var(--surface); border-left:1px solid var(--border); z-index:70;
+    position:fixed; top:0; inset-inline-end:0; bottom:0; width:min(var(--sidebar-w), 86vw);
+    background:var(--surface); border-inline-start:1px solid var(--border); z-index:70;
     display:flex; flex-direction:column; transform:translateX(100%);
-    transition:transform .22s ease; box-shadow:-8px 0 30px rgba(0,0,0,.14);
+    transition:transform .22s ease; box-shadow:0 8px 30px rgba(0,0,0,.18);
   }
+  html[dir="rtl"] .model-drawer { inset-inline-end:0; inset-inline-start:auto; border-inline-start:1px solid var(--border); border-inline-end:0; transform:translateX(100%); }
+  html[dir="ltr"] .model-drawer { inset-inline-start:0; inset-inline-end:auto; border-inline-start:0; border-inline-end:1px solid var(--border); transform:translateX(-100%); }
   .model-drawer.open { transform:translateX(0); }
   .drawer-head { padding:12px 12px 10px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .drawer-home-btn {
@@ -302,7 +304,7 @@
   .drawer-row:hover { background:var(--surface-2); }
   .drawer-row.active { background:var(--surface-2); border-inline-start-color:var(--row-color, var(--accent)); }
   .drawer-row.has-color:not(.active) { border-inline-start-color:var(--row-color); }
-  .drawer-item { flex:1; min-width:0; text-align:right; padding:9px 10px; display:flex; flex-direction:column; gap:2px; }
+  .drawer-item { flex:1; min-width:0; text-align:end; padding:9px 10px; display:flex; flex-direction:column; gap:2px; }
   .drawer-item-title { font-size:13px; font-weight:600; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; unicode-bidi:plaintext; text-align:start; }
   .drawer-item-sub { font-size:11px; color:var(--text-3); display:flex; align-items:center; gap:5px; }
   .pin-mark { width:11px; height:11px; color:var(--accent); display:inline-flex; flex-shrink:0; }
@@ -346,13 +348,13 @@
   .user-wrap { display:flex; flex-direction:column; align-items:flex-start; gap:4px; max-width:92%; }
   .user-msg {
     background:var(--user-bg); color:var(--text); padding:11px 16px;
-    border-radius:18px; border-top-right-radius:6px;
+    border-radius:18px; border-start-end-radius:6px;
     white-space:pre-wrap; word-break:break-word; line-height:1.68; unicode-bidi:plaintext; text-align:start;
     width:fit-content; max-width:100%;
   }
   .user-msg.collapsed { max-height:170px; overflow:hidden; position:relative; }
   .user-msg.collapsed::after {
-    content:""; position:absolute; bottom:0; left:0; right:0; height:52px;
+    content:""; position:absolute; bottom:0; inset-inline-start:0; inset-inline-end:0; height:52px;
     background:linear-gradient(transparent, var(--user-bg));
   }
   body[data-model="claude"] .user-msg { border-radius:14px; border:1px solid var(--border); }
@@ -387,7 +389,7 @@
   .thinking-box summary::-webkit-details-marker { display:none; }
   .thinking-content { padding:10px 12px; font-size:13px; color:var(--text-2); white-space:pre-wrap; border-top:1px solid var(--border); unicode-bidi:plaintext; }
 
-  .code-card { margin:12px 0; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--code-bg); direction:ltr; text-align:left; }
+  .code-card { margin:12px 0; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--code-bg); direction:ltr; text-align:start; }
   .code-head { display:flex; align-items:center; justify-content:space-between; padding:6px 12px; background:var(--code-head); border-bottom:1px solid var(--border); font-family:var(--font-mono); font-size:12px; color:var(--text-2); }
   .code-head-actions { display:flex; align-items:center; gap:4px; }
   .code-action-btn { display:inline-flex; align-items:center; gap:4px; font-family:var(--font-sans); font-size:12px; font-weight:600; color:var(--text-2); padding:3px 8px; border-radius:6px; }
@@ -416,7 +418,7 @@
   .empty-state { padding:34px 16px; text-align:center; color:var(--text-3); font-size:13.5px; line-height:1.7; }
 
   .toast {
-    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(16px);
+    position:fixed; bottom:24px; inset-inline-start:50%; transform:translateX(-50%) translateY(16px);
     background:#0f172a; color:#fff; padding:9px 16px; border-radius:999px;
     font-size:13px; font-weight:600; opacity:0; pointer-events:none; z-index:120; transition:opacity .2s, transform .2s;
   }
@@ -551,6 +553,49 @@
     color:#ECEEF2; background:rgba(21,25,34,.72); border-color:rgba(255,255,255,.08);
   }
 
+
+  /* v8 — official marks, glass badges and compact reader toolbar */
+  .model-logo { display:inline-block; flex:none; object-fit:contain; vertical-align:middle; }
+  .model-logo-unavailable { opacity:.45; }
+  [data-theme="dark"] .mono-logo { filter:invert(1) brightness(1.08); }
+  .model-tile-icon {
+    width:54px; height:54px; flex:none; border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(145deg, rgba(var(--brand-rgb), 0.18), rgba(var(--brand-rgb), 0.06));
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.75);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 8px 20px -6px rgba(var(--brand-rgb),0.35);
+    overflow:hidden;
+  }
+  [data-theme="dark"] .model-tile-icon { border-color:rgba(255,255,255,0.22); }
+  .model-tile .model-logo { width:30px; height:30px; }
+  .brand-pill #readerModelLogo { display:inline-flex; align-items:center; justify-content:center; flex:none; width:22px; height:22px; }
+  .brand-pill #readerModelLogo .model-logo { width:22px; height:22px; }
+  .ai-head .model-logo,.chat-card-brand .model-logo { width:18px; height:18px; }
+  .resume-meta .model-logo,.drawer-item-heading .model-logo { width:16px; height:16px; }
+  .drawer-item-heading { display:flex; align-items:center; gap:7px; min-width:0; }
+  .drawer-item-heading .drawer-item-title { min-width:0; flex:1; }
+  .landing-title-line { display:flex; align-items:center; gap:9px; }
+  .landing-title-line .model-logo { width:18px; height:18px; }
+  .landing-title-line h1 { margin:0; }
+  .reader-topbar .tb-left { gap:8px; }
+  .reader-topbar .brand-pill { gap:7px; }
+  .reader-topbar .tb-right { gap:4px; }
+  .reader-topbar #translateBtn.active { background:var(--surface-2); color:var(--accent); }
+  .reader-topbar #exportPopover { max-width:min(310px, calc(100vw - 20px)); min-width:min(260px, calc(100vw - 20px)); }
+  #exportPopover .pop-item { text-align:end; }
+  #exportPopover .pop-item .ico { width:17px; height:17px; }
+  .settings-language-switch { width:fit-content; }
+  .settings-language-switch .lang-option { min-width:48px; }
+  @media (max-width:560px) {
+    .reader-topbar { padding-inline:7px; }
+    .reader-topbar .tb-left { gap:2px; }
+    .reader-topbar .tb-right { gap:1px; }
+    .reader-topbar .brand-pill { gap:5px; max-width:min(43vw,210px); padding-inline:3px; font-size:13.5px; }
+    .reader-topbar .icon-btn { width:34px; height:34px; }
+    .reader-topbar #exportMenuBtn { width:34px; }
+  }
+
 </style>
 </head>
 <body data-theme="dark">
@@ -572,9 +617,6 @@
       </button>
     </div>
     <div class="tb-right">
-      <div class="lang-switch" role="group" aria-label="Interface language">
-        <button type="button" class="lang-option" data-ui-lang="en">EN</button><span class="lang-divider">|</span><button type="button" class="lang-option" data-ui-lang="ar">AR</button>
-      </div>
       <button id="homeFavToggle" class="icon-btn" type="button" title="Favorites" aria-label="Favorites"></button>
       <button id="homeThemeBtn" class="icon-btn" type="button" title="Appearance" aria-label="Toggle appearance"></button>
       <button id="homeSettingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings"></button>
@@ -640,39 +682,31 @@
 
 <!-- READER VIEW (Authentic Per-Model Workspace) -->
 <div id="readerView" class="reader-shell hidden">
-  <header class="topbar">
+  <header class="topbar reader-topbar">
     <div class="tb-left">
-      <button id="drawerOpenBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Conversation list">
+      <button id="drawerOpenBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Conversation list" title="Conversation list">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <button id="readerHomeBtn" class="icon-btn reader-home-btn" type="button" title="Home" aria-label="Home">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10Z"/></svg>
-      </button>
-      <button id="brandBackBtn" class="brand-pill" type="button" title="Home">
+      <button id="brandBackBtn" class="brand-pill" type="button" title="Home" aria-label="Home">
         <span id="readerModelLogo"></span><span id="readerModelName"></span>
       </button>
     </div>
-
     <div class="tb-right">
-      <div class="lang-switch" role="group" aria-label="Interface language">
-        <button type="button" class="lang-option" data-ui-lang="en">EN</button><span class="lang-divider">|</span><button type="button" class="lang-option" data-ui-lang="ar">AR</button>
-      </div>
-      <button id="readerThemeBtn" class="icon-btn" type="button" title="Appearance" aria-label="Toggle appearance"></button>
       <button id="translateBtn" class="icon-btn" type="button" title="Translate" aria-label="Translate"></button>
-      <button id="downloadCodesBtn" class="icon-btn hidden" type="button" title="تنزيل جميع الأكواد (.zip)" aria-label="تنزيل جميع الأكواد"></button>
-      <button id="readerFavBtn" class="icon-btn" type="button" title="حفظ في المفضلة" aria-label="مفضلة"></button>
-      <button id="exportMenuBtn" class="icon-btn" type="button" title="نسخ أو تنزيل" aria-label="نسخ أو تنزيل"></button>
-      <a id="openInAppBtn" class="icon-btn" href="#" target="_blank" rel="noopener noreferrer" title="فتح في التطبيق الأصلي" aria-label="فتح"></a>
-
-      <!-- Clean Export/Copy Popover Bubble -->
-      <div id="exportPopover" class="popover hidden" role="menu">
-        <div class="pop-label">مشاركة وتصدير</div>
+      <button id="readerFavBtn" class="icon-btn" type="button" title="Favorite" aria-label="Favorite"></button>
+      <button id="exportMenuBtn" class="icon-btn" type="button" title="More actions" aria-label="More actions"></button>
+      <div id="exportPopover" class="popover hidden" role="menu" aria-label="More actions">
+        <div class="pop-label">المزيد من الإجراءات</div>
         <button id="popCopyMd" class="pop-item" type="button"></button>
         <button id="popCopyLink" class="pop-item" type="button"></button>
         <div class="pop-sep"></div>
         <button id="popDlMd" class="pop-item" type="button"></button>
         <button id="popDlTxt" class="pop-item" type="button"></button>
         <button id="popDlJson" class="pop-item" type="button"></button>
+        <button id="downloadCodesBtn" class="pop-item hidden" type="button"></button>
+        <a id="openInAppBtn" class="pop-item" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <div class="pop-sep"></div>
+        <button id="moreThemeBtn" class="pop-item" type="button"></button>
       </div>
     </div>
   </header>
@@ -721,6 +755,12 @@
     <div class="seg" id="themeSeg">
       <button type="button" data-theme-val="light">فاتح</button>
       <button type="button" data-theme-val="dark">داكن</button>
+    </div>
+  </div>
+  <div class="setting-row">
+    <label>لغة الواجهة</label>
+    <div class="lang-switch settings-language-switch" role="group" aria-label="Interface language">
+      <button type="button" class="lang-option" data-ui-lang="en">EN</button><span class="lang-divider">|</span><button type="button" class="lang-option" data-ui-lang="ar">AR</button>
     </div>
   </div>
   <div class="setting-row">
@@ -812,110 +852,49 @@
 
   const LANG_EXT = { python:"py", py:"py", javascript:"js", js:"js", typescript:"ts", ts:"ts", html:"html", css:"css", json:"json", bash:"sh", sh:"sh", shell:"sh", sql:"sql", java:"java", kotlin:"kt", cpp:"cpp", c:"c", go:"go", rust:"rs", php:"php", yaml:"yml", yml:"yml", markdown:"md", md:"md", xml:"xml" };
 
-  /* Refined Authentic Brand SVG Marks */
-  function createLogoSVG(id, sizeClass) {
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("class", "logo-svg " + (sizeClass || ""));
-    svg.setAttribute("aria-hidden", "true");
-    function el(tag, attrs) {
-      const n = document.createElementNS(ns, tag);
-      Object.keys(attrs).forEach(k => n.setAttribute(k, attrs[k]));
-      return n;
-    }
-    if (id === "chatgpt") {
-      svg.setAttribute("fill", "#10A37F");
-      svg.appendChild(el("path", { d:"M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 10.67.5a6.05 6.05 0 0 0-5.77 4.18 5.99 5.99 0 0 0-4 2.9 6.06 6.06 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.05 6.05 0 0 0 5.77-4.2 5.99 5.99 0 0 0 4-2.9 6.05 6.05 0 0 0-.75-7.08zm-9.02 12.6a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .4-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.5 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06l-4.83 2.79a4.5 4.5 0 0 1-6.14-1.64zM2.34 7.9a4.48 4.48 0 0 1 2.36-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.08-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08L8.7 5.46a.8.8 0 0 0-.39.68v6.72zm1.1-2.36l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z" }));
-    } else if (id === "claude") {
-      svg.setAttribute("fill", "#D97757");
-      svg.appendChild(el("path", { d:"M4.7 15.8l4.9-2.8.1-.3-.1-.2h-.4l-1.3-.1-3.3-.1-1.3-.2-1-.6.1-.8.9-.6 1.3.1 2.9.2 2.1.1h.3l-.1-.2-.5-.5L8 8.2 6.5 6.8l-1-1-.3-.6.1-.8.7-.6.8.1.9.7 2.2 2.2 1.1 1.4.2.3.2-.1V8l-.1-2.5L11 3.7l.1-1 .7-.6.8.2.6.8-.1 1.1-.3 2.7-.2 1.5v.3h.2l.5-.5 2-2.2.9-1 1-.6.8.4.4.8-.5.9-1.1 1.2-2 2.1-.6.7v.2h.3l2.6-.5 1.9-.3 1.1.3.2.8-.6.8-1.2.3-2.5.4-1.8.2h-.3l.1.2.6.3 2.5 1.1 1.5.7.6.8-.3.9-.9.2-1.1-.5-2.2-1.1-1.8-1-.3-.1-.1.1.4.9 1.5 2.5.7 1.1-.1.9-.8.4-.9-.4-.7-1-1.5-2.5-.6-1.1h-.2l-.1.2-.2 2.4-.2 1.8-.3 1.1-.8.5-.8-.4-.4-.9.2-1.2.5-2.5.3-1.7v-.3h-.2l-.5.6-1.7 2.3-1 1.2-.9.6-.9-.3-.4-.8.5-.9 1.1-1.2 1.9-2.2.5-.6-.1-.2h-.2l-2.3 1.5-2 1.2-1.1.3-.8-.5z" }));
-    } else if (id === "gemini") {
-      const defs = el("defs", {});
-      const gid = "gm_" + Math.random().toString(36).slice(2, 8);
-      const grad = el("linearGradient", { id:gid, x1:"0%", y1:"100%", x2:"100%", y2:"0%" });
-      grad.appendChild(el("stop", { offset:"0%", "stop-color":"#1A73E8" }));
-      grad.appendChild(el("stop", { offset:"50%", "stop-color":"#7B61FF" }));
-      grad.appendChild(el("stop", { offset:"100%", "stop-color":"#EA4335" }));
-      defs.appendChild(grad);
-      svg.appendChild(defs);
-      svg.appendChild(el("path", { d:"M12 1.5C12.7 7.3 16.7 11.3 22.5 12c-5.8.7-9.8 4.7-10.5 10.5C11.3 16.7 7.3 12.7 1.5 12 7.3 11.3 11.3 7.3 12 1.5z", fill:"url(#" + gid + ")" }));
-    } else if (id === "grok") {
-      svg.setAttribute("fill", "none");
-      svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "2.2");
-      svg.setAttribute("stroke-linecap", "round");
-      svg.appendChild(el("path", { d:"M18.6 6.4A8.1 8.1 0 1 0 19.7 14.8" }));
-      svg.appendChild(el("path", { d:"M4.8 20.6L20.4 3.4" }));
-    } else if (id === "deepseek") {
-      svg.setAttribute("fill", "#4D6BFE");
-      svg.appendChild(el("path", { d:"M22.7 7.8c-.3-.2-.6 0-.9.2-.6.5-1.4 1.1-2.2 1-.3 0-.6-.2-.7-.5-.3-.9-.9-1.9-2-2.6-1.4-.9-3.2-1.2-5.1-.8-2.6.5-5 2.1-6.5 4.4-1.4 2.1-1.9 4.5-1.4 6.6.6 2.5 2.4 4.3 4.9 4.9 1.6.4 3.4.3 5.1-.3 2.5-.9 4.5-2.8 5.6-5.2.3-.7.6-1.4.8-2.2.7-.2 1.4-.7 1.9-1.4.6-.9.9-2.2.8-3.4 0-.4-.1-.6-.3-.7zm-9.4 9.7c-1.8.4-3.6-.1-4.9-1.2-.3-.3-.3-.7 0-1 .3-.3.7-.3 1 0 1 .9 2.3 1.2 3.7.9 1.3-.3 2.5-1 3.3-2.1.2-.3.7-.4 1-.1.3.2.4.7.1 1-1 1.4-2.5 2.3-4.2 2.5zm1.4-4.7c-.6 0-1.1-.5-1.1-1.1 0-.6.5-1.1 1.1-1.1.6 0 1.1.5 1.1 1.1 0 .6-.5 1.1-1.1 1.1z" }));
-    } else if (id === "perplexity") {
-      svg.setAttribute("fill", "none");
-      svg.setAttribute("stroke", "#20808D");
-      svg.setAttribute("stroke-width", "1.8");
-      svg.setAttribute("stroke-linejoin", "round");
-      svg.appendChild(el("path", { d:"M12 2.5v19M5.5 7.5L12 12l6.5-4.5M5.5 7.5v9L12 12l6.5 4.5v-9M5.5 3.5L12 8l6.5-4.5" }));
-    } else if (id === "kimi") {
-      svg.setAttribute("fill", "currentColor");
-      svg.appendChild(el("path", { d:"M6 4h3.2v7.2L15.6 4h4l-7.1 7.6L19.9 20h-4.1l-5.6-6.5-1 1.1V20H6V4z" }));
-      svg.appendChild(el("circle", { cx:"19.5", cy:"4.8", r:"2.1", fill:"#2563EB" }));
-    } else if (id === "qwen") {
-      svg.setAttribute("fill", "none");
-      svg.setAttribute("stroke", "#615CED");
-      svg.setAttribute("stroke-width", "2");
-      svg.setAttribute("stroke-linejoin", "round");
-      svg.appendChild(el("path", { d:"M12 2.6l8 4.6v9.2l-8 4.6-8-4.6V7.2L12 2.6z" }));
-      svg.appendChild(el("path", { d:"M12 7.2l4.2 2.4v4.8L12 16.8l-4.2-2.4V9.6L12 7.2z" }));
-      svg.appendChild(el("path", { d:"M14.5 14.5l4.2 4.2" }));
-    } else if (id === "copilot") {
-      const defs = el("defs", {});
-      const gid = "cp_" + Math.random().toString(36).slice(2, 8);
-      const grad = el("linearGradient", { id:gid, x1:"0%", y1:"0%", x2:"100%", y2:"100%" });
-      grad.appendChild(el("stop", { offset:"0%", "stop-color":"#0F6CBD" }));
-      grad.appendChild(el("stop", { offset:"55%", "stop-color":"#22C55E" }));
-      grad.appendChild(el("stop", { offset:"100%", "stop-color":"#F59E0B" }));
-      defs.appendChild(grad);
-      svg.appendChild(defs);
-      svg.appendChild(el("path", { d:"M19.5 6.8C18.3 4.2 15.8 3 13 3c-2.6 0-4.9 1.4-6 3.7L4.4 13c-1.1 2.4.1 5.2 2.5 6.2 1.2.5 2.6.5 3.8 0l2.8-1.2 2.5-5.6c.7-1.6 2.2-2.5 3.8-2.5.4 0 .7 0 1 .1-.2-1.1-.6-2.2-1.3-3.2z", fill:"url(#" + gid + ")" }));
-      svg.appendChild(el("path", { d:"M17.2 10.6c-1.2-.5-2.6-.5-3.8 0L10.6 11.8l-2.5 5.6c-.7 1.6-2.2 2.5-3.8 2.5-.4 0-.7 0-1-.1.8 1.4 2.3 2.2 4 2.2 2.6 0 4.9-1.4 6-3.7l2.6-6.3c.6-1.4 1.6-2.1 2.8-2.3-.5.2-1 .5-1.5.9z", fill:"#0F6CBD", opacity:"0.88" }));
-    } else if (id === "manus") {
-      svg.setAttribute("fill", "none");
-      svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "2");
-      svg.setAttribute("stroke-linecap", "round");
-      svg.appendChild(el("circle", { cx:"12", cy:"12", r:"8.5" }));
-      svg.appendChild(el("path", { d:"M7.5 14.5c1.2-3.5 3-5.5 4.5-5.5s1.8 2.5 2.8 4.5c.8 1.5 1.8 1.8 2.7.5" }));
-    } else if (id === "vercel_v0") {
-      svg.setAttribute("viewBox", "0 0 32 24");
-      svg.setAttribute("fill", "var(--v0-mark)");
-      const word = el("text", { x:"1", y:"19", "font-size":"18", "font-family":"Arial, sans-serif", "font-weight":"800", "letter-spacing":"-1.2" });
-      word.textContent = "v0"; svg.appendChild(word);
-    } else if (id === "devv") {
-      svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "#6366F1");
-      svg.setAttribute("stroke-width", "2.2"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
-      svg.appendChild(el("path", { d:"m8.5 5-6 7 6 7M23.5 5l-6 7 6 7M15 3l-6 18" }));
-    } else if (id === "zai") {
-      const defs = el("defs", {}), gid = "zai-mark-gradient-" + Math.random().toString(36).slice(2,8);
-      const grad = el("linearGradient", { id:gid, x1:"0%", y1:"0%", x2:"100%", y2:"100%" });
-      grad.appendChild(el("stop", { offset:"0%", "stop-color":"#A5B4FC" }));
-      grad.appendChild(el("stop", { offset:"52%", "stop-color":"#64748B" }));
-      grad.appendChild(el("stop", { offset:"100%", "stop-color":"#E2E8F0" }));
-      defs.appendChild(grad); svg.appendChild(defs);
-      svg.appendChild(el("path", { d:"M3 4h18v3L8 18h13v3H3v-3L16 7H3z", fill:"url(#" + gid + ")" }));
-    } else if (id === "doubao") {
-      const defs = el("defs", {}), gid = "doubao-mark-gradient-" + Math.random().toString(36).slice(2,8);
-      const grad = el("linearGradient", { id:gid, x1:"0%", y1:"100%", x2:"100%", y2:"0%" });
-      grad.appendChild(el("stop", { offset:"0%", "stop-color":"#4F7DF3" }));
-      grad.appendChild(el("stop", { offset:"52%", "stop-color":"#7C5CFF" }));
-      grad.appendChild(el("stop", { offset:"100%", "stop-color":"#B7A7FF" }));
-      defs.appendChild(grad); svg.appendChild(defs);
-      svg.appendChild(el("path", { d:"M5 2.8h8.6a9.2 9.2 0 0 1 0 18.4H5V2.8Zm4.1 4v10.4h4.4a5.2 5.2 0 0 0 0-10.4H9.1Z", fill:"url(#" + gid + ")" }));
-    } else {
-      svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "1.8");
-      svg.appendChild(el("circle", { cx:"12", cy:"12", r:"8" }));
-    }
-    return svg;
+  /* Official model marks — one loader shared by every UI surface. */
+  const MODEL_LOGO_SOURCES = {
+    chatgpt:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/openai.svg",slug:"openai",mono:true,domain:"chatgpt.com"},
+    claude:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/claude-color.svg",slug:"claude-color",mono:false,domain:"claude.ai"},
+    gemini:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/gemini-color.svg",slug:"gemini-color",mono:false,domain:"gemini.google.com"},
+    grok:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/grok.svg",slug:"grok",mono:true,domain:"grok.com"},
+    deepseek:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg",slug:"deepseek-color",mono:false,domain:"deepseek.com"},
+    perplexity:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/perplexity-color.svg",slug:"perplexity-color",mono:false,domain:"perplexity.ai"},
+    kimi:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/kimi-color.svg",slug:"kimi-color",mono:false,domain:"kimi.com"},
+    qwen:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/qwen-color.svg",slug:"qwen-color",mono:false,domain:"qwen.ai"},
+    copilot:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/copilot-color.svg",slug:"copilot-color",mono:false,domain:"copilot.microsoft.com"},
+    manus:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/manus.svg",slug:"manus",mono:true,domain:"manus.im"},
+    vercel_v0:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/v0.svg",slug:"v0",mono:true,domain:"v0.dev"},
+    zai:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/zai.svg",slug:"zai",mono:true,domain:"chat.z.ai"},
+    doubao:{url:"https://unpkg.com/@lobehub/icons-static-svg@latest/icons/doubao-color.svg",slug:"doubao-color",mono:false,domain:"doubao.com"},
+    devv:{url:"https://devv.ai/favicon.ico",slug:"devv",mono:false,domain:"devv.ai"}
+  };
+  function createModelLogo(modelId, size) {
+    const model = MODELS.find(item => item.id === modelId);
+    const mark = MODEL_LOGO_SOURCES[modelId];
+    const name = model ? model.name : String(modelId || "AI model");
+    const dimension = Number(size) > 0 ? Number(size) : 18;
+    const img = document.createElement("img");
+    img.className = "model-logo" + (mark && mark.mono ? " mono-logo" : "");
+    img.alt = name + " logo";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = dimension; img.height = dimension;
+    img.style.width = dimension + "px"; img.style.height = dimension + "px";
+    img.style.objectFit = "contain";
+    img.dataset.modelId = modelId;
+    if (!mark) { img.classList.add("model-logo-unavailable"); return img; }
+    img.src = mark.url;
+    img.addEventListener("error", () => {
+      if (!img.dataset.cdnFallback && mark.url.startsWith("https://unpkg.com/")) {
+        img.dataset.cdnFallback = "1";
+        img.src = "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/" + mark.slug + ".svg";
+      } else if (!img.dataset.faviconFallback && modelId === "devv") {
+        img.dataset.faviconFallback = "1";
+        img.src = "https://www.google.com/s2/favicons?domain=devv.ai&sz=128";
+      } else img.classList.add("model-logo-unavailable");
+    });
+    return img;
   }
 
   function createIcon(type, filled) {
@@ -934,7 +913,14 @@
       Object.keys(at).forEach(k => n.setAttribute(k, at[k]));
       svg.appendChild(n);
     }
-    if (type === "copy") { a("rect", { x:"9", y:"9", width:"11", height:"11", rx:"2.2" }); a("path", { d:"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" }); }
+    if (type === "languages") {
+      a("path", { d:"M3 5h10M8 3v2m4 0c-.7 3.2-3.3 6-7.5 8.1M5.5 7.2c1.3 2.4 3.6 4.3 6.5 5.5" });
+      a("path", { d:"m17 7-4 14m0 0h8m-8 0 4-14 4 14" });
+    } else if (type === "more") {
+      a("circle", { cx:"5", cy:"12", r:"1.55", fill:"currentColor", stroke:"none" });
+      a("circle", { cx:"12", cy:"12", r:"1.55", fill:"currentColor", stroke:"none" });
+      a("circle", { cx:"19", cy:"12", r:"1.55", fill:"currentColor", stroke:"none" });
+    } else if (type === "copy") { a("rect", { x:"9", y:"9", width:"11", height:"11", rx:"2.2" }); a("path", { d:"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" }); }
     else if (type === "check") { a("path", { d:"M20 6L9 17l-5-5" }); }
     else if (type === "download") { a("path", { d:"M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" }); }
     else if (type === "link") { a("path", { d:"M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11 4.9" }); a("path", { d:"M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1L13 19.1" }); }
@@ -982,7 +968,9 @@
     "تعذّر تحميل بقية رسائل المحادثة؛ عُرضت الرسائل المتاحة من المصدر.":"Could not load all conversation messages; the available source messages are shown.",
     "نتائج البحث":"Search results","المفضلة":"Favorites","المحادثات المحفوظة":"Saved conversations",
     "لا توجد محادثات في المفضلة بعد.":"No saved conversations yet.","لا توجد نتائج تطابق البحث والفلاتر الحالية.":"No results match the current search and filters.",
-    "المظهر":"Appearance","تبديل المظهر":"Toggle appearance","لغة الواجهة":"Interface language","الإعدادات":"Settings","القائمة":"Conversation list",
+    "المظهر":"Appearance","تبديل المظهر":"Toggle appearance","لغة الواجهة":"Interface language","المزيد من الإجراءات":"More actions",
+    "فتح المصدر الأصلي":"Open original source","تبديل إلى الوضع الفاتح":"Switch to light appearance","تبديل إلى الوضع الداكن":"Switch to dark appearance",
+    "الإعدادات":"Settings","القائمة":"Conversation list",
     "العودة للرئيسية":"Back to home","ترجمة":"Translate","تنزيل جميع الأكواد (.zip)":"Download all code files (.zip)",
     "حفظ في المفضلة":"Save to favorites","مفضلة":"Favorite","نسخ أو تنزيل":"Copy or download","فتح في التطبيق الأصلي":"Open original app","فتح":"Open",
     "مشاركة وتصدير":"Share & export","محادثات النموذج":"Model conversations","إغلاق":"Close","بحث داخل هذا النموذج…":"Search this model…",
@@ -1145,11 +1133,21 @@
     if (themeColor) themeColor.content = prefs.theme === "dark" ? "#0B0D12" : "#F8F9FB";
     document.documentElement.style.setProperty("--font-size", prefs.fontSize);
 
-    [document.getElementById("homeThemeBtn"), document.getElementById("readerThemeBtn")].forEach(button => {
-      if (!button) return;
-      button.textContent = "";
-      button.appendChild(createIcon(prefs.theme === "dark" ? "sun" : "moon"));
-    });
+    const homeThemeButton = document.getElementById("homeThemeBtn");
+    if (homeThemeButton) {
+      homeThemeButton.textContent = "";
+      homeThemeButton.appendChild(createIcon(prefs.theme === "dark" ? "sun" : "moon"));
+    }
+    const moreThemeButton = document.getElementById("moreThemeBtn");
+    if (moreThemeButton) {
+      moreThemeButton.textContent = "";
+      moreThemeButton.appendChild(createIcon(prefs.theme === "dark" ? "sun" : "moon"));
+      const themeLabel = document.createElement("span");
+      themeLabel.textContent = prefs.theme === "dark"
+        ? (uiLanguage === "en" ? "Switch to light appearance" : "تبديل إلى الوضع الفاتح")
+        : (uiLanguage === "en" ? "Switch to dark appearance" : "تبديل إلى الوضع الداكن");
+      moreThemeButton.appendChild(themeLabel);
+    }
     syncLanguageButtons();
 
     document.querySelectorAll("#themeSeg button").forEach(b => b.classList.toggle("active", b.dataset.themeVal === prefs.theme));
@@ -1165,11 +1163,9 @@
     document.getElementById("homeFavToggle").appendChild(createIcon("star"));
     document.getElementById("homeSettingsBtn").appendChild(createIcon("gear"));
     document.getElementById("searchFilterBtn").appendChild(createIcon("filter"));
-    document.getElementById("translateBtn").appendChild(createIcon("globe"));
-    document.getElementById("downloadCodesBtn").appendChild(createIcon("download"));
+    document.getElementById("translateBtn").appendChild(createIcon("languages"));
     document.getElementById("readerFavBtn").appendChild(createIcon("star"));
-    document.getElementById("exportMenuBtn").appendChild(createIcon("copy"));
-    document.getElementById("openInAppBtn").appendChild(createIcon("ext"));
+    document.getElementById("exportMenuBtn").appendChild(createIcon("more"));
 
     const fm = document.getElementById("filterModel");
     MODELS.forEach(m => {
@@ -1183,15 +1179,17 @@
       const el = document.getElementById(id);
       el.textContent = "";
       el.appendChild(createIcon(icon));
-      const s = document.createElement("span");
-      s.textContent = text;
-      el.appendChild(s);
+      const label = document.createElement("span");
+      label.textContent = text;
+      el.appendChild(label);
     }
     setPop("popCopyMd", "copy", "نسخ المحادثة (Markdown)");
     setPop("popCopyLink", "link", "نسخ رابط المحادثة");
     setPop("popDlMd", "download", "تنزيل كملف .md");
     setPop("popDlTxt", "file", "تنزيل كملف .txt");
     setPop("popDlJson", "file", "تنزيل كملف .json");
+    setPop("downloadCodesBtn", "download", "تنزيل جميع الأكواد (.zip)");
+    setPop("openInAppBtn", "ext", "فتح المصدر الأصلي");
   }
 
   let toastTimer = null;
@@ -1653,6 +1651,12 @@
   }
 
   /* Home View Rendering (Clean Icon-First Home vs Search Results!) */
+  function colorToRgbTriplet(value) {
+    const match = /^#?([0-9a-f]{6})$/i.exec(String(value || ""));
+    if (!match) return "100, 116, 139";
+    const hex = match[1];
+    return [0,2,4].map(index => parseInt(hex.slice(index,index+2),16)).join(", ");
+  }
   function renderModelGrid() {
     const grid = document.getElementById("modelGrid");
     grid.textContent = "";
@@ -1662,10 +1666,11 @@
       tile.className = "model-tile";
       tile.style.setProperty("--tile-accent", m.color);
       tile.style.setProperty("--tile-bg", m.bg);
+      tile.style.setProperty("--brand-rgb", colorToRgbTriplet(m.color));
 
       const iconWrap = document.createElement("div");
       iconWrap.className = "model-tile-icon";
-      iconWrap.appendChild(createLogoSVG(m.id, "logo-lg"));
+      iconWrap.appendChild(createModelLogo(m.id, 30));
 
       const nm = document.createElement("div");
       nm.className = "model-tile-name";
@@ -1696,7 +1701,7 @@
       t.textContent = displayTitle(c);
       const m = document.createElement("div");
       m.className = "resume-meta";
-      m.appendChild(createLogoSVG(mid));
+      m.appendChild(createModelLogo(mid, 18));
       const s = document.createElement("span");
       s.textContent = (c.messages ? c.messages.length : 0) + " رسالة";
       m.appendChild(s);
@@ -1755,7 +1760,7 @@
       top.className = "chat-card-top";
       const br = document.createElement("span");
       br.className = "chat-card-brand";
-      br.appendChild(createLogoSVG(mid));
+      br.appendChild(createModelLogo(mid, 18));
       const bn = document.createElement("span");
       bn.textContent = mObj.name;
       br.appendChild(bn);
@@ -1840,7 +1845,7 @@
 
     document.body.setAttribute("data-model", activeModelId);
     document.getElementById("readerModelLogo").textContent = "";
-    document.getElementById("readerModelLogo").appendChild(createLogoSVG(activeModelId));
+    document.getElementById("readerModelLogo").appendChild(createModelLogo(activeModelId, 22));
     document.getElementById("readerModelName").textContent = mObj.name;
     document.getElementById("drawerSearch").value = "";
     document.getElementById("translateBtn").classList.remove("active");
@@ -1943,6 +1948,10 @@
     header.className = "landing-head";
     const title = document.createElement("h1");
     title.textContent = (uiLanguage === "en" ? "Conversations · " : "محادثات ") + model.name;
+    const titleLine = document.createElement("div");
+    titleLine.className = "landing-title-line";
+    titleLine.appendChild(createModelLogo(activeModelId, 18));
+    titleLine.appendChild(title);
     const source = document.createElement("p");
     source.textContent = model.id === "chatgpt"
       ? (uiLanguage === "en" ? "Live sources: sharechat/chatgpt (when available), anoynsharechat/chatgpt and allenai/WildChat-4.8M" : "المصادر الحية: sharechat/chatgpt (إن توفر) وanoynsharechat/chatgpt وallenai/WildChat-4.8M")
@@ -1951,7 +1960,7 @@
         : (model.sourceType === "tca004"
           ? (uiLanguage === "en" ? "Live source: TheChatArchive/TCA-004 · exact model/config match only" : "المصدر الحي: TheChatArchive/TCA-004 · تطابق model/config فقط")
           : (uiLanguage === "en" ? "Live source: ShareChat v2 · " : "المصدر الحي: ShareChat v2 · ") + model.scConfig));
-    header.appendChild(title);
+    header.appendChild(titleLine);
     header.appendChild(source);
     shell.appendChild(header);
 
@@ -2147,6 +2156,10 @@
     const t = document.createElement("div");
     t.className = "drawer-item-title";
     t.textContent = displayTitle(c);
+    const heading = document.createElement("div");
+    heading.className = "drawer-item-heading";
+    heading.appendChild(createModelLogo(resolveTrueModel(c), 16));
+    heading.appendChild(t);
     const s = document.createElement("div");
     s.className = "drawer-item-sub";
     if (pinned) {
@@ -2158,7 +2171,7 @@
     const metaTxt = document.createElement("span");
     metaTxt.textContent = detectTopic(c) + " · " + (c.messages ? c.messages.length : 0) + " رسالة";
     s.appendChild(metaTxt);
-    btn.appendChild(t);
+    btn.appendChild(heading);
     btn.appendChild(s);
 
     /* Long-press support on touch + contextmenu on desktop */
@@ -2185,7 +2198,7 @@
       document.getElementById("translateBtn").classList.remove("active");
       document.body.setAttribute("data-model", realModel);
       document.getElementById("readerModelLogo").textContent = "";
-      document.getElementById("readerModelLogo").appendChild(createLogoSVG(realModel));
+      document.getElementById("readerModelLogo").appendChild(createModelLogo(realModel, 22));
       document.getElementById("readerModelName").textContent = (MODELS.find(item => item.id === realModel) || MODELS[0]).name;
       renderDrawerList();
       closeDrawer();
@@ -2611,9 +2624,14 @@
     header.className = "thread-head" + (color ? " has-color" : "");
     if (color) header.style.borderInlineStartColor = color;
 
+    const cacheKey = activeChat.id + ":" + (prefs.translationLang || "ar");
+    const translatedConversation = isTranslated ? translationCache[cacheKey] : null;
+    const translatedTitle = translatedConversation && translatedConversation.title
+      ? translatedConversation.title : displayTitle(activeChat);
     const title = document.createElement("h1");
     title.className = "thread-title";
-    title.textContent = displayTitle(activeChat);
+    title.textContent = translatedTitle;
+    document.title = translatedTitle + " — " + (uiLanguage === "en" ? "Open Archive" : "أرشيف المحادثات");
     const subtitle = document.createElement("div");
     subtitle.className = "thread-sub";
     const modelChip = document.createElement("span");
@@ -2631,8 +2649,8 @@
     header.appendChild(subtitle);
     wrap.appendChild(header);
 
-    const cacheKey = activeChat.id + ":" + (prefs.translationLang || "ar");
-    const translatedMessages = (isTranslated && translationCache[cacheKey]) || null;
+    const translatedMessages = translatedConversation && Array.isArray(translatedConversation.messages)
+      ? translatedConversation.messages : null;
     (activeChat.messages || []).forEach((message, index) => {
       const userMessage = /user/.test(message.role || "") || message.role === "human" || message.role === "prompter";
       const renderedText = translatedMessages && translatedMessages[index] ? translatedMessages[index] : String(message.content || "");
@@ -2662,7 +2680,7 @@
         assistant.className = "ai-msg";
         const assistantHead = document.createElement("div");
         assistantHead.className = "ai-head";
-        assistantHead.appendChild(createLogoSVG(trueModelId));
+        assistantHead.appendChild(createModelLogo(trueModelId, 18));
         const modelName = document.createElement("span");
         modelName.textContent = model.name;
         assistantHead.appendChild(modelName);
@@ -2790,8 +2808,13 @@
 
     showToast("جارٍ الترجمة…");
     try {
-      const messages = await Promise.all((activeChat.messages || []).map(message => translateKeepingCode(message.content, targetLanguage)));
-      translationCache[cacheKey] = messages;
+      const chatBeingTranslated = activeChat;
+      const [translatedTitle, ...translatedMessages] = await Promise.all([
+        translateKeepingCode(displayTitle(chatBeingTranslated), targetLanguage),
+        ...(chatBeingTranslated.messages || []).map(message => translateKeepingCode(message.content, targetLanguage))
+      ]);
+      translationCache[cacheKey] = { title:translatedTitle, messages:translatedMessages };
+      if (activeChat !== chatBeingTranslated) return;
       isTranslated = true;
       button.classList.add("active");
       renderThread();
@@ -2820,6 +2843,7 @@
     updateFavUI(); updateFilterIndicator();
     try { window.history.replaceState({}, "", window.location.pathname); } catch (e) {}
     document.body.removeAttribute("data-model");
+    document.title = uiLanguage === "en" ? "Open Archive — Public AI Conversations" : "أرشيف المحادثات المفتوحة";
     document.getElementById("readerView").classList.add("hidden");
     document.getElementById("homeView").classList.remove("hidden");
     syncHomeMode();
@@ -2851,11 +2875,10 @@
 
   /* Bind Events */
   document.getElementById("homeThemeBtn").addEventListener("click", toggleTheme);
-  document.getElementById("readerThemeBtn").addEventListener("click", toggleTheme);
+  document.getElementById("moreThemeBtn").addEventListener("click", () => { toggleTheme(); closePopovers(); });
   document.querySelectorAll("[data-ui-lang]").forEach(button => button.addEventListener("click", () => setUiLanguage(button.dataset.uiLang)));
   document.getElementById("brandHomeBtn").addEventListener("click", backHome);
   document.getElementById("homeBackBtn").addEventListener("click", backHome);
-  document.getElementById("readerHomeBtn").addEventListener("click", backHome);
   document.getElementById("brandBackBtn").addEventListener("click", backHome);
   document.getElementById("homeSettingsBtn").addEventListener("click", openSettings);
   document.getElementById("settingsCloseBtn").addEventListener("click", closeSettings);
@@ -2957,7 +2980,7 @@
   });
 
   document.getElementById("translateBtn").addEventListener("click", toggleTranslate);
-  document.getElementById("downloadCodesBtn").addEventListener("click", () => { if (activeChat) downloadAllCodes(activeChat); });
+  document.getElementById("downloadCodesBtn").addEventListener("click", () => { if (activeChat) downloadAllCodes(activeChat); closePopovers(); });
   document.getElementById("translationLang").addEventListener("change", function () {
     prefs.translationLang = ["ar","en","fr","es","ru","de"].includes(this.value) ? this.value : "ar";
     isTranslated = false;
@@ -2974,6 +2997,7 @@
   });
   document.addEventListener("click", closePopovers);
   document.getElementById("exportPopover").addEventListener("click", ev => ev.stopPropagation());
+  document.getElementById("openInAppBtn").addEventListener("click", closePopovers);
 
   document.getElementById("popCopyMd").addEventListener("click", () => { if (activeChat) copyText(exportConversationMarkdown(activeChat)); closePopovers(); });
   document.getElementById("popCopyLink").addEventListener("click", () => { copyText(window.location.href); closePopovers(); });
