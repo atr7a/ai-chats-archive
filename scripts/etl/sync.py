@@ -44,6 +44,19 @@ SOURCES = [
 LICENSE_ALLOWLIST = {"ODC-BY-1.0","CC-BY-4.0","CC-BY-3.0","CC-BY-NC-4.0","MIT","APACHE-2.0","CC0-1.0","PUBLIC-DOMAIN"}
 CODE_EXT = {"html":"html","htm":"html","svg":"svg","js":"js","javascript":"js","jsx":"jsx","ts":"ts","tsx":"tsx","py":"py","python":"py","sql":"sql","json":"json","css":"css","md":"md","markdown":"md","sh":"sh","bash":"sh","yaml":"yml","yml":"yml","xml":"xml","java":"java","go":"go","rs":"rs"}
 REDACTION_RE = re.compile(r"<\s*(?:REDACTED|PII|PERSON|EMAIL|PHONE|IP_ADDRESS)\s*>", re.I)
+# Reject a whole source conversation if it contains likely live credentials.
+# Never mask a secret and republish the remaining transcript.
+SECRET_PATTERNS = [
+    re.compile(r"(?<![A-Za-z0-9])sk-(?:(?:proj|svcacct)-)?[A-Za-z0-9_-]{24,}"),
+    re.compile(r"(?<![A-Za-z0-9])gh[pousr]_[A-Za-z0-9_]{30,}"),
+    re.compile(r"(?<![A-Za-z0-9])github_pat_[A-Za-z0-9_]{35,}"),
+    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+    re.compile(r"\bAIza[0-9A-Za-z_-]{30,}"),
+    re.compile(r"(?<![A-Za-z0-9])xox[baprs]-[A-Za-z0-9-]{10,}"),
+    re.compile(r"(?<![A-Za-z0-9])(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}"),
+    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+    re.compile(r"(?i)\b(?:OPENAI|ANTHROPIC|GEMINI|AWS|GITHUB|STRIPE|SLACK)_?(?:API_)?KEY\s*[:=]\s*['\"]?[^\s'\"]{16,}")
+]
 FENCE = chr(96) * 3
 FENCE_RE = re.compile(re.escape(FENCE) + r"([A-Za-z0-9_+.-]*)\s*\n([\s\S]*?)" + re.escape(FENCE))
 GREETING_RE = re.compile(r"^(?:hi|hello|hey|hiya|مرحبا|أهلا|اهلا|السلام عليكم)[.!\s]*$", re.I)
@@ -189,6 +202,10 @@ def license_publishable(value: str, dataset: str) -> bool:
 def all_text(messages: list[dict]) -> str:
     return "\n".join(item["content"] for item in messages)
 
+def contains_credentials(messages: list[dict]) -> bool:
+    combined = all_text(messages)
+    return any(pattern.search(combined) for pattern in SECRET_PATTERNS)
+
 
 def extract_artifacts(messages: list[dict]) -> tuple[list[dict],int]:
     text = all_text(messages)
@@ -310,6 +327,7 @@ def to_record(row: dict,dataset: str,config: str,source_meta: dict) -> tuple[dic
     if not messages: messages = extract_flat_messages([row])
     messages = [m for m in messages if m["role"] in ("user","assistant") and m["content"].strip()]
     if not messages: return None,"no_messages"
+    if contains_credentials(messages): return None,"credential_or_secret_detected"
     first_user = next((m["content"].strip() for m in messages if m["role"]=="user"),"")
     if not first_user or GREETING_RE.fullmatch(first_user): return None,"greeting_or_empty"
     title,summary = make_title(messages),make_summary(messages)
