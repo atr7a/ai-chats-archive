@@ -17,6 +17,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - name: Install Chromium for mobile viewport regression
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Check production mobile overflow in RTL and LTR
+        env:
+          MOBILE_TEST_URL: https://ai-chats-archive.vercel.app/
+        run: node scripts/check_mobile_overflow.cjs
       - name: Validate frontend structure and extract script
         run: python scripts/check_frontend.py
       - name: Check browser JavaScript syntax
