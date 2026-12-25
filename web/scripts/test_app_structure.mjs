@@ -26,7 +26,7 @@ assert.ok(reader.includes("Content-Security-Policy"));
 assert.ok(reader.includes('body.setAttribute("dir","auto")'));
 assert.ok(reader.includes('<bdi dir="ltr">') || reader.includes('dir="ltr"'));
 assert.ok(archive.includes("DecompressionStream") && archive.includes("manifest.assets.shards"));
-assert.ok(css.includes("padding-inline") && css.includes("margin-block"));
+assert.ok(css.includes("padding-inline") && css.includes("padding-block"));
 assert.equal(/(?:margin|padding|inset)-(?:left|right)\s*:/.test(css),false,"use logical CSS properties only");
 assert.ok(!reader.includes("demo transcript data") && reader.includes("No demo transcript"));
 console.log("Astro app structure, locales, reader safety and logical CSS checks passed.");
