@@ -50,7 +50,7 @@ GREETING_RE = re.compile(r"^(?:hi|hello|hey|hiya|مرحبا|أهلا|اهلا|ا
 NONCOMMERCIAL = os.getenv("ALLOW_NONCOMMERCIAL_REPUBLISH", "false").lower() == "true"
 HF_TOKEN = os.getenv("HF_TOKEN", "").strip()
 MAX_SCAN_ROWS = int(os.getenv("MAX_SCAN_ROWS_PER_CONFIG", "50000"))
-MAX_OUTPUT_PER_MODEL = int(os.getenv("MAX_OUTPUT_PER_MODEL", "1500"))
+MAX_OUTPUT_PER_MODEL = int(os.getenv("MAX_OUTPUT_PER_MODEL", "5000"))
 MAX_ARCHIVE_RECORDS = int(os.getenv("MAX_ARCHIVE_RECORDS", "20000"))
 MAX_PROJECT_PAGES = int(os.getenv("MAX_PROJECT_PAGES", "1000"))
 MIN_QUALITY = int(os.getenv("MIN_QUALITY_SCORE", "45"))
