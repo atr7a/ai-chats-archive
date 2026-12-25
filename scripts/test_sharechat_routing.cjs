@@ -24,8 +24,8 @@ for (const model of ["claude","gemini","perplexity"]) {
   const entry = js.match(new RegExp('\\{ id:"' + model + '"[^\\n]+'));
   assert.ok(entry && entry[0].includes('sourceType:"sharechat_open"'), model + " must use the open mirror");
 }
-const grok = js.match(/\\{ id:"grok"[^\\n]+/);
-assert.ok(grok && grok[0].includes('scConfig:"grok_in_x"'));
+const grok = js.split("\n").find(line => line.includes('{ id:"grok"'));
+assert.ok(grok && grok.includes('scConfig:"grok_in_x"'));
 assert.ok(!js.includes('scConfig:"grok"'));
 assert.ok(js.includes('sourceKey === "sharechat_open" ? r.url'));
 async function invoke(url, upstreamStatus = 200) {
