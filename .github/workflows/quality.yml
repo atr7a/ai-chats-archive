@@ -17,6 +17,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - name: Build Astro TypeScript application
+        working-directory: web
+        run: |
+          npm install --no-audit --no-fund
+          npm run check
+          npm run build
       - name: Install Chromium for mobile viewport regression
         run: |
           npm install --no-save playwright lighthouse
