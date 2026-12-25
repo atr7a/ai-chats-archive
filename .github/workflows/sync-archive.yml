@@ -47,10 +47,12 @@ jobs:
         run: python -m pip install --disable-pip-version-check pyarrow "fsspec[http]" requests Unidecode aiohttp ijson
       - name: Check ETL and pre-render script syntax
         run: |
-          python -m py_compile scripts/etl/sync.py scripts/etl/run_sync.py scripts/etl/test_streaming_redaction.py scripts/validate_archive.py
+          python -m py_compile scripts/etl/sync.py scripts/etl/run_sync.py scripts/etl/test_etl.py scripts/validate_archive.py
           node --check scripts/build_site.mjs
       - name: Test ETL credential exclusion rules
         run: python scripts/etl/test_security.py
+      - name: Run canonical ETL regression suite
+        run: python -m unittest scripts.etl.test_etl -v
       - name: Test value-only secret redaction and DevGPT adapter
         run: python scripts/etl/test_streaming_redaction.py
       - name: Read real Hugging Face datasets and DevGPT v10 with bounded streaming
