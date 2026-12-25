@@ -7,19 +7,18 @@ export interface ArchiveConversation {
   messages: ArchiveMessage[]; artifacts?: { filename: string; language: string; content: string }[];
 }
 export interface ArchiveManifest {
-  schema_version: string; generated_at: string; assets: { index: string; shards: Record<string, string> };
+  schema_version: string; status?: "available" | "no-release"; generated_at: string;
+  assets: { index: string; shards: Record<string, string> };
   checksums_file?: string; checksums: Record<string, string>; conversation_count?: number; shard_count?: number;
 }
 const base = import.meta.env.BASE_URL;
 export async function loadManifest(): Promise<ArchiveManifest> {
-  const url = import.meta.env.PUBLIC_ARCHIVE_MANIFEST_URL;
-  if (!url) throw new Error("Archive release manifest URL is not configured.");
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!response.ok) throw new Error(`Archive manifest unavailable (HTTP ${response.status}).`);
+  const response = await fetch(base + "archive/manifest.json", { headers: { Accept: "application/json" } });
+  if (!response.ok) throw new Error(`Local archive manifest unavailable (HTTP ${response.status}).`);
   return response.json() as Promise<ArchiveManifest>;
 }
 async function verifyReleaseAsset(url: string, blob: Blob, manifest: ArchiveManifest): Promise<void> {
-  const assetName = decodeURIComponent(new URL(url).pathname.split("/").pop() || "");
+  const assetName = decodeURIComponent(new URL(url, window.location.origin).pathname.split("/").pop() || "");
   const expected = manifest.checksums?.[assetName];
   if (!expected) throw new Error("Release manifest has no checksum for " + assetName);
   const digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
@@ -27,6 +26,7 @@ async function verifyReleaseAsset(url: string, blob: Blob, manifest: ArchiveMani
   if (actual !== expected.toLowerCase()) throw new Error("SHA-256 verification failed for " + assetName);
 }
 export async function loadIndex(url: string, manifest: ArchiveManifest): Promise<ArchiveConversation[]> {
+  if (manifest.status === "no-release") return [];
   const response = await fetch(url);
   if (!response.ok) throw new Error("Archive index unavailable (HTTP " + response.status + ").");
   const blob = await response.blob();
@@ -35,8 +35,8 @@ export async function loadIndex(url: string, manifest: ArchiveManifest): Promise
   return Array.isArray(payload) ? payload : payload.documents ?? [];
 }
 export { base };
-
 export async function loadConversation(manifest: ArchiveManifest, entry: ArchiveConversation): Promise<ArchiveConversation> {
+  if (manifest.status === "no-release") throw new Error("No archive release has been published yet.");
   const asset = manifest.assets.shards[entry.shard || ""];
   if (!asset) throw new Error("Conversation shard is missing from the release manifest.");
   const response = await fetch(asset);
