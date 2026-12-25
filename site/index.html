@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="أرشيف المحادثات المفتوحة — قارئ عربي هادئ لمحادثات الذكاء الاصطناعي العامة من ChatGPT وClaude وGemini وGrok وDeepSeek وKimi وQwen وCopilot وManus وPerplexity.">
-<title>أرشيف المحادثات المفتوحة</title>
+<meta name="theme-color" content="#0B0D12">
+<meta name="description" content="Open Archive — a calm, read-only reader for public AI conversations across leading models and research collections.">
+<title>Open Archive — Public AI Conversations</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="أرشيف المحادثات المفتوحة">
-<meta property="og:description" content="قارئ عربي هادئ لمحادثات الذكاء الاصطناعي العامة.">
+<meta property="og:title" content="Open Archive — Public AI Conversations">
+<meta property="og:description" content="A focused space to discover and read public AI conversations.">
 <meta property="og:url" content="https://ai-chats-archive.vercel.app/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -553,7 +553,7 @@
 
 </style>
 </head>
-<body data-theme="light">
+<body data-theme="dark">
 
 <!-- HOME VIEW -->
 <div id="homeView">
@@ -1077,7 +1077,17 @@
     document.documentElement.lang = uiLanguage;
     document.documentElement.dir = uiLanguage === "ar" ? "rtl" : "ltr";
     document.title = uiLanguage === "en" ? "Open Archive — Public AI Conversations" : "أرشيف المحادثات المفتوحة";
-    try { localStorage.setItem("open_archive_language", uiLanguage); } catch (e) {}
+    const description = document.querySelector('meta[name="description"]');
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (description) description.content = uiLanguage === "en"
+      ? "Open Archive — a calm, read-only reader for public AI conversations across leading models and research collections."
+      : "أرشيف المحادثات المفتوحة — مساحة هادئة لقراءة المحادثات العامة ومجموعات بيانات الذكاء الاصطناعي.";
+    if (ogTitle) ogTitle.content = document.title;
+    if (ogDescription) ogDescription.content = uiLanguage === "en"
+      ? "A focused space to discover and read public AI conversations."
+      : "مساحة مركزة لاكتشاف وقراءة المحادثات العامة مع نماذج الذكاء الاصطناعي.";
+    try { localStorage.setItem("open_archive_language", uiLanguage); } catch (e) { }
     prefs.language = uiLanguage;
     savePrefs();
     syncLanguageButtons();
@@ -1114,6 +1124,8 @@
   function applyPrefs() {
     document.documentElement.setAttribute("data-theme", prefs.theme);
     document.body.setAttribute("data-theme", prefs.theme);
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = prefs.theme === "dark" ? "#0B0D12" : "#F8F9FB";
     document.documentElement.style.setProperty("--font-size", prefs.fontSize);
 
     [document.getElementById("homeThemeBtn"), document.getElementById("readerThemeBtn")].forEach(button => {
