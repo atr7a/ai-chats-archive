@@ -4,9 +4,11 @@ const fs = require("node:fs");
 process.env.HF_TOKEN = "ci-test-token";
 const api = require("../api/hf.js");
 const html = fs.readFileSync(path.join(__dirname, "../site/index.html"), "utf8");
-const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
-assert.equal(scripts.length, 1);
-const js = scripts[0][1];
+const scriptStart = html.indexOf("<script>");
+const scriptEnd = html.indexOf("</script>", scriptStart);
+assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, "inline application script must exist");
+assert.equal(html.indexOf("<script>", scriptStart + 1), -1, "exactly one inline script");
+const js = html.slice(scriptStart + 8, scriptEnd);
 const apiSource = fs.readFileSync(path.join(__dirname, "../api/hf.js"), "utf8");
 function extractSet(name) {
   const match = apiSource.match(new RegExp("const " + name + " = new Set\\(\\[([^\\]]*)\\]\\)"));
