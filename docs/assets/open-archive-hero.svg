@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Open Archive — public AI conversations</title><desc id="desc">A dark glass archive symbol surrounded by connected conversation and model nodes.</desc>
+<defs>
+ <linearGradient id="bg" x1="90" y1="20" x2="1470" y2="760" gradientUnits="userSpaceOnUse"><stop stop-color="#080B11"/><stop offset=".52" stop-color="#101723"/><stop offset="1" stop-color="#0A101B"/></linearGradient>
+ <radialGradient id="glowA" cx="0" cy="0" r="1" gradientTransform="matrix(530 280 -260 490 1230 210)" gradientUnits="userSpaceOnUse"><stop stop-color="#4F46E5" stop-opacity=".3"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></radialGradient>
+ <radialGradient id="glowB" cx="0" cy="0" r="1" gradientTransform="matrix(520 240 -290 630 250 650)" gradientUnits="userSpaceOnUse"><stop stop-color="#0EA5A4" stop-opacity=".22"/><stop offset="1" stop-color="#0EA5A4" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x1="390" y1="120" x2="1220" y2="660" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF" stop-opacity=".14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".035"/></linearGradient>
+ <linearGradient id="edge" x1="380" y1="140" x2="1220" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF" stop-opacity=".27"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></linearGradient>
+ <linearGradient id="cube" x1="670" y1="245" x2="930" y2="510" gradientUnits="userSpaceOnUse"><stop stop-color="#83E5D3"/><stop offset=".48" stop-color="#7C9BFF"/><stop offset="1" stop-color="#B99AFF"/></linearGradient>
+ <filter id="shadow" x="280" y="50" width="1040" height="690" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="32"/></filter>
+ </defs>
+<rect width="1600" height="760" rx="34" fill="url(#bg)"/><rect width="1600" height="760" rx="34" fill="url(#glowA)"/><rect width="1600" height="760" rx="34" fill="url(#glowB)"/>
+<g opacity=".25" stroke="#8B9BB5" stroke-width="1"><path d="M0 190H1600M0 380H1600M0 570H1600"/><path d="M320 0V760M640 0V760M960 0V760M1280 0V760"/></g>
+<g filter="url(#shadow)" opacity=".52"><rect x="390" y="135" width="820" height="500" rx="42" fill="#6377A4"/></g>
+<rect x="350" y="100" width="900" height="560" rx="38" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+<path d="M351 182H1249" stroke="#FFFFFF" stroke-opacity=".1"/>
+<g fill="#C7D0E1"><circle cx="393" cy="142" r="6" fill="#F28B82"/><circle cx="416" cy="142" r="6" fill="#F6C76A"/><circle cx="439" cy="142" r="6" fill="#81D6B2"/></g>
+<g transform="translate(410 270)">
+ <rect width="252" height="260" rx="23" fill="#101723" fill-opacity=".7" stroke="#FFFFFF" stroke-opacity=".11"/>
+ <circle cx="44" cy="46" r="17" fill="#10A37F" fill-opacity=".18"/><path d="M44 30c8 0 14 6 14 14s-6 14-14 14-14-6-14-14 6-14 14-14Z" stroke="#53D7B6" stroke-width="2"/>
+ <path d="M28 108H220M28 133H189M28 158H207" stroke="#9AA8BC" stroke-opacity=".34" stroke-width="8" stroke-linecap="round"/>
+ <rect x="28" y="192" width="90" height="28" rx="14" fill="#253246"/><rect x="128" y="192" width="92" height="28" rx="14" fill="#253246"/>
+ <path d="M44 206h58M144 206h57" stroke="#CAD5E5" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(938 270)">
+ <rect width="252" height="260" rx="23" fill="#101723" fill-opacity=".7" stroke="#FFFFFF" stroke-opacity=".11"/>
+ <circle cx="44" cy="46" r="17" fill="#7767FF" fill-opacity=".2"/><path d="M44 29 47 42 60 46 47 50 44 63 40 50 28 46 40 42 44 29Z" fill="#A99DFF"/>
+ <path d="M28 108H220M28 133H178M28 158H204" stroke="#9AA8BC" stroke-opacity=".34" stroke-width="8" stroke-linecap="round"/>
+ <rect x="28" y="192" width="192" height="28" rx="14" fill="#253246"/><path d="M45 206h157" stroke="#CAD5E5" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g>
+ <path d="M670 350 800 275 930 350V485L800 560 670 485V350Z" fill="#101A2A" stroke="url(#cube)" stroke-width="3"/>
+ <path d="m670 350 130 75 130-75M800 425v135" stroke="url(#cube)" stroke-width="3" stroke-linejoin="round"/>
+ <path d="m735 388 65-38 65 38v70l-65 38-65-38v-70Z" fill="url(#glass)" stroke="#C2D1FF" stroke-opacity=".5" stroke-width="1.4"/>
+ <path d="m764 418 36-21 36 21v42l-36 21-36-21v-42Z" stroke="#A4B8FF" stroke-width="2" opacity=".85"/>
+</g>
+<g stroke="#9EB0D0" stroke-opacity=".48" stroke-width="1.6" stroke-dasharray="5 8"><path d="M535 250 680 350M1065 250 920 350M535 550 680 485M1065 550 920 485"/></g>
+<g fill="#EAF0FA"><circle cx="535" cy="250" r="6"/><circle cx="1065" cy="250" r="6"/><circle cx="535" cy="550" r="6"/><circle cx="1065" cy="550" r="6"/></g>
+<text x="800" y="76" text-anchor="middle" fill="#F4F7FC" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="5">OPEN ARCHIVE</text>
+<text x="800" y="710" text-anchor="middle" fill="#AAB6C9" font-family="Inter,Arial,sans-serif" font-size="20" letter-spacing="2">PUBLIC AI CONVERSATIONS · ONE QUIET READING SPACE</text>
+</svg>
