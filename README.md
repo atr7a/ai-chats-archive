@@ -1,46 +1,61 @@
-# أرشيف المحادثات المفتوحة | Open Conversations Archive
+<div align="center">
+  <a href="https://ai-chats-archive.vercel.app/" aria-label="Open the live archive">
+    <img src="docs/assets/open-archive-mark.svg" width="86" height="86" alt="Open Archive mark">
+  </a>
+  <h1>Open Archive</h1>
+  <p><strong>A quiet place to discover and read public AI conversations.</strong></p>
+  <p>
+    <a href="https://ai-chats-archive.vercel.app/"><img src="https://img.shields.io/badge/↗_OPEN_LIVE_ARCHIVE-111827?style=for-the-badge&logo=vercel&logoColor=white" alt="Open live archive"></a>
+    <img src="https://img.shields.io/badge/READING_ONLY-1F2937?style=for-the-badge" alt="Read-only">
+    <img src="https://img.shields.io/badge/ENGLISH_%2B_ARABIC-1F2937?style=for-the-badge" alt="English and Arabic">
+  </p>
+</div>
 
-قارئ عربي RTL للبحث في المحادثات المنشورة علنًا ومجموعات البيانات البحثية التي توثّق التفاعل بين البشر والذكاء الاصطناعي. الموقع للقراءة والبحث فقط.
+![Open Archive — public AI conversations](docs/assets/open-archive-hero.svg)
 
-## المصادر المفهرسة مباشرة
+## One archive. Many perspectives.
 
-- [TheChatArchive/TCA-004](https://huggingface.co/datasets/TheChatArchive/TCA-004): 227,192 محادثة بشرية من 23 مصدرًا.
-- [TheChatArchive/TCA-003](https://huggingface.co/datasets/TheChatArchive/TCA-003): 250,374 محادثة من 30 مصدرًا، مزيج من المحادثات البشرية والمحتوى المولّد.
-- [TheChatArchive/TCA-002](https://huggingface.co/datasets/TheChatArchive/TCA-002): 10,000 محادثة برمجية.
-- [TheChatArchive/TCA-001](https://huggingface.co/datasets/TheChatArchive/TCA-001): 276 محادثة طويلة.
-- [WildChat-4.8M](https://huggingface.co/datasets/allenai/WildChat-4.8M): 3,199,860 محادثة ChatGPT في الإصدار الموصوف.
+Open Archive brings publicly shared AI conversations and research collections into one focused reading experience. Explore conversations across leading AI platforms, follow a thread from beginning to end, and keep the records that matter to you.
 
-يتم تحميل النتائج عند الطلب عبر Hugging Face Dataset Viewer، بصفحات محدودة. لا ينسخ المشروع كامل المجموعات إلى مستودع Git أو ملفات النشر، وقد تتداخل بعض المجموعات؛ لذلك لا تُجمع أعدادها باعتبارها محادثات فريدة.
+It is an archive and reader — **not another chatbot**.
 
-## ShareChat v2
+## Explore the experience
 
-تم التحقق من الوصول إلى 15 إعدادًا خاصًا بالمنصات في ShareChat v2 باستخدام GitHub Actions وHF_TOKEN. لتمكين عرضه الحي في الموقع:
+<div align="center">
+  <img src="docs/assets/discover.svg" width="100%" alt="Discover, explore and read public conversation archives">
+</div>
 
-1. افتح إعدادات Environment Variables في مشروع Vercel.
-2. أضف المتغير `HF_TOKEN` بقيمة Read token نفسه الذي أضفته إلى GitHub Actions.
-3. حدّد Production وPreview، ثم أعد نشر المشروع.
+- **Discover** conversations across supported AI archives.
+- **Read** complete available threads in a clean, distraction-free reader.
+- **Keep** favorites, revisit recent reading, and organize conversations.
 
-المفتاح يُحفظ في Vercel ولا يُضمّن في ملفات الواجهة. لا ترسله في المحادثة. الإصدار v2 لا ينشر روابط المشاركة الأصلية، لذلك لا يخترع الموقع روابط لها.
+<div align="center">
+  <img src="docs/assets/reader-focus.svg" width="100%" alt="A focused, dark glass conversation reader">
+</div>
 
-## مصادر إضافية غير مفهرسة بعد
+## Public sources
 
-- [DevGPT v10](https://zenodo.org/records/16392320): 17,913 prompt/response و11,751 code snippets؛ CC-BY-4.0. يحتاج محولًا وفهرسًا منفصلًا.
-- [LMSYS-Chat-1M](https://huggingface.co/datasets/lmsys/lmsys-chat-1m): مليون محادثة؛ يتطلب قبول اتفاقية الوصول الخاصة به بشكل مستقل.
-- [OpenAssistant OASST2](https://huggingface.co/datasets/OpenAssistant/oasst2): رسائل متعددة اللغات منظمة كشجرة، وتحتاج إعادة بناء المحادثات من علاقات parent/child.
+The archive reads from supported public datasets and shared-conversation collections, including **TheChatArchive**, **WildChat**, and **ShareChat v2**. Records are requested from the live data endpoint when needed; the interface does not invent example conversations or replace unavailable results with fabricated content.
 
-## التطوير محليًا
+Source availability and coverage can change. Each dataset retains its own license and reuse conditions.
 
-الموقع ثابت داخل `site/`، ووظيفة Vercel Serverless في `api/hf.js` تمرر فقط مصادر محددة إلى Dataset Viewer.
+## A reader, by design
 
-- افتح `site/index.html` عبر خادم محلي ثابت.
-- `node --check api/hf.js`
-- `python scripts/check_frontend.py`
-- `node --check /tmp/archive-app.js`
+- English interface by default, with a complete Arabic interface.
+- Light and dark appearances with a restrained glass finish.
+- Model-specific browsing, search, favorites, and conversation navigation.
+- Read-only interaction: no message composer, generation, or private-account access.
 
-## النزاهة والخصوصية والتراخيص
+## Open the archive
 
-- لا يجمع المشروع محادثات خاصة أو يدخل إلى حسابات المستخدمين.
-- لا يتجاوز بوابات الوصول أو اتفاقيات الترخيص.
-- لا يختلق سجلات أو روابط مشاركة.
-- يعرض المصدر والترخيص عند توفرهما، ويجب مراجعة شروط كل مصدر قبل إعادة الاستخدام.
-- TCA-004 مخصص للاستخدام البحثي غير التجاري ككل بسبب تراخيص بعض المصادر. TCA-003 يحتوي أنواعًا مختلفة من المحتوى، ويجب قراءة ترخيص كل سجل.
+<div align="center">
+  <a href="https://ai-chats-archive.vercel.app/"><strong>↗ Visit Open Archive</strong></a>
+  <br>
+  <sub>https://ai-chats-archive.vercel.app</sub>
+</div>
+
+---
+
+<p align="center">
+  <sub>Open Archive · Built for curiosity, clarity, and careful reading.</sub>
+</p>
