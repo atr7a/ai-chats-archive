@@ -1,0 +1,61 @@
+name: Publish curated archive data release
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_publish:
+        description: "Confirm publishing the allowlisted, license-reviewed archive snapshot"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: archive-data-release
+  cancel-in-progress: false
+jobs:
+  build-and-release:
+    if: ${{ inputs.confirm_publish == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      ALLOW_NONCOMMERCIAL_REPUBLISH: "false"
+      ARCHIVE_RELEASE_TAG: archive-data-${{ github.run_number }}
+      MAX_SCAN_ROWS_PER_CONFIG: ${{ vars.MAX_SCAN_ROWS_PER_CONFIG || '5000' }}
+      MAX_OUTPUT_PER_MODEL: ${{ vars.MAX_OUTPUT_PER_MODEL || '1500' }}
+      MAX_ARCHIVE_RECORDS: ${{ vars.MAX_ARCHIVE_RECORDS || '8000' }}
+      MAX_PROJECT_PAGES: ${{ vars.MAX_PROJECT_PAGES || '1000' }}
+      MIN_QUALITY_SCORE: ${{ vars.MIN_QUALITY_SCORE || '45' }}
+      MAX_DEVGPT_ROWS: ${{ vars.MAX_DEVGPT_ROWS || '2500' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install curated ETL dependencies
+        run: python -m pip install --disable-pip-version-check pyarrow "fsspec[http]" requests Unidecode aiohttp ijson
+      - name: Test ETL security and license exclusions
+        run: |
+          python -m unittest scripts.etl.test_etl -v
+          python scripts/etl/test_security.py
+          python scripts/etl/test_streaming_redaction.py
+      - name: Generate allowlisted data snapshot
+        run: python scripts/etl/run_sync.py
+      - name: Build search index and project metadata
+        run: node scripts/build_site.mjs
+      - name: Package immutable release assets and checksums
+        run: python scripts/package_release_data.py
+      - name: Publish versioned GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.ARCHIVE_RELEASE_TAG }}
+          name: Open Archive data ${{ github.run_number }}
+          generate_release_notes: true
+          files: |
+            release-data/*
+          fail_on_unmatched_files: true
