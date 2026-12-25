@@ -18,7 +18,7 @@ function extractSet(name) {
 assert.deepEqual(extractSet("OPEN_SHARECHAT_CONFIGS").sort(), ["chatgpt","claude","gemini","perplexity"].sort());
 assert.deepEqual(extractSet("SHARECHAT_CONFIGS").sort(), ["grok_in_x","deepseek","kimi","qwen","copilot","manus","devv","doubao","vercel_v0","zai"].sort());
 assert.deepEqual(extractSet("SHARECHAT_UNAVAILABLE_CONFIGS").sort(), ["chatgpt","claude","gemini","perplexity"].sort());
-assert.ok(!/fetchLive\\("sharechat",\\s*"chatgpt"/.test(js), "ChatGPT must not request disabled ShareChat v2 config");
+assert.ok(!js.includes('fetchLive("sharechat", "chatgpt"'), "ChatGPT must not request disabled ShareChat v2 config");
 assert.ok(js.includes('fetchLive("sharechat_open", "chatgpt"') && js.includes('fetchLive("wildchat", "default"'));
 for (const model of ["claude","gemini","perplexity"]) {
   const entry = js.match(new RegExp('\\{ id:"' + model + '"[^\\n]+'));
