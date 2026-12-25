@@ -30,7 +30,7 @@ jobs:
       - name: Build static site
         working-directory: web
         env:
-          PUBLIC_ARCHIVE_MANIFEST_URL: ${{ vars.PUBLIC_ARCHIVE_MANIFEST_URL }}
+          PUBLIC_ARCHIVE_MANIFEST_URL: ${{ vars.PUBLIC_ARCHIVE_MANIFEST_URL || 'https://github.com/atr7a/ai-chats-archive/releases/latest/download/manifest.json' }}
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
