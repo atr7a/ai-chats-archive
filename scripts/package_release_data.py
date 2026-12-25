@@ -26,8 +26,16 @@ def sha256(path: Path) -> str:
 def main() -> None:
     chunks = sorted((ARCHIVE / "chunks").rglob("*.json"))
     index_path = ARCHIVE / "search-index.json"
-    if not chunks or not index_path.is_file():
-        raise SystemExit("No generated chunks or search index; run the curated ETL and site builder first.")
+    source_manifest_path = ARCHIVE / "manifest.json"
+    if not chunks or not index_path.is_file() or not source_manifest_path.is_file():
+        raise SystemExit("No generated chunks, search index or ETL manifest; run the curated ETL and site builder first.")
+    source_manifest = json.loads(source_manifest_path.read_text(encoding="utf-8"))
+    if source_manifest.get("sync_status") != "complete":
+        raise SystemExit("Refusing to publish a partial or incomplete ETL snapshot.")
+    allowed_sources = {"allenai/WildChat-4.8M", "NAIST-SE/DevGPT v10"}
+    actual_sources = set(source_manifest.get("counts", {}).get("by_source", {}))
+    if not actual_sources.issubset(allowed_sources):
+        raise SystemExit("Refusing to publish data from a source outside the license allowlist.")
     OUT.mkdir(parents=True, exist_ok=True)
     checksums: list[str] = []
     shards: dict[str, str] = {}
