@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "prepare:archive": "node scripts/prepare-archive.mjs",
+    "build": "npm run prepare:archive && astro build",
     "preview": "astro preview",
     "check": "astro check"
   },
