@@ -4,7 +4,7 @@ import ast
 import re
 from pathlib import Path
 
-source = Path(__file__).resolve().parent / "etl" / "sync.py"
+source = Path(__file__).resolve().parent / "sync.py"
 tree = ast.parse(source.read_text(encoding="utf-8"))
 patterns = None
 for node in tree.body:
