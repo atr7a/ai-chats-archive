@@ -62,7 +62,7 @@ jobs:
       - name: Check archive builder and ETL syntax
         run: |
           node --check scripts/build_site.mjs
-          python -m py_compile scripts/etl/sync.py scripts/etl/run_sync.py scripts/validate_archive.py
+          python -m py_compile scripts/etl/sync.py scripts/etl/run_sync.py scripts/package_release_data.py scripts/validate_archive.py
       - name: Test Arabic and English search normalization
         run: node scripts/test_arabic_search.cjs
       - name: Check Vercel API syntax
