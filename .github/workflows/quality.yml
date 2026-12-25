@@ -27,9 +27,19 @@ jobs:
         run: |
           npm install --no-save playwright lighthouse
           npx playwright install --with-deps chromium
-      - name: Check production mobile overflow in RTL and LTR
+      - name: Start Astro preview server
+        working-directory: web
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/astro-preview.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4321/ai-chats-archive/en/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/astro-preview.log
+          exit 1
+      - name: Check Astro mobile overflow in RTL and LTR
         env:
-          MOBILE_TEST_URL: https://ai-chats-archive.vercel.app/
+          MOBILE_TEST_URL: http://127.0.0.1:4321/ai-chats-archive/en/
         run: node scripts/check_mobile_overflow.cjs
       - name: Lighthouse mobile audit for root and projects
         continue-on-error: true
@@ -42,7 +52,7 @@ jobs:
           export CHROME_PATH
           for route in / /projects/; do
             slug="$(echo "$route" | tr -cd '[:alnum:]' | sed 's/^$/home/')"
-            npx lighthouse "https://ai-chats-archive.vercel.app$route" --form-factor=mobile --screenEmulation.mobile --only-categories=performance,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="/tmp/lighthouse-$slug.json"
+            npx lighthouse "http://127.0.0.1:4321/ai-chats-archive/en$route" --form-factor=mobile --screenEmulation.mobile --only-categories=performance,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="/tmp/lighthouse-$slug.json"
             node -e 'const r=require(process.argv[1]); const a=r.audits; console.log(JSON.stringify({route:process.argv[2],performance:Math.round(r.categories.performance.score*100),seo:Math.round(r.categories.seo.score*100),lcp_ms:a["largest-contentful-paint"].numericValue,cls:a["cumulative-layout-shift"].numericValue,tbt_ms:a["total-blocking-time"].numericValue},null,2))' "/tmp/lighthouse-$slug.json" "$route"
           done
       - name: Install ETL unit-test dependencies
@@ -65,8 +75,6 @@ jobs:
           python -m py_compile scripts/etl/sync.py scripts/etl/run_sync.py scripts/package_release_data.py scripts/validate_archive.py
       - name: Test Arabic and English search normalization
         run: node scripts/test_arabic_search.cjs
-      - name: Check Vercel API syntax
-        run: node --check api/hf.js
       - name: Smoke-test live Hugging Face dataset APIs
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
