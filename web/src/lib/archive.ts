@@ -1,7 +1,7 @@
 export type Role = "user" | "assistant" | "tool" | "system";
 export interface ArchiveMessage { role: Role | string; content: string; }
 export interface ArchiveConversation {
-  id: string; slug: string; model: string; title: string; summary: string;
+  id: string; slug: string; model: string; title: string; summary: string; shard?: string;
   source: string; source_url?: string; language?: string; tags: string[];
   updated_at?: string; message_count: number; quality_score: number;
   messages: ArchiveMessage[]; artifacts?: { filename: string; language: string; content: string }[];
