@@ -42,6 +42,7 @@ jobs:
       - name: Test ETL security and license exclusions
         run: |
           python -m unittest scripts.etl.test_etl -v
+          python -m unittest scripts.test_release_packager -v
           python scripts/etl/test_security.py
           python scripts/etl/test_streaming_redaction.py
       - name: Generate allowlisted data snapshot
