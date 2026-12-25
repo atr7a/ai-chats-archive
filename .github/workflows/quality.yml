@@ -39,6 +39,10 @@ jobs:
             npx lighthouse "https://ai-chats-archive.vercel.app$route" --form-factor=mobile --screenEmulation.mobile --only-categories=performance,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="/tmp/lighthouse-$slug.json"
             node -e 'const r=require(process.argv[1]); const a=r.audits; console.log(JSON.stringify({route:process.argv[2],performance:Math.round(r.categories.performance.score*100),seo:Math.round(r.categories.seo.score*100),lcp_ms:a["largest-contentful-paint"].numericValue,cls:a["cumulative-layout-shift"].numericValue,tbt_ms:a["total-blocking-time"].numericValue},null,2))' "/tmp/lighthouse-$slug.json" "$route"
           done
+      - name: Install ETL unit-test dependencies
+        run: python -m pip install --disable-pip-version-check fsspec pyarrow requests Unidecode ijson
+      - name: Run canonical ETL security and policy regressions
+        run: python -m unittest scripts.etl.test_etl -v
       - name: Validate frontend structure and extract script
         run: python scripts/check_frontend.py
       - name: Check browser JavaScript syntax
@@ -52,7 +56,7 @@ jobs:
       - name: Check archive builder and ETL syntax
         run: |
           node --check scripts/build_site.mjs
-          python -m py_compile scripts/etl/sync.py scripts/validate_archive.py
+          python -m py_compile scripts/etl/sync.py scripts/etl/run_sync.py scripts/validate_archive.py
       - name: Test Arabic and English search normalization
         run: node scripts/test_arabic_search.cjs
       - name: Check Vercel API syntax
