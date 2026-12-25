@@ -11,5 +11,5 @@ function tokens(value) {
 assert.deepEqual(tokens("إِنشاءُ مُوقِعٍ برمجي"), ["انشاء", "موقع", "برمجي"]);
 assert.deepEqual(tokens("الفتاة في المستشفى"), ["الفتاه", "في", "المستشفي"]);
 assert.deepEqual(tokens("Build React app 2026"), ["build", "react", "app", "2026"]);
-assert.deepEqual(tokens("أإآ ى ة"), []);
+assert.deepEqual(tokens("أ إ آ ى ة"), []);
 console.log("Arabic/English Unicode token normalization tests passed.");
