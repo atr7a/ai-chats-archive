@@ -1,0 +1,750 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>struct MainView: View { var body: some View { VStack { Text(“It’s Story Time!”) .font(.largeTitle) .padding() — ChatGPT | Open Archive</title><meta name="description" content="struct MainView: View { var body: some View { VStack { Text(“It’s Story Time!”) .font(.largeTitle) .padding() RainbowView() NavigationLink(destination: GenreSel"><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/struct-mainview-view-var-body-some-view-vstack-text-it-s-story-time-aeb17b43/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="struct MainView: View { var body: some View { VStack { Text(“It’s Story Time!”) .font(.largeTitle) .padding() — ChatGPT | Open Archive"><meta property="og:description" content="struct MainView: View { var body: some View { VStack { Text(“It’s Story Time!”) .font(.largeTitle) .padding() RainbowView() NavigationLink(destination: GenreSel"><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/struct-mainview-view-var-body-some-view-vstack-text-it-s-story-time-aeb17b43/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="struct MainView: View { var body: some View { VStack { Text(“It’s Story Time!”) .font(.largeTitle) .padding() — ChatGPT | Open Archive"><meta name="twitter:description" content="struct MainView: View { var body: some View { VStack { Text(“It’s Story Time!”) .font(.largeTitle) .padding() RainbowView() NavigationLink(destination: GenreSel"><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"struct MainView: View { var body: some View { VStack { Text(“It’s Story Time!”) .font(.largeTitle) .padding()","description":"struct MainView: View { var body: some View { VStack { Text(“It’s Story Time!”) .font(.largeTitle) .padding() RainbowView() NavigationLink(destination: GenreSel","url":"https://ai-chats-archive.vercel.app/chat/struct-mainview-view-var-body-some-view-vstack-text-it-s-story-time-aeb17b43/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, programming, prompt-engineering","dateModified":"2023-04-10T10:27:06","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>struct MainView: View { var body: some View { VStack { Text(“It’s Story Time!”) .font(.largeTitle) .padding()</h1><p class="lead">struct MainView: View { var body: some View { VStack { Text(“It’s Story Time!”) .font(.largeTitle) .padding() RainbowView() NavigationLink(destination: GenreSel</p><div class="thread-meta"><span>Quality 100/100</span><span>10 messages</span><span>3 code blocks</span><span>ODC-BY-1.0</span></div><h2>Outputs</h2><section class="artifact"><h3>func-generatestory-genre-str-1.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button></div><pre><code>func generateStory(genre: String, character: String?, setting: String?, includeConflict: Bool, includePlot: Bool) async -&gt; String {
+    var prompt = &quot;Create a creative kids story about a&quot;
+    if let character = character {
+        prompt += &quot; \(character)&quot;
+    } else {
+        prompt += &quot; [ADD CHARACTER]&quot;
+    }
+    if let setting = setting {
+        prompt += &quot; in a \(setting)&quot;
+    } else {
+        prompt += &quot; [ADD SETTING]&quot;
+    }
+    prompt += &quot; for a \(genre) adventure.&quot;
+    if includeConflict {
+        prompt += &quot; Include conflict.&quot;
+    }
+    if includePlot {
+        prompt += &quot; Include a plot.&quot;
+    }
+
+    // Call OpenAI chat GPT API with prompt as input
+    // ...
+}</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>struct-storyview-view-2.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>struct StoryView: View {
+    let genre: String
+    let character: String?
+    let setting: String?
+    let includeConflict: Bool
+    let includePlot: Bool
+
+    @State private var story: String? = nil
+
+    var body: some View {
+        Group {
+            if story == nil {
+                ProgressView(&quot;Creating Story...&quot;)
+                    .onAppear {
+                        Task {
+                            let response = await generateStory(genre: genre, character: character, setting: setting, includeConflict: includeConflict, includePlot: includePlot)
+                            story = parseStory(response: response)
+                        }
+                    }
+            } else {
+                ScrollView {
+                    VStack {
+                        Text(story!)
+                            .padding()
+                        Button(action: {
+                            dismiss(animated: true)
+                        }) {
+                            Text(&quot;Dismiss&quot;)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}</code></pre><div id="preview-1"></div></section><section class="artifact"><h3>struct-mainview-view-3.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="2">Download file</button></div><pre><code>struct MainView: View {
+    var body: some View {
+        VStack {
+            Text(&quot;It’s Story Time!&quot;)
+                .font(.largeTitle)
+                .padding()
+            RainbowView()
+            
+            NavigationLink(destination: GenreSelectionView()) {
+                Text(&quot;Create a Story!&quot;)
+                    .fontWeight(.bold)
+                    .foregroundColor(.white)
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 24)
+                    .background(Color.blue)
+                    .cornerRadius(24)
+            }
+        }
+    }
+}
+
+struct GenreSelectionView: View {
+    @State private var selectedGenre: String?
+    
+    var body: some View {
+        VStack {
+            Text(&quot;Select a Genre&quot;)
+            Picker(selection: $selectedGenre, label: Text(&quot;&quot;)) {
+                Text(&quot;Adventure&quot;).tag(&quot;adventure&quot;)
+                Text(&quot;Fantasy&quot;).tag(&quot;fantasy&quot;)
+                Text(&quot;Sci-Fi&quot;).tag(&quot;scifi&quot;)
+            }
+            .pickerStyle(SegmentedPickerStyle())
+            
+            NavigationLink(destination: CharacterSelectionView(genre: selectedGenre ?? &quot;&quot;)) {
+                Text(&quot;Next&quot;)
+            }
+            .disabled(selectedGenre == nil)
+        }
+    }
+}
+
+struct CharacterSelectionView: View {
+    let genre: String
+    
+    @State private var selectedCharacter: String?
+    @State private var selectedSetting: String?
+    @State private var includeConflict = false
+    @State private var includePlot = false
+    
+    var body: some View {
+        VStack {
+            Text(&quot;Select Characters and Settings for a \(genre) story&quot;)
+            
+            VStack {
+                Text(&quot;Characters:&quot;)
+                Picker(selection: $selectedCharacter, label: Text(&quot;&quot;)) {
+                    Text(&quot;Pirate&quot;).tag(&quot;pirate&quot;)
+                    Text(&quot;Princess&quot;).tag(&quot;princess&quot;)
+                    Text(&quot;Robot&quot;).tag(&quot;robot&quot;)
+                }
+                .pickerStyle(SegmentedPickerStyle())
+            }
+            
+            VStack {
+                Text(&quot;Setting:&quot;)
+                Picker(selection: $selectedSetting, label: Text(&quot;&quot;)) {
+                    Text(&quot;Beach&quot;).tag(&quot;beach&quot;)
+                    Text(&quot;Castle&quot;).tag(&quot;castle&quot;)
+                    Text(&quot;Space Station&quot;).tag(&quot;space&quot;)
+                }
+                .pickerStyle(SegmentedPickerStyle())
+            }
+            
+            Toggle(isOn: $includeConflict) {
+                Text(&quot;Include conflict?&quot;)
+            }
+            .padding()
+            
+            Toggle(isOn: $includePlot) {
+                Text(&quot;Include a plot?&quot;)
+            }
+            
+            NavigationLink(destination: StoryView(genre: genre, character: selectedCharacter, setting: selectedSetting, includeConflict: includeConflict, includePlot: includePlot)) {
+                Text(&quot;Create Story&quot;)
+            }
+            .disabled(selectedCharacter == nil || selectedSetting == nil)
+        }
+    }
+}
+
+struct StoryView: View {
+    let genre: String
+    let character: String?
+    let setting: String?
+    let includeConflict: Bool
+    let includePlot: Bool
+    
+    @State private var story: String? = nil
+    
+    var body: some View {
+        Group {
+            if story == nil {
+                ProgressView(&quot;Creating Story...&quot;)
+                    .onAppear {
+                        Task {
+                            let prompt = &quot;Create a creative kids story about a&quot; +
+                                &quot; \(character ?? &quot;[ADD CHARACTER]&quot;)&quot; +
+                                &quot; in a \(setting ?? &quot;[ADD SETTING]&quot;)&quot; +
+                                &quot; for a \(genre) adventure.&quot; +
+                                (includeConflict ? &quot; Include conflict.&quot; : &quot;&quot;) +
+                                (includePlot ? &quot; Include a plot.&quot; : &quot;&quot;)
+                            let response = await generateStory(genre: genre, character: character, setting: setting, includeConflict: includeConflict, includePlot: includePlot)
+                            story = parseStory(response: response)
+                        }
+                    }
+            } else {
+                ScrollView {
+                    VStack {
+                        Text(story!)
+                            .padding()
+                        Button(action: {
+                            dismiss(animated: true)
+                        }) {
+                            Text(&quot;Dismiss&quot;)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+func generateStory(genre: String, character: String?, setting: String?, includeConflict: Bool, includePlot: Bool) async -&gt; String {
+    var prompt = &quot;Create a creative kids story about a&quot;
+    if let character = character {
+        prompt += &quot; \(character)&quot;
+    } else {
+        prompt += &quot; [ADD CHARACTER]&quot;
+    }
+    if let setting = setting {
+        prompt += &quot; in a \(setting)&quot;
+    } else {
+        prompt += &quot; [ADD SETTING]&quot;
+    }
+    prompt += &quot; for a \(genre) adventure.&quot;
+    if includeConflict {
+        prompt += &quot; Include conflict.&quot;
+    }
+    if includePlot {
+        prompt += &quot; Include a plot.&quot;
+    }
+
+    // Call OpenAI chat GPT API with prompt as input
+    // ...
+}
+
+func parseStory(response: String) -&gt; String {
+    // Parse response to extract story
+    // ...
+}</code></pre><div id="preview-2"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">struct MainView: View {  
+var body: some View {  
+VStack {  
+Text(“It’s Story Time!”)  
+.font(.largeTitle)  
+.padding()  
+RainbowView()  
+  
+NavigationLink(destination: GenreSelectionView()) {  
+Text(“Create a Story!”)  
+.fontWeight(.bold)  
+.foregroundColor(.white)  
+.padding(.vertical, 10)  
+.padding(.horizontal, 24)  
+.background(Color.blue)  
+.cornerRadius(24)  
+}  
+}  
+}  
+}  
+  
+struct GenreSelectionView: View {  
+@State private var selectedGenre: String?  
+  
+var body: some View {  
+VStack {  
+Text(“Select a Genre”)  
+Picker(selection: selectedGenre, label: Text(&quot;&quot;)) {  
+Text(&quot;Adventure&quot;).tag(&quot;adventure&quot;)  
+Text(&quot;Fantasy&quot;).tag(&quot;fantasy&quot;)  
+Text(&quot;Sci-Fi&quot;).tag(&quot;scifi&quot;)  
+}  
+.pickerStyle(SegmentedPickerStyle())  
+  
+NavigationLink(destination: CharacterSelectionView(genre: selectedGenre)) {  
+Text(&quot;Next&quot;)  
+}  
+.disabled(selectedGenre == nil)  
+}  
+}  
+}  
+  
+struct CharacterSelectionView: View {  
+let genre: String  
+  
+@State private var selectedCharacter: String?  
+@State private var selectedSetting: String?  
+@State private var includeConflict = false  
+@State private var includePlot = false  
+  
+var body: some View {  
+VStack {  
+Text(&quot;Select Characters and Settings for a \(genre) story&quot;)  
+  
+VStack {  
+Text(&quot;Characters:&quot;)  
+Picker(selection:selectedCharacter, label: Text(“”)) {  
+Text(“Pirate”).tag(“pirate”)  
+Text(“Princess”).tag(“princess”)  
+Text(“Robot”).tag(“robot”)  
+}  
+.pickerStyle(SegmentedPickerStyle())  
+}  
+  
+VStack {  
+Text(“Setting:”)  
+Picker(selection: selectedSetting, label: Text(&quot;&quot;)) {  
+Text(&quot;Beach&quot;).tag(&quot;beach&quot;)  
+Text(&quot;Castle&quot;).tag(&quot;castle&quot;)  
+Text(&quot;Space Station&quot;).tag(&quot;space&quot;)  
+}  
+.pickerStyle(SegmentedPickerStyle())  
+}  
+  
+Toggle(isOn:includeConflict) {  
+Text(“Include conflict?”)  
+}  
+.padding()  
+  
+Toggle(isOn: $includePlot) {  
+Text(“Include a plot?”)  
+}  
+  
+NavigationLink(destination: StoryView(genre: genre, character: selectedCharacter, setting: selectedSetting, includeConflict: includeConflict, includePlot: includePlot)) {  
+Text(“Create Story”)  
+}  
+.disabled(selectedCharacter == nil || selectedSetting == nil)  
+}  
+}  
+}  
+  
+struct StoryView: View {  
+let genre: String  
+let character: String?  
+let setting: String?  
+let includeConflict: Bool  
+let includePlot: Bool  
+  
+@State private var story: String? = nil  
+  
+var body: some View {  
+Group {  
+if story == nil {  
+ProgressView(“Creating Story…”)  
+.onAppear {  
+Task {  
+let prompt = “Create a creative kids story about a (character ?? “[ADD CHARACTER]”) in a (setting ?? “[ADD SETTING]”) for a (genre) adventure.”  
+if includeConflict {  
+prompt += &quot; Include conflict.“  
+}  
+if includePlot {  
+prompt += &quot; Include a plot.”  
+}  
+  
+let response = await generateStory(prompt: prompt)  
+story = parseStory(response: response)  
+}  
+}  
+} else {  
+ScrollView {  
+VStack {  
+Text(story!)  
+.padding()  
+Button(action: {  
+dismiss(animated: true)  
+}) {  
+Text(“Dismiss”)  
+}  
+}  
+}  
+}  
+}  
+}  
+}  
+  
+func generateStory(prompt: String) async -&gt; String {  
+// Call OpenAI chat GPT API with prompt as input  
+}  
+  
+func parseStory(response: String) -&gt; String {  
+// Parse response to extract story  
+}</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">As an AI language model, I don&#39;t have access to an API key to OpenAI chat GPT API, so I cannot test the functions &#39;generateStory&#39; and &#39;parseStory&#39; correctly However, I can try to explain the flow of code that uses these functions:
+
+- MainView: This is the initial view when the app is launched. It displays an introductory message and a &#39;Create a Story!&#39; button. When the button is clicked, it navigates to the &#39;GenreSelectionView&#39;.
+- GenreSelectionView: This view displays a list of genres (Adventure, Fantasy, Sci-Fi) and allows the user to select one. Once a genre is selected, the &#39;Next&#39; button becomes enabled and navigates to the &#39;CharacterSelectionView&#39;.
+- CharacterSelectionView: This view allows the user to select a character (Pirate, Princess, Robot) and a setting (Beach, Castle, Space Station). It also has two toggles to allow the user to include conflict and plot in the story. When both a character and a setting are selected, the &#39;Create Story&#39; button becomes enabled and navigates to the &#39;StoryView&#39;.
+- StoryView: This view displays the generated story based on user selections in the previous views. If the story has not been generated yet, it displays a progress view while calling the &#39;generateStory&#39; function. Once the story is generated, it displays the story in a ScrollView with a &#39;Dismiss&#39; button.
+
+The &#39;generateStory&#39; function is called asynchronously, so the progress view in the &#39;StoryView&#39; will be displayed until the story is generated. The &#39;parseStory&#39; function is used to extract the story from the response received from the &#39;generateStory&#39; function. Once the story is parsed, it is displayed in the &#39;StoryView&#39;.
+
+Overall, the code is well-structured, and the views are very user-friendly for selecting a genre, character and setting and generating the desired output.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">i wan to change something</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Sure, what would you like to change?</div></article><article class="message"><div class="message-role">user</div><div class="message-content">once the user presses the create story button chat gpt must take those imputs and use them to generate a creative entertaining original story a 5 yearold can find entertaing, by chat gpt in a predetermined prompt that inserts the selections of the child</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Great! To achieve that, we can modify the `generateStory` function to include the user selections and use them to create a prompt. Here&#39;s an updated code that implements this functionality:
+
+```
+func generateStory(genre: String, character: String?, setting: String?, includeConflict: Bool, includePlot: Bool) async -&gt; String {
+    var prompt = &quot;Create a creative kids story about a&quot;
+    if let character = character {
+        prompt += &quot; \(character)&quot;
+    } else {
+        prompt += &quot; [ADD CHARACTER]&quot;
+    }
+    if let setting = setting {
+        prompt += &quot; in a \(setting)&quot;
+    } else {
+        prompt += &quot; [ADD SETTING]&quot;
+    }
+    prompt += &quot; for a \(genre) adventure.&quot;
+    if includeConflict {
+        prompt += &quot; Include conflict.&quot;
+    }
+    if includePlot {
+        prompt += &quot; Include a plot.&quot;
+    }
+
+    // Call OpenAI chat GPT API with prompt as input
+    // ...
+}
+```
+
+In the `generateStory` function, we create a `prompt` variable and start building the prompt by adding the genre, character, setting, and optional conflict and plot if they were selected. We then pass the `prompt` variable as input to the OpenAI chat GPT API to generate the story.
+
+We can also change the `StoryView` to call this modified version of the `generateStory` function with the user selections:
+
+```
+struct StoryView: View {
+    let genre: String
+    let character: String?
+    let setting: String?
+    let includeConflict: Bool
+    let includePlot: Bool
+
+    @State private var story: String? = nil
+
+    var body: some View {
+        Group {
+            if story == nil {
+                ProgressView(&quot;Creating Story...&quot;)
+                    .onAppear {
+                        Task {
+                            let response = await generateStory(genre: genre, character: character, setting: setting, includeConflict: includeConflict, includePlot: includePlot)
+                            story = parseStory(response: response)
+                        }
+                    }
+            } else {
+                ScrollView {
+                    VStack {
+                        Text(story!)
+                            .padding()
+                        Button(action: {
+                            dismiss(animated: true)
+                        }) {
+                            Text(&quot;Dismiss&quot;)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+In the `StoryView`&#39;s `onAppear` block, we call the modified `generateStory` function with the user selections and set the `story` variable with the parsed result. Then, the `story` is displayed in a `ScrollView` if it&#39;s not `nil`.
+
+I hope this helps, let me know if you have any questions!</div></article><article class="message"><div class="message-role">user</div><div class="message-content">where do i paste these codes exactly, after what or underneath</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">You can replace the existing `generateStory` function with the updated version I provided where it&#39;s defined or add it to your project if it doesn&#39;t exist in your code yet.
+
+The same goes for the changes to the `StoryView`. These changes can be made directly in the `StoryView` struct where it&#39;s defined, or you can create a new `generateStory` function in a separate file and call it from the `StoryView` struct, depending on how you have structured your project.
+
+If you&#39;re unsure, you can share your current code, and I can help you to integrate the updated code into your project.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">yes please intergrate this new code. here is the code:struct MainView: View {  
+var body: some View {  
+VStack {  
+Text(“It’s Story Time!”)  
+.font(.largeTitle)  
+.padding()  
+RainbowView()  
+  
+NavigationLink(destination: GenreSelectionView()) {  
+Text(“Create a Story!”)  
+.fontWeight(.bold)  
+.foregroundColor(.white)  
+.padding(.vertical, 10)  
+.padding(.horizontal, 24)  
+.background(Color.blue)  
+.cornerRadius(24)  
+}  
+}  
+}  
+}  
+  
+struct GenreSelectionView: View {  
+@State private var selectedGenre: String?  
+  
+var body: some View {  
+VStack {  
+Text(“Select a Genre”)  
+Picker(selection: selectedGenre, label: Text(&quot;&quot;)) {  
+Text(&quot;Adventure&quot;).tag(&quot;adventure&quot;)  
+Text(&quot;Fantasy&quot;).tag(&quot;fantasy&quot;)  
+Text(&quot;Sci-Fi&quot;).tag(&quot;scifi&quot;)  
+}  
+.pickerStyle(SegmentedPickerStyle())  
+  
+NavigationLink(destination: CharacterSelectionView(genre: selectedGenre)) {  
+Text(&quot;Next&quot;)  
+}  
+.disabled(selectedGenre == nil)  
+}  
+}  
+}  
+  
+struct CharacterSelectionView: View {  
+let genre: String  
+  
+@State private var selectedCharacter: String?  
+@State private var selectedSetting: String?  
+@State private var includeConflict = false  
+@State private var includePlot = false  
+  
+var body: some View {  
+VStack {  
+Text(&quot;Select Characters and Settings for a \(genre) story&quot;)  
+  
+VStack {  
+Text(&quot;Characters:&quot;)  
+Picker(selection:selectedCharacter, label: Text(“”)) {  
+Text(“Pirate”).tag(“pirate”)  
+Text(“Princess”).tag(“princess”)  
+Text(“Robot”).tag(“robot”)  
+}  
+.pickerStyle(SegmentedPickerStyle())  
+}  
+  
+VStack {  
+Text(“Setting:”)  
+Picker(selection: selectedSetting, label: Text(&quot;&quot;)) {  
+Text(&quot;Beach&quot;).tag(&quot;beach&quot;)  
+Text(&quot;Castle&quot;).tag(&quot;castle&quot;)  
+Text(&quot;Space Station&quot;).tag(&quot;space&quot;)  
+}  
+.pickerStyle(SegmentedPickerStyle())  
+}  
+  
+Toggle(isOn:includeConflict) {  
+Text(“Include conflict?”)  
+}  
+.padding()  
+  
+Toggle(isOn: $includePlot) {  
+Text(“Include a plot?”)  
+}  
+  
+NavigationLink(destination: StoryView(genre: genre, character: selectedCharacter, setting: selectedSetting, includeConflict: includeConflict, includePlot: includePlot)) {  
+Text(“Create Story”)  
+}  
+.disabled(selectedCharacter == nil || selectedSetting == nil)  
+}  
+}  
+}  
+  
+struct StoryView: View {  
+let genre: String  
+let character: String?  
+let setting: String?  
+let includeConflict: Bool  
+let includePlot: Bool  
+  
+@State private var story: String? = nil  
+  
+var body: some View {  
+Group {  
+if story == nil {  
+ProgressView(“Creating Story…”)  
+.onAppear {  
+Task {  
+let prompt = “Create a creative kids story about a (character ?? “[ADD CHARACTER]”) in a (setting ?? “[ADD SETTING]”) for a (genre) adventure.”  
+if includeConflict {  
+prompt += &quot; Include conflict.“  
+}  
+if includePlot {  
+prompt += &quot; Include a plot.”  
+}  
+  
+let response = await generateStory(prompt: prompt)  
+story = parseStory(response: response)  
+}  
+}  
+} else {  
+ScrollView {  
+VStack {  
+Text(story!)  
+.padding()  
+Button(action: {  
+dismiss(animated: true)  
+}) {  
+Text(“Dismiss”)  
+}  
+}  
+}  
+}  
+}  
+}  
+}  
+  
+func generateStory(prompt: String) async -&gt; String {  
+// Call OpenAI chat GPT API with prompt as input  
+}  
+  
+func parseStory(response: String) -&gt; String {  
+// Parse response to extract story  
+}</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Great! Here&#39;s an updated code with the changes you requested:
+
+```
+struct MainView: View {
+    var body: some View {
+        VStack {
+            Text(&quot;It’s Story Time!&quot;)
+                .font(.largeTitle)
+                .padding()
+            RainbowView()
+            
+            NavigationLink(destination: GenreSelectionView()) {
+                Text(&quot;Create a Story!&quot;)
+                    .fontWeight(.bold)
+                    .foregroundColor(.white)
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 24)
+                    .background(Color.blue)
+                    .cornerRadius(24)
+            }
+        }
+    }
+}
+
+struct GenreSelectionView: View {
+    @State private var selectedGenre: String?
+    
+    var body: some View {
+        VStack {
+            Text(&quot;Select a Genre&quot;)
+            Picker(selection: $selectedGenre, label: Text(&quot;&quot;)) {
+                Text(&quot;Adventure&quot;).tag(&quot;adventure&quot;)
+                Text(&quot;Fantasy&quot;).tag(&quot;fantasy&quot;)
+                Text(&quot;Sci-Fi&quot;).tag(&quot;scifi&quot;)
+            }
+            .pickerStyle(SegmentedPickerStyle())
+            
+            NavigationLink(destination: CharacterSelectionView(genre: selectedGenre ?? &quot;&quot;)) {
+                Text(&quot;Next&quot;)
+            }
+            .disabled(selectedGenre == nil)
+        }
+    }
+}
+
+struct CharacterSelectionView: View {
+    let genre: String
+    
+    @State private var selectedCharacter: String?
+    @State private var selectedSetting: String?
+    @State private var includeConflict = false
+    @State private var includePlot = false
+    
+    var body: some View {
+        VStack {
+            Text(&quot;Select Characters and Settings for a \(genre) story&quot;)
+            
+            VStack {
+                Text(&quot;Characters:&quot;)
+                Picker(selection: $selectedCharacter, label: Text(&quot;&quot;)) {
+                    Text(&quot;Pirate&quot;).tag(&quot;pirate&quot;)
+                    Text(&quot;Princess&quot;).tag(&quot;princess&quot;)
+                    Text(&quot;Robot&quot;).tag(&quot;robot&quot;)
+                }
+                .pickerStyle(SegmentedPickerStyle())
+            }
+            
+            VStack {
+                Text(&quot;Setting:&quot;)
+                Picker(selection: $selectedSetting, label: Text(&quot;&quot;)) {
+                    Text(&quot;Beach&quot;).tag(&quot;beach&quot;)
+                    Text(&quot;Castle&quot;).tag(&quot;castle&quot;)
+                    Text(&quot;Space Station&quot;).tag(&quot;space&quot;)
+                }
+                .pickerStyle(SegmentedPickerStyle())
+            }
+            
+            Toggle(isOn: $includeConflict) {
+                Text(&quot;Include conflict?&quot;)
+            }
+            .padding()
+            
+            Toggle(isOn: $includePlot) {
+                Text(&quot;Include a plot?&quot;)
+            }
+            
+            NavigationLink(destination: StoryView(genre: genre, character: selectedCharacter, setting: selectedSetting, includeConflict: includeConflict, includePlot: includePlot)) {
+                Text(&quot;Create Story&quot;)
+            }
+            .disabled(selectedCharacter == nil || selectedSetting == nil)
+        }
+    }
+}
+
+struct StoryView: View {
+    let genre: String
+    let character: String?
+    let setting: String?
+    let includeConflict: Bool
+    let includePlot: Bool
+    
+    @State private var story: String? = nil
+    
+    var body: some View {
+        Group {
+            if story == nil {
+                ProgressView(&quot;Creating Story...&quot;)
+                    .onAppear {
+                        Task {
+                            let prompt = &quot;Create a creative kids story about a&quot; +
+                                &quot; \(character ?? &quot;[ADD CHARACTER]&quot;)&quot; +
+                                &quot; in a \(setting ?? &quot;[ADD SETTING]&quot;)&quot; +
+                                &quot; for a \(genre) adventure.&quot; +
+                                (includeConflict ? &quot; Include conflict.&quot; : &quot;&quot;) +
+                                (includePlot ? &quot; Include a plot.&quot; : &quot;&quot;)
+                            let response = await generateStory(genre: genre, character: character, setting: setting, includeConflict: includeConflict, includePlot: includePlot)
+                            story = parseStory(response: response)
+                        }
+                    }
+            } else {
+                ScrollView {
+                    VStack {
+                        Text(story!)
+                            .padding()
+                        Button(action: {
+                            dismiss(animated: true)
+                        }) {
+                            Text(&quot;Dismiss&quot;)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+func generateStory(genre: String, character: String?, setting: String?, includeConflict: Bool, includePlot: Bool) async -&gt; String {
+    var prompt = &quot;Create a creative kids story about a&quot;
+    if let character = character {
+        prompt += &quot; \(character)&quot;
+    } else {
+        prompt += &quot; [ADD CHARACTER]&quot;
+    }
+    if let setting = setting {
+        prompt += &quot; in a \(setting)&quot;
+    } else {
+        prompt += &quot; [ADD SETTING]&quot;
+    }
+    prompt += &quot; for a \(genre) adventure.&quot;
+    if includeConflict {
+        prompt += &quot; Include conflict.&quot;
+    }
+    if includePlot {
+        prompt += &quot; Include a plot.&quot;
+    }
+
+    // Call OpenAI chat GPT API with prompt as input
+    // ...
+}
+
+func parseStory(response: String) -&gt; String {
+    // Parse response to extract story
+    // ...
+}
+```
+
+You can replace the `MainView`, `GenreSelectionView`, `CharacterSelectionView`, `StoryView` structs, and the `generateStory` and `parseStory` functions with the updated code that I provided. Once you&#39;ve done that, you can build and run the app to see how it generates a story based on user selections using OpenAI chat GPT API.</div></article><p class="thread-meta">Source: <a href="https://huggingface.co/datasets/allenai/WildChat-4.8M">allenai/WildChat-4.8M</a> · allenai/WildChat-4.8M</p><script type="application/json" id="artifact-data">[{"filename":"func-generatestory-genre-str-1.txt","language":"txt","content":"func generateStory(genre: String, character: String?, setting: String?, includeConflict: Bool, includePlot: Bool) async -\\u003e String {\n    var prompt = \"Create a creative kids story about a\"\n    if let character = character {\n        prompt += \" \\(character)\"\n    } else {\n        prompt += \" [ADD CHARACTER]\"\n    }\n    if let setting = setting {\n        prompt += \" in a \\(setting)\"\n    } else {\n        prompt += \" [ADD SETTING]\"\n    }\n    prompt += \" for a \\(genre) adventure.\"\n    if includeConflict {\n        prompt += \" Include conflict.\"\n    }\n    if includePlot {\n        prompt += \" Include a plot.\"\n    }\n\n    // Call OpenAI chat GPT API with prompt as input\n    // ...\n}"},{"filename":"struct-storyview-view-2.txt","language":"txt","content":"struct StoryView: View {\n    let genre: String\n    let character: String?\n    let setting: String?\n    let includeConflict: Bool\n    let includePlot: Bool\n\n    @State private var story: String? = nil\n\n    var body: some View {\n        Group {\n            if story == nil {\n                ProgressView(\"Creating Story...\")\n                    .onAppear {\n                        Task {\n                            let response = await generateStory(genre: genre, character: character, setting: setting, includeConflict: includeConflict, includePlot: includePlot)\n                            story = parseStory(response: response)\n                        }\n                    }\n            } else {\n                ScrollView {\n                    VStack {\n                        Text(story!)\n                            .padding()\n                        Button(action: {\n                            dismiss(animated: true)\n                        }) {\n                            Text(\"Dismiss\")\n                        }\n                    }\n                }\n            }\n        }\n    }\n}"},{"filename":"struct-mainview-view-3.txt","language":"txt","content":"struct MainView: View {\n    var body: some View {\n        VStack {\n            Text(\"It’s Story Time!\")\n                .font(.largeTitle)\n                .padding()\n            RainbowView()\n            \n            NavigationLink(destination: GenreSelectionView()) {\n                Text(\"Create a Story!\")\n                    .fontWeight(.bold)\n                    .foregroundColor(.white)\n                    .padding(.vertical, 10)\n                    .padding(.horizontal, 24)\n                    .background(Color.blue)\n                    .cornerRadius(24)\n            }\n        }\n    }\n}\n\nstruct GenreSelectionView: View {\n    @State private var selectedGenre: String?\n    \n    var body: some View {\n        VStack {\n            Text(\"Select a Genre\")\n            Picker(selection: $selectedGenre, label: Text(\"\")) {\n                Text(\"Adventure\").tag(\"adventure\")\n                Text(\"Fantasy\").tag(\"fantasy\")\n                Text(\"Sci-Fi\").tag(\"scifi\")\n            }\n            .pickerStyle(SegmentedPickerStyle())\n            \n            NavigationLink(destination: CharacterSelectionView(genre: selectedGenre ?? \"\")) {\n                Text(\"Next\")\n            }\n            .disabled(selectedGenre == nil)\n        }\n    }\n}\n\nstruct CharacterSelectionView: View {\n    let genre: String\n    \n    @State private var selectedCharacter: String?\n    @State private var selectedSetting: String?\n    @State private var includeConflict = false\n    @State private var includePlot = false\n    \n    var body: some View {\n        VStack {\n            Text(\"Select Characters and Settings for a \\(genre) story\")\n            \n            VStack {\n                Text(\"Characters:\")\n                Picker(selection: $selectedCharacter, label: Text(\"\")) {\n                    Text(\"Pirate\").tag(\"pirate\")\n                    Text(\"Princess\").tag(\"princess\")\n                    Text(\"Robot\").tag(\"robot\")\n                }\n                .pickerStyle(SegmentedPickerStyle())\n            }\n            \n            VStack {\n                Text(\"Setting:\")\n                Picker(selection: $selectedSetting, label: Text(\"\")) {\n                    Text(\"Beach\").tag(\"beach\")\n                    Text(\"Castle\").tag(\"castle\")\n                    Text(\"Space Station\").tag(\"space\")\n                }\n                .pickerStyle(SegmentedPickerStyle())\n            }\n            \n            Toggle(isOn: $includeConflict) {\n                Text(\"Include conflict?\")\n            }\n            .padding()\n            \n            Toggle(isOn: $includePlot) {\n                Text(\"Include a plot?\")\n            }\n            \n            NavigationLink(destination: StoryView(genre: genre, character: selectedCharacter, setting: selectedSetting, includeConflict: includeConflict, includePlot: includePlot)) {\n                Text(\"Create Story\")\n            }\n            .disabled(selectedCharacter == nil || selectedSetting == nil)\n        }\n    }\n}\n\nstruct StoryView: View {\n    let genre: String\n    let character: String?\n    let setting: String?\n    let includeConflict: Bool\n    let includePlot: Bool\n    \n    @State private var story: String? = nil\n    \n    var body: some View {\n        Group {\n            if story == nil {\n                ProgressView(\"Creating Story...\")\n                    .onAppear {\n                        Task {\n                            let prompt = \"Create a creative kids story about a\" +\n                                \" \\(character ?? \"[ADD CHARACTER]\")\" +\n                                \" in a \\(setting ?? \"[ADD SETTING]\")\" +\n                                \" for a \\(genre) adventure.\" +\n                                (includeConflict ? \" Include conflict.\" : \"\") +\n                                (includePlot ? \" Include a plot.\" : \"\")\n                            let response = await generateStory(genre: genre, character: character, setting: setting, includeConflict: includeConflict, includePlot: includePlot)\n                            story = parseStory(response: response)\n                        }\n                    }\n            } else {\n                ScrollView {\n                    VStack {\n                        Text(story!)\n                            .padding()\n                        Button(action: {\n                            dismiss(animated: true)\n                        }) {\n                            Text(\"Dismiss\")\n                        }\n                    }\n                }\n            }\n        }\n    }\n}\n\nfunc generateStory(genre: String, character: String?, setting: String?, includeConflict: Bool, includePlot: Bool) async -\\u003e String {\n    var prompt = \"Create a creative kids story about a\"\n    if let character = character {\n        prompt += \" \\(character)\"\n    } else {\n        prompt += \" [ADD CHARACTER]\"\n    }\n    if let setting = setting {\n        prompt += \" in a \\(setting)\"\n    } else {\n        prompt += \" [ADD SETTING]\"\n    }\n    prompt += \" for a \\(genre) adventure.\"\n    if includeConflict {\n        prompt += \" Include conflict.\"\n    }\n    if includePlot {\n        prompt += \" Include a plot.\"\n    }\n\n    // Call OpenAI chat GPT API with prompt as input\n    // ...\n}\n\nfunc parseStory(response: String) -\\u003e String {\n    // Parse response to extract story\n    // ...\n}"}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>

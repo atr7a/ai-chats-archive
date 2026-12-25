@@ -1,0 +1,227 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Help me understand this algorithm question step by step — ChatGPT | Open Archive</title><meta name="description" content="Help me understand this algorithm question step by step. Sure, let&#39;s break down this algorithm question step by step. The problem is about finding the minimum n"><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/help-me-understand-this-algorithm-question-step-by-step-6b2553c7/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="Help me understand this algorithm question step by step — ChatGPT | Open Archive"><meta property="og:description" content="Help me understand this algorithm question step by step. Sure, let&#39;s break down this algorithm question step by step. The problem is about finding the minimum n"><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/help-me-understand-this-algorithm-question-step-by-step-6b2553c7/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Help me understand this algorithm question step by step — ChatGPT | Open Archive"><meta name="twitter:description" content="Help me understand this algorithm question step by step. Sure, let&#39;s break down this algorithm question step by step. The problem is about finding the minimum n"><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Help me understand this algorithm question step by step","description":"Help me understand this algorithm question step by step. Sure, let's break down this algorithm question step by step. The problem is about finding the minimum n","url":"https://ai-chats-archive.vercel.app/chat/help-me-understand-this-algorithm-question-step-by-step-6b2553c7/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, design-frontend, programming, research-analysis","dateModified":"December 27, 2023","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>Help me understand this algorithm question step by step</h1><p class="lead">Help me understand this algorithm question step by step. Sure, let&#39;s break down this algorithm question step by step. The problem is about finding the minimum n</p><div class="thread-meta"><span>Quality 100/100</span><span>12 messages</span><span>3 code blocks</span><span>CC-BY-4.0</span></div><h2>Outputs</h2><section class="artifact"><h3>you-are-given-an-array-of-in-1.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button></div><pre><code>You are given an array of integers, where each element represents the maximum number of steps that can be jumped going forward from that element. Write a function to return the minimum number of jumps you must take in order to get from the start to the end of the array.
+
+For example, given [6, 2, 4, 0, 5, 1, 1, 4, 2, 9], you should return 2, as the optimal solution involves jumping from 6 to 5, and then from 5 to 9.</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>function-minjumps-arr-2.js</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>function minJumps(arr) {
+    let jumps = 0, currentEnd = 0, farthest = 0;
+
+    for (let i = 0; i &lt; arr.length - 1; i++) {
+        // Update the farthest we can reach
+        farthest = Math.max(farthest, i + arr[i]);
+
+        // If we have come to the end of the current range
+        if (i === currentEnd) {
+            jumps++;
+            currentEnd = farthest;
+
+            // If the farthest we can reach is less than or equal to current index, jump is not possible
+            if (farthest &lt;= i) return -1;
+        }
+    }
+
+    return jumps;
+}
+
+// Test the function with the provided array
+const testArray = [6, 2, 4, 0, 5, 1, 1, 4, 2, 9];
+console.log(minJumps(testArray)); // Should return 2</code></pre><div id="preview-1"></div></section><section class="artifact"><h3>function-minjumps-arr-3.js</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="2">Download file</button></div><pre><code>function minJumps(arr) {
+    let jumps = 0, currentEnd = 0, farthest = 0;
+
+    for (let i = 0; i &lt; arr.length - 1; i++) {
+        farthest = Math.max(farthest, i + arr[i]);
+
+        if (i === currentEnd) {
+            jumps++;
+            currentEnd = farthest;
+
+            if (farthest &lt;= i) return -1;
+        }
+    }
+
+    return jumps;
+}</code></pre><div id="preview-2"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">```
+You are given an array of integers, where each element represents the maximum number of steps that can be jumped going forward from that element. Write a function to return the minimum number of jumps you must take in order to get from the start to the end of the array.
+
+For example, given [6, 2, 4, 0, 5, 1, 1, 4, 2, 9], you should return 2, as the optimal solution involves jumping from 6 to 5, and then from 5 to 9.
+```
+
+Help me understand this algorithm question step by step.</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Sure, let&#39;s break down this algorithm question step by step. The problem is about finding the minimum number of jumps needed to reach the end of an array, where each element in the array represents the maximum number of steps that can be jumped forward from that element.
+
+Given the example array: `[6, 2, 4, 0, 5, 1, 1, 4, 2, 9]`, let&#39;s understand how we reach the solution:
+
+1. **Start at the first element (6):** This number tells us that from this position, we can jump anywhere from 1 to 6 steps forward.
+
+2. **Choosing the optimal step:** The key to solving this problem is to choose a step that gives us the furthest reach in the future jumps. This doesn&#39;t necessarily mean jumping the maximum possible distance at the current step.
+
+3. **First Jump (from 6):** 
+   - If we jump 1 step, we land on 2, which gives a maximum of 2 steps further.
+   - Jumping 2 steps lands us on 4, which gives a maximum of 4 steps further.
+   - Jumping 3 steps lands us on 0, which is not useful as it doesn&#39;t allow any further jumps.
+   - Jumping 4, 5, or 6 steps lands us on 5, which gives a maximum of 5 steps further.
+   - Therefore, the optimal first jump is to jump 4, 5, or 6 steps to land on the 5.
+
+4. **Second Jump (from 5):**
+   - From 5, we can jump anywhere from 1 to 5 steps forward. Jumping 5 steps takes us directly to the end of the array (9). 
+   - Therefore, the optimal second jump is to jump 5 steps to reach 9, which is the end of the array.
+
+5. **Minimum Jumps Required:** As we have reached the end of the array in just two jumps, the answer is 2.
+
+In summary, the algorithm involves analyzing each possible jump at each step and choosing the one that provides the furthest reach towards the end of the array. This way, you minimize the total number of jumps required to reach the end.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Can you implement this algorithm in JavaScript?</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Certainly! Here&#39;s a JavaScript implementation of the algorithm to find the minimum number of jumps to reach the end of an array. This implementation uses a greedy approach to select each jump:
+
+```javascript
+function minJumps(arr) {
+    let jumps = 0, currentEnd = 0, farthest = 0;
+
+    for (let i = 0; i &lt; arr.length - 1; i++) {
+        // Update the farthest we can reach
+        farthest = Math.max(farthest, i + arr[i]);
+
+        // If we have come to the end of the current range
+        if (i === currentEnd) {
+            jumps++;
+            currentEnd = farthest;
+
+            // If the farthest we can reach is less than or equal to current index, jump is not possible
+            if (farthest &lt;= i) return -1;
+        }
+    }
+
+    return jumps;
+}
+
+// Test the function with the provided array
+const testArray = [6, 2, 4, 0, 5, 1, 1, 4, 2, 9];
+console.log(minJumps(testArray)); // Should return 2
+```
+
+This function works as follows:
+
+1. **Initialize Variables:** 
+   - `jumps` keeps track of the number of jumps made.
+   - `currentEnd` marks the farthest point that can be reached with the current number of jumps.
+   - `farthest` keeps track of the farthest point that can be reached from the current position.
+
+2. **Loop through the Array:**
+   - Update `farthest` for each position.
+   - When reaching the `currentEnd`, increment `jumps` and update `currentEnd` to `farthest`.
+   - If at any point `farthest` is less than or equal to the current index `i`, it means we are stuck (cannot move forward), so we return -1 indicating that it&#39;s not possible to reach the end.
+
+3. **Return the Number of Jumps:**
+   - The function returns the total number of jumps required to reach the end of the array.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">What is a greedy algorithm? How does the solution to this problem apply the greedy algorithm? Please explain in detail.</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">A greedy algorithm is a problem-solving approach that makes the locally optimal choice at each step with the hope of finding the global optimum. In other words, it picks the best immediate, or &#39;greedy&#39;, choice and doesn&#39;t reconsider its choices later on. This approach doesn&#39;t always guarantee an optimal solution for all problems, but for many problems, it can lead to an optimal solution.
+
+The key characteristics of a greedy algorithm are:
+
+1. **Local Optimization:** At each step, the algorithm makes a decision that looks best at the moment, aiming for immediate optimization. It doesn&#39;t consider the bigger picture or the consequences of these choices for future steps.
+
+2. **No Backtracking:** Once a decision is made, the algorithm never goes back and reconsiders it. This is what makes greedy algorithms more efficient in terms of time and memory, as they don&#39;t need to keep track of previous choices or explore multiple paths.
+
+3. **Simple and Straightforward:** Greedy algorithms are generally simpler and more straightforward to implement than other algorithms that consider multiple possibilities or backtrack.
+
+4. **Problem-Specific:** Greedy algorithms work well for problems where local optimization aligns with global optimization. However, they may not always produce the optimal solution for all types of problems.
+
+Applying the Greedy Algorithm to the Given Problem:
+
+In the case of the minimum jumps problem, the greedy approach is used as follows:
+
+1. **Choosing the Next Jump:** At each step, the algorithm evaluates the furthest distance that can be reached from the current position and all positions within the reach of a single jump. It then selects the jump that provides the greatest advancement towards the end of the array.
+
+2. **Local Optimization:** The algorithm does not consider all possible future sequences of jumps. Instead, it makes the immediate best choice, which is to jump to the position that allows the furthest future jump.
+
+3. **No Backtracking:** Once a jump is made, the algorithm doesn&#39;t reconsider it. If the algorithm jumps to an index, it commits to that decision and then looks forward from there.
+
+4. **Efficiency and Effectiveness:** In this problem, the greedy method is both efficient (in terms of time complexity) and effective, as it guarantees to find the minimum number of jumps needed to reach the end of the array.
+
+In summary, the solution to this problem applies a greedy algorithm by making the locally optimal choice at each step (choosing the jump that allows the furthest advance) without backtracking or reconsidering previous choices. This approach is efficient and leads to the global optimum in this specific problem.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Based on what information did you conclude that the problem-solving approach for this question is suitable for a greedy algorithm?</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">The suitability of a greedy algorithm for the minimum jumps problem is based on the nature of the problem and how the greedy approach aligns with finding an optimal solution. Here&#39;s the rationale for concluding that a greedy algorithm is appropriate:
+
+1. **Problem Structure - Optimal Substructure:** 
+   - The problem has an optimal substructure, meaning that the optimal solution to the problem can be constructed from optimal solutions of its subproblems. In this case, the best choice at each step towards reaching the end of the array contributes to the overall optimal solution.
+
+2. **Greedy Choice Property:**
+   - The problem exhibits the greedy choice property, where local optimal solutions lead to a global optimum. By always choosing to jump to the position that allows the furthest advance (but no more than necessary to reach the end), we ensure that the number of jumps is minimized. This local decision at each step is contributing towards the global goal of minimizing the total number of jumps.
+
+3. **No Need for Reconsideration:**
+   - In this problem, once a jump is made, there&#39;s no benefit to going back and reconsidering it. The decision of where to jump to next is based solely on maximizing the reach from the current position, and previous decisions do not impact this.
+
+4. **Simple and Efficient:**
+   - The greedy approach provides a straightforward and efficient way to solve the problem. It doesn&#39;t require complex data structures or algorithms, and it avoids the computational overhead associated with other approaches like dynamic programming or backtracking that might explore multiple paths or consider previous decisions.
+
+5. **Empirical Evidence:**
+   - Through analysis and testing, it can be observed that the greedy strategy consistently finds the minimum number of jumps to reach the end of the array. This empirical evidence supports the suitability of a greedy approach for this particular problem.
+
+In summary, the minimum jumps problem is well-suited for a greedy algorithm due to its optimal substructure, the applicability of the greedy choice property, the lack of benefit in reconsidering past decisions, the simplicity and efficiency of the approach, and the empirical evidence supporting its effectiveness.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Please explain your solution code in more detail.</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Certainly! Let&#39;s break down the JavaScript code I provided for the minimum jumps problem. The code follows a greedy approach to find the minimum number of jumps required to reach the end of an array. Each element in the array represents the maximum number of steps that can be jumped forward from that element.
+
+Here&#39;s the code again for reference:
+
+```javascript
+function minJumps(arr) {
+    let jumps = 0, currentEnd = 0, farthest = 0;
+
+    for (let i = 0; i &lt; arr.length - 1; i++) {
+        farthest = Math.max(farthest, i + arr[i]);
+
+        if (i === currentEnd) {
+            jumps++;
+            currentEnd = farthest;
+
+            if (farthest &lt;= i) return -1;
+        }
+    }
+
+    return jumps;
+}
+```
+
+And here&#39;s a detailed explanation of each part:
+
+1. **Function Declaration:**
+   - `function minJumps(arr) { ... }`: Declares a function named `minJumps` that takes an array `arr` as input.
+
+2. **Initializing Variables:**
+   - `let jumps = 0, currentEnd = 0, farthest = 0;`: Initializes three variables:
+     - `jumps`: Counts the number of jumps made.
+     - `currentEnd`: Tracks the farthest index that can be reached with the current number of jumps.
+     - `farthest`: Keeps track of the farthest index that can be reached from the current position.
+
+3. **Looping Through the Array:**
+   - `for (let i = 0; i &lt; arr.length - 1; i++) { ... }`: Iterates over the array. The loop stops one element before the last because the goal is to reach the end, not go beyond it.
+
+4. **Updating Farthest Reach:**
+   - `farthest = Math.max(farthest, i + arr[i]);`: Updates `farthest` to the maximum of its current value and the farthest index that can be reached from the current position `i`. It calculates this by adding the value at the current position `arr[i]` to the current index `i`.
+
+5. **Checking for Jump:**
+   - `if (i === currentEnd) { ... }`: Checks if the current index `i` is equal to `currentEnd`. If it is, it means we&#39;ve reached the farthest point possible with the current number of jumps, and it&#39;s time to make another jump.
+
+6. **Incrementing Jumps and Updating currentEnd:**
+   - `jumps++;`: Increments the jump count by 1.
+   - `currentEnd = farthest;`: Sets `currentEnd` to `farthest`, as this will be the new endpoint for the next set of possible jumps.
+
+7. **Checking for Impossible Jumps:**
+   - `if (farthest &lt;= i) return -1;`: If `farthest` is less than or equal to the current index `i`, it means we&#39;re stuck and can&#39;t move forward. In such cases, the function returns -1, indicating that it&#39;s not possible to reach the end of the array.
+
+8. **Returning the Result:**
+   - `return jumps;`: After the loop completes, the function returns the total number of jumps required to reach the end of the array.
+
+This function effectively uses a greedy approach to always make the jump that allows the furthest possible advancement towards the end of the array, thereby minimizing the total number of jumps.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">what&#39;s the big O of minJumps function in time and space?</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To analyze the time and space complexity of the `minJumps` function, let&#39;s consider the operations it performs:
+
+### Time Complexity
+
+1. **Loop Through the Array:**
+   - The function contains a single loop that iterates through the array of length `n` (where `n` is the number of elements in the array).
+   - Inside the loop, the operations (calculating `farthest`, updating `currentEnd` and `jumps`, and checking conditions) are all constant time operations.
+
+2. **No Nested Loops or Recursive Calls:**
+   - The algorithm doesn&#39;t contain any nested loops or recursive calls, which could potentially increase the time complexity.
+
+Therefore, the time complexity of the `minJumps` function is **O(n)**, where `n` is the length of the input array.
+
+### Space Complexity
+
+1. **Fixed Number of Variables:**
+   - The function uses a fixed number of variables (`jumps`, `currentEnd`, `farthest`, and the loop index `i`).
+   
+2. **No Additional Data Structures:**
+   - The function does not use any dynamic data structures like arrays or lists that grow with the input size.
+
+Given these considerations, the space complexity of the function is **O(1)**, which means it uses a constant amount of space regardless of the input size.
+
+In summary:
+- The time complexity of the `minJumps` function is O(n).
+- The space complexity of the `minJumps` function is O(1).</div></article><p class="thread-meta">Source: <a href="https://zenodo.org/records/16392320">NAIST-SE/DevGPT v10</a> · <a href="https://chat.openai.com/share/6ee829ac-f2a9-420c-b398-3823d94c4f86">Original shared conversation</a> · NAIST-SE/DevGPT v10</p><script type="application/json" id="artifact-data">[{"filename":"you-are-given-an-array-of-in-1.txt","language":"txt","content":"You are given an array of integers, where each element represents the maximum number of steps that can be jumped going forward from that element. Write a function to return the minimum number of jumps you must take in order to get from the start to the end of the array.\n\nFor example, given [6, 2, 4, 0, 5, 1, 1, 4, 2, 9], you should return 2, as the optimal solution involves jumping from 6 to 5, and then from 5 to 9."},{"filename":"function-minjumps-arr-2.js","language":"javascript","content":"function minJumps(arr) {\n    let jumps = 0, currentEnd = 0, farthest = 0;\n\n    for (let i = 0; i \\u003c arr.length - 1; i++) {\n        // Update the farthest we can reach\n        farthest = Math.max(farthest, i + arr[i]);\n\n        // If we have come to the end of the current range\n        if (i === currentEnd) {\n            jumps++;\n            currentEnd = farthest;\n\n            // If the farthest we can reach is less than or equal to current index, jump is not possible\n            if (farthest \\u003c= i) return -1;\n        }\n    }\n\n    return jumps;\n}\n\n// Test the function with the provided array\nconst testArray = [6, 2, 4, 0, 5, 1, 1, 4, 2, 9];\nconsole.log(minJumps(testArray)); // Should return 2"},{"filename":"function-minjumps-arr-3.js","language":"javascript","content":"function minJumps(arr) {\n    let jumps = 0, currentEnd = 0, farthest = 0;\n\n    for (let i = 0; i \\u003c arr.length - 1; i++) {\n        farthest = Math.max(farthest, i + arr[i]);\n\n        if (i === currentEnd) {\n            jumps++;\n            currentEnd = farthest;\n\n            if (farthest \\u003c= i) return -1;\n        }\n    }\n\n    return jumps;\n}"}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>

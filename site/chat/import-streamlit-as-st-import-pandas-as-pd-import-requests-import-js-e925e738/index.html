@@ -1,0 +1,1247 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>‘’‘ import streamlit as st import pandas as pd import requests import json import plotly.express as px from PI — ChatGPT | Open Archive</title><meta name="description" content="‘’‘ import streamlit as st import pandas as pd import requests import json import plotly.express as px from PIL import Image from io import BytesIO # 環境変数または事前に"><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/import-streamlit-as-st-import-pandas-as-pd-import-requests-import-js-e925e738/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="‘’‘ import streamlit as st import pandas as pd import requests import json import plotly.express as px from PI — ChatGPT | Open Archive"><meta property="og:description" content="‘’‘ import streamlit as st import pandas as pd import requests import json import plotly.express as px from PIL import Image from io import BytesIO # 環境変数または事前に"><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/import-streamlit-as-st-import-pandas-as-pd-import-requests-import-js-e925e738/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="‘’‘ import streamlit as st import pandas as pd import requests import json import plotly.express as px from PI — ChatGPT | Open Archive"><meta name="twitter:description" content="‘’‘ import streamlit as st import pandas as pd import requests import json import plotly.express as px from PIL import Image from io import BytesIO # 環境変数または事前に"><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"‘’‘ import streamlit as st import pandas as pd import requests import json import plotly.express as px from PI","description":"‘’‘ import streamlit as st import pandas as pd import requests import json import plotly.express as px from PIL import Image from io import BytesIO # 環境変数または事前に","url":"https://ai-chats-archive.vercel.app/chat/import-streamlit-as-st-import-pandas-as-pd-import-requests-import-js-e925e738/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, programming","dateModified":"2023-04-10T04:28:21","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>‘’‘ import streamlit as st import pandas as pd import requests import json import plotly.express as px from PI</h1><p class="lead">‘’‘ import streamlit as st import pandas as pd import requests import json import plotly.express as px from PIL import Image from io import BytesIO # 環境変数または事前に</p><div class="thread-meta"><span>Quality 100/100</span><span>10 messages</span><span>9 code blocks</span><span>ODC-BY-1.0</span></div><h2>Outputs</h2><section class="artifact"><h3>import-streamlit-as-st-1.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button></div><pre><code>import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token = &quot;&quot;
+account_id = &quot;&quot;
+
+def get_instagram_data():
+    base_url = f&quot;https://graph.facebook.com/v11.0/{account_id}/media&quot;
+    params = {
+        &quot;fields&quot;: &quot;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&quot;,
+        &quot;access_token&quot;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&quot;data&quot;])
+
+        if &quot;paging&quot; in data and &quot;next&quot; in data[&quot;paging&quot;]:
+            base_url = data[&quot;paging&quot;][&quot;next&quot;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&quot;comments&quot;):
+            result[&quot;comments&quot;] = {&quot;data&quot;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&quot;comments&quot;, &quot;data&quot;],
+        meta=[
+            &quot;id&quot;, &quot;media_type&quot;, &quot;media_url&quot;, &quot;thumbnail_url&quot;,
+            &quot;permalink&quot;, &quot;caption&quot;, &quot;timestamp&quot;, &quot;like_count&quot;,
+            &quot;comments_count&quot;, &quot;insights&quot;
+        ],
+        meta_prefix=&quot;meta_&quot;, # Add a prefix to the metadata to avoid conflicts
+        errors=&quot;ignore&quot; # Ignore errors and use NaN for thumbnail images that do not exist
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&quot;Content&quot;, &quot;Analytics&quot;]
+choice = st.sidebar.radio(&quot;Menu&quot;, menu)
+
+if choice == &quot;Content&quot;:
+    selected_id = st.sidebar.selectbox(&quot;Select Post&quot;, df[&quot;meta_id&quot;].unique())
+    selected_data = df[df[&quot;meta_id&quot;] == selected_id].iloc[0]
+    image_url = selected_data[&quot;meta_media_url&quot;] if selected_data[&quot;meta_media_type&quot;] == &quot;IMAGE&quot; else selected_data[&quot;meta_thumbnail_url&quot;]
+
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&quot;Image not found&quot;)
+
+    if &quot;values&quot; in selected_data[&quot;meta_insights&quot;][0]:
+        likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&quot;values&quot;][0][&quot;value&quot;])) * 100
+    else:
+        likes_follows_percentage = 0
+
+    st.write(f&quot;Likes: {selected_data[&#39;meta_like_count&#39;]} ({likes_follows_percentage:.2f}%)&quot;)
+    st.write(f&quot;Comments: {selected_data[&#39;meta_comments_count&#39;]}&quot;)
+
+    comments_df = df[df[&quot;meta_id&quot;] == selected_id]
+    st.write(comments_df[[&quot;username&quot;, &quot;text&quot;]])
+
+elif choice == &quot;Analytics&quot;:
+    # Use data such as impressions and engagements to create interactive graphs and charts
+    # The following is a sample code, please modify it accordingly to match the actual data structure
+    categories = [&quot;Impressions&quot;, &quot;Engagement&quot;]
+    selected_category = st.selectbox(&quot;Select metric&quot;, categories)
+
+    if selected_category == &quot;Impressions&quot;:
+        # Create a graph using impression data
+        pass
+    elif selected_category == &quot;Engagement&quot;:
+        # Create a graph using engagement data
+        pass</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>if-values-in-selected-data-m-2.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>if &quot;values&quot; in selected_data[&quot;meta_insights&quot;][0]:
+    likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&quot;values&quot;][0][&quot;value&quot;])) * 100
+else:
+    likes_follows_percentage = 0</code></pre><div id="preview-1"></div></section><section class="artifact"><h3>import-streamlit-as-st-3.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="2">Download file</button></div><pre><code>import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token = &quot;&quot;
+account_id = &quot;&quot;
+
+def get_instagram_data():
+    base_url = f&quot;https://graph.facebook.com/v11.0/{account_id}/media&quot;
+    params = {
+        &quot;fields&quot;: &quot;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&quot;,
+        &quot;access_token&quot;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&quot;data&quot;])
+
+        if &quot;paging&quot; in data and &quot;next&quot; in data[&quot;paging&quot;]:
+            base_url = data[&quot;paging&quot;][&quot;next&quot;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&quot;comments&quot;):
+            result[&quot;comments&quot;] = {&quot;data&quot;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&#39;comments&#39;, &#39;data&#39;],
+        meta=[
+            &#39;id&#39;, &#39;media_type&#39;, &#39;media_url&#39;, &#39;thumbnail_url&#39;,
+            &#39;permalink&#39;, &#39;caption&#39;, &#39;timestamp&#39;, &#39;like_count&#39;,
+            &#39;comments_count&#39;, &#39;insights&#39;
+        ],
+        meta_prefix=&quot;meta_&quot;,  # Add a prefix to the metadata to avoid conflicts
+        errors=&#39;ignore&#39; # Ignore errors and use NaN for thumbnail images that do not exist
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&quot;Content&quot;, &quot;Analytics&quot;]
+choice = st.sidebar.radio(&quot;Menu&quot;, menu)
+
+if choice == &quot;Content&quot;:
+    selected_id = st.sidebar.selectbox(&quot;Select Post&quot;, df[&quot;meta_id&quot;].unique())
+    selected_data = df[df[&quot;meta_id&quot;] == selected_id].iloc[0]
+    image_url = selected_data[&quot;meta_media_url&quot;] if selected_data[&quot;meta_media_type&quot;] == &quot;IMAGE&quot; else selected_data[&quot;meta_thumbnail_url&quot;]
+    
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&quot;Image not found&quot;)
+
+    if selected_data[&quot;meta_insights&quot;] and &quot;values&quot; in selected_data[&quot;meta_insights&quot;][0]:
+        likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&quot;values&quot;][0][&quot;value&quot;])) * 100
+    else:
+        likes_follows_percentage = 0
+
+    st.write(f&quot;Likes: {selected_data[&#39;meta_like_count&#39;]} ({likes_follows_percentage:.2f}%)&quot;)
+    st.write(f&quot;Comments: {selected_data[&#39;meta_comments_count&#39;]}&quot;)
+
+    comments_df = df[df[&quot;meta_id&quot;] == selected_id]
+    st.write(comments_df[[&quot;username&quot;, &quot;text&quot;]])
+
+elif choice == &quot;Analytics&quot;:
+    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法
+    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。
+    categories = [&quot;Impressions&quot;, &quot;Engagement&quot;]
+    selected_category = st.selectbox(&quot;Select metric&quot;, categories)
+
+    if selected_category == &quot;Impressions&quot;:
+        # インプレッションデータを使ったグラフの作成
+        pass
+    elif selected_category == &quot;Engagement&quot;:
+        # エンゲージメントデータを使ったグラフの作成
+        pass</code></pre><div id="preview-2"></div></section><section class="artifact"><h3>if-selected-data-meta-insigh-4.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="3">Download file</button></div><pre><code>if selected_data[&quot;meta_insights&quot;] and &quot;values&quot; in selected_data[&quot;meta_insights&quot;][0]:
+    likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&quot;values&quot;][0][&quot;value&quot;])) * 100
+else:
+    likes_follows_percentage = 0</code></pre><div id="preview-3"></div></section><section class="artifact"><h3>import-streamlit-as-st-5.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="4">Download file</button></div><pre><code>import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token = &quot;&quot;
+account_id = &quot;&quot;
+
+def get_instagram_data():
+    base_url = f&#39;https://graph.facebook.com/v11.0/{account_id}/media&#39;
+    params = {
+        &#39;fields&#39;: &#39;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&#39;,
+        &#39;access_token&#39;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&#39;data&#39;])
+
+        if &#39;paging&#39; in data and &#39;next&#39; in data[&#39;paging&#39;]:
+            base_url = data[&#39;paging&#39;][&#39;next&#39;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&#39;comments&#39;):
+            result[&#39;comments&#39;] = {&#39;data&#39;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&#39;comments&#39;, &#39;data&#39;],
+        meta=[
+            &#39;id&#39;, &#39;media_type&#39;, &#39;media_url&#39;, &#39;thumbnail_url&#39;,
+            &#39;permalink&#39;, &#39;caption&#39;, &#39;timestamp&#39;, &#39;like_count&#39;,
+            &#39;comments_count&#39;, &#39;insights&#39;
+        ],
+        meta_prefix=&#39;meta_&#39;,  # Add a prefix to the metadata to avoid conflicts
+        errors=&#39;ignore&#39; # Ignore errors and use NaN for thumbnail images that do not exist
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&#39;Content&#39;, &#39;Analytics&#39;]
+choice = st.sidebar.radio(&#39;Menu&#39;, menu)
+
+if choice == &#39;Content&#39;:
+    selected_id = st.sidebar.selectbox(&#39;Select Post&#39;, df[&#39;meta_id&#39;].unique())
+    selected_data = df[df[&#39;meta_id&#39;] == selected_id].iloc[0]
+    image_url = selected_data[&#39;meta_media_url&#39;] if selected_data[&#39;meta_media_type&#39;] == &#39;IMAGE&#39; else selected_data[&#39;meta_thumbnail_url&#39;]
+    
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&#39;Image not found&#39;)
+
+    if &#39;meta_insights&#39; in selected_data and selected_data[&#39;meta_insights&#39;] and &#39;values&#39; in selected_data[&#39;meta_insights&#39;][0]:
+        likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(selected_data[&#39;meta_insights&#39;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+    else:
+        likes_follows_percentage = 0
+
+    st.write(f&#39;Likes: {selected_data[&quot;meta_like_count&quot;]} ({likes_follows_percentage:.2f}%)&#39;)
+    st.write(f&#39;Comments: {selected_data[&quot;meta_comments_count&quot;]}&#39;)
+
+    comments_df = df[df[&#39;meta_id&#39;] == selected_id]
+    st.write(comments_df[[&#39;username&#39;, &#39;text&#39;]])
+    
+elif choice == &#39;Analytics&#39;:
+    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法
+    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。
+    categories = [&#39;Impressions&#39;, &#39;Engagement&#39;]
+    selected_category = st.selectbox(&#39;Select metric&#39;, categories)
+
+    if selected_category == &#39;Impressions&#39;:
+        # インプレッションデータを使ったグラフの作成
+        pass
+    elif selected_category == &#39;Engagement&#39;:
+        # エンゲージメントデータを使ったグラフの作成
+        pass</code></pre><div id="preview-4"></div></section><section class="artifact"><h3>if-meta-insights-in-selected-6.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="5">Download file</button></div><pre><code>if &#39;meta_insights&#39; in selected_data and selected_data[&#39;meta_insights&#39;] and &#39;values&#39; in selected_data[&#39;meta_insights&#39;][0]:
+    likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(selected_data[&#39;meta_insights&#39;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+else:
+    likes_follows_percentage = 0</code></pre><div id="preview-5"></div></section><section class="artifact"><h3>import-streamlit-as-st-7.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="6">Download file</button></div><pre><code>import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token = &quot;&quot;
+account_id = &quot;&quot;
+
+def get_instagram_data():
+    base_url = f&#39;https://graph.facebook.com/v11.0/{account_id}/media&#39;
+    params = {
+        &#39;fields&#39;: &#39;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&#39;,
+        &#39;access_token&#39;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&#39;data&#39;])
+
+        if &#39;paging&#39; in data and &#39;next&#39; in data[&#39;paging&#39;]:
+            base_url = data[&#39;paging&#39;][&#39;next&#39;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&#39;comments&#39;):
+            result[&#39;comments&#39;] = {&#39;data&#39;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&#39;comments&#39;, &#39;data&#39;],
+        meta=[
+            &#39;id&#39;, &#39;media_type&#39;, &#39;media_url&#39;, &#39;thumbnail_url&#39;,
+            &#39;permalink&#39;, &#39;caption&#39;, &#39;timestamp&#39;, &#39;like_count&#39;,
+            &#39;comments_count&#39;, &#39;insights&#39;
+        ],
+        meta_prefix=&#39;meta_&#39;,  # Add a prefix to the metadata to avoid conflicts
+        errors=&#39;ignore&#39; # Ignore errors and use NaN for thumbnail images that do not exist
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&#39;Content&#39;, &#39;Analytics&#39;]
+choice = st.sidebar.radio(&#39;Menu&#39;, menu)
+
+if choice == &#39;Content&#39;:
+    selected_id = st.sidebar.selectbox(&#39;Select Post&#39;, df[&#39;meta_id&#39;].unique())
+    selected_data = df[df[&#39;meta_id&#39;] == selected_id].iloc[0]
+    image_url = selected_data[&#39;meta_media_url&#39;] if selected_data[&#39;meta_media_type&#39;] == &#39;IMAGE&#39; else selected_data[&#39;meta_thumbnail_url&#39;]
+    
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&#39;Image not found&#39;)
+
+    if &#39;meta_insights&#39; in selected_data and selected_data[&#39;meta_insights&#39;] and len(selected_data[&#39;meta_insights&#39;]) &gt; 0 and &#39;values&#39; in selected_data[&#39;meta_insights&#39;][0]:
+        likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(selected_data[&#39;meta_insights&#39;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+    else:
+        likes_follows_percentage = 0
+
+    st.write(f&#39;Likes: {selected_data[&quot;meta_like_count&quot;]} ({likes_follows_percentage:.2f}%)&#39;)
+    st.write(f&#39;Comments: {selected_data[&quot;meta_comments_count&quot;]}&#39;)
+
+    comments_df = df[df[&#39;meta_id&#39;] == selected_id]
+    st.write(comments_df[[&#39;username&#39;, &#39;text&#39;]])
+    
+elif choice == &#39;Analytics&#39;:
+    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法
+    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。
+    categories = [&#39;Impressions&#39;, &#39;Engagement&#39;]
+    selected_category = st.selectbox(&#39;Select metric&#39;, categories)
+
+    if selected_category == &#39;Impressions&#39;:
+        # インプレッションデータを使ったグラフの作成
+        pass
+    elif selected_category == &#39;Engagement&#39;:
+        # エンゲージメントデータを使ったグラフの作成
+        pass</code></pre><div id="preview-6"></div></section><section class="artifact"><h3>if-meta-insights-in-selected-8.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="7">Download file</button></div><pre><code>if &#39;meta_insights&#39; in selected_data and selected_data[&#39;meta_insights&#39;] and len(selected_data[&#39;meta_insights&#39;]) &gt; 0 and &#39;values&#39; in selected_data[&#39;meta_insights&#39;][0]:
+    likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(selected_data[&#39;meta_insights&#39;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+else:
+    likes_follows_percentage = 0</code></pre><div id="preview-7"></div></section><section class="artifact"><h3>import-streamlit-as-st-9.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="8">Download file</button></div><pre><code>import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token = &quot;&quot;
+account_id = &quot;&quot;
+
+def get_instagram_data():
+    base_url = f&#39;https://graph.facebook.com/v11.0/{account_id}/media&#39;
+    params = {
+        &#39;fields&#39;: &#39;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&#39;,
+        &#39;access_token&#39;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&#39;data&#39;])
+
+        if &#39;paging&#39; in data and &#39;next&#39; in data[&#39;paging&#39;]:
+            base_url = data[&#39;paging&#39;][&#39;next&#39;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&#39;comments&#39;):
+            result[&#39;comments&#39;] = {&#39;data&#39;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&#39;comments&#39;, &#39;data&#39;],
+        meta=[
+            &#39;id&#39;, &#39;media_type&#39;, &#39;media_url&#39;, &#39;thumbnail_url&#39;,
+            &#39;permalink&#39;, &#39;caption&#39;, &#39;timestamp&#39;, &#39;like_count&#39;,
+            &#39;comments_count&#39;, &#39;insights&#39;
+        ],
+        meta_prefix=&#39;meta_&#39;,  # Add a prefix to the metadata to avoid conflicts
+        errors=&#39;ignore&#39; # Ignore errors and use NaN for thumbnail images that do not exist
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&#39;Content&#39;, &#39;Analytics&#39;]
+choice = st.sidebar.radio(&#39;Menu&#39;, menu)
+
+if choice == &#39;Content&#39;:
+    selected_id = st.sidebar.selectbox(&#39;Select Post&#39;, df[&#39;meta_id&#39;].unique())
+    selected_data = df[df[&#39;meta_id&#39;] == selected_id].iloc[0]
+    image_url = selected_data[&#39;meta_media_url&#39;] if selected_data[&#39;meta_media_type&#39;] == &#39;IMAGE&#39; else selected_data[&#39;meta_thumbnail_url&#39;]
+    
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&#39;Image not found&#39;)
+
+    meta_insights = selected_data.get(&#39;meta_insights&#39;)
+    if meta_insights and len(meta_insights) &gt; 0 and &#39;values&#39; in meta_insights[0]:
+        likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(meta_insights[0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+    else:
+        likes_follows_percentage = 0
+
+    st.write(f&#39;Likes: {selected_data[&quot;meta_like_count&quot;]} ({likes_follows_percentage:.2f}%)&#39;)
+    st.write(f&#39;Comments: {selected_data[&quot;meta_comments_count&quot;]}&#39;)
+
+    comments_df = df[df[&#39;meta_id&#39;] == selected_id]
+    st.write(comments_df[[&#39;username&#39;, &#39;text&#39;]])
+    
+elif choice == &#39;Analytics&#39;:
+    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法
+    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。
+    categories = [&#39;Impressions&#39;, &#39;Engagement&#39;]
+    selected_category = st.selectbox(&#39;Select metric&#39;, categories)
+
+    if selected_category == &#39;Impressions&#39;:
+        # インプレッションデータを使ったグラフの作成
+        pass
+    elif selected_category == &#39;Engagement&#39;:
+        # エンゲージメントデータを使ったグラフの作成
+        pass</code></pre><div id="preview-8"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">‘’‘
+import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token =“”
+account_id =“”
+
+def get_instagram_data():
+base_url = f&quot;https://graph.facebook.com/v11.0/{account_id}/media&quot;
+params = {
+“fields”: “id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)”,
+“access_token”: access_token
+}
+
+results = []
+
+while base_url:
+response = requests.get(base_url, params=params)
+data = json.loads(response.text)
+
+results.extend(data[“data”])
+
+if “paging” in data and “next” in data[“paging”]:
+base_url = data[“paging”][“next”]
+else:
+base_url = None
+
+for result in results:
+# If ‘comments’ does not exist in result, add an empty ‘data’ list to it
+if not result.get(“comments”):
+result[“comments”] = {“data”: []}
+
+df = pd.json_normalize(
+results,
+record_path=[‘comments’, ‘data’],
+meta=[
+‘id’, ‘media_type’, ‘media_url’, ‘thumbnail_url’,
+‘permalink’, ‘caption’, ‘timestamp’, ‘like_count’,
+‘comments_count’, ‘insights’
+],
+meta_prefix=“meta_”, # Add a prefix to the metadata to avoid conflicts
+errors=‘ignore’ # エラーを無視し、サムネイル画像が存在しない場合には NaN を設定
+)
+
+return df
+
+df = get_instagram_data()
+
+menu = [“Content”, “Analytics”]
+choice = st.sidebar.radio(“Menu”, menu)
+
+if choice == “Content”:
+selected_id = st.sidebar.selectbox(“Select Post”, df[“meta_id”].unique())
+selected_data = df[df[“meta_id”] == selected_id].iloc[0]
+image_url = selected_data[“meta_media_url”] if selected_data[“meta_media_type”] == “IMAGE” else selected_data[“meta_thumbnail_url”]
+
+if pd.notna(image_url):
+image_response = requests.get(image_url)
+image = Image.open(BytesIO(image_response.content))
+st.image(image, use_column_width=True)
+else:
+st.write(“Image not found”)
+
+likes_follows_percentage = (float(selected_data[“meta_like_count”]) / float(selected_data[“meta_insights”][0][‘values’][0][‘value’])) * 100
+
+st.write(f&quot;Likes: {selected_data[‘meta_like_count’]} ({likes_follows_percentage:.2f}%)“)
+st.write(f&quot;Comments: {selected_data[‘meta_comments_count’]}”)
+
+comments_df = df[df[“meta_id”] == selected_id]
+st.write(comments_df[[‘username’, ‘text’]])
+
+elif choice == “Analytics”:
+# インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法
+# 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。
+categories = [“Impressions”, “Engagement”]
+selected_category = st.selectbox(“Select metric”, categories)
+
+if selected_category == “Impressions”:
+# インプレッションデータを使ったグラフの作成
+…
+elif selected_category == “Engagement”:
+# エンゲージメントデータを使ったグラフの作成
+…
+’‘’
+
+上記のコードを実行すると、下記のエラーが表示されて動作しません。エラーへの対処をコードに組み込んで、行頭のインデントを付与した状態で表示して？？
+
+
+‘’‘
+
+KeyError Traceback (most recent call last)
+Cell In[20], line 69
+66 else:
+67 st.write(“Image not found”)
+—&gt; 69 likes_follows_percentage = (float(selected_data[“meta_like_count”]) / float(selected_data[“meta_insights”][0][‘values’][0][‘value’])) * 100
+71 st.write(f&quot;Likes: {selected_data[‘meta_like_count’]} ({likes_follows_percentage:.2f}%)“)
+72 st.write(f&quot;Comments: {selected_data[‘meta_comments_count’]}”)
+
+KeyError: 0
+
+‘’’
+Type an input and press Enter</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">エラーは、`likes_follows_percentage`の計算時に、`selected_data[&quot;meta_insights&quot;]`の中に0番目の要素が存在しないため&quot;KeyError&quot;が発生しています。「0」の部分を修正した後、インデントを追加し、エラー処理を組み込みました。以下が更新されたコードです。
+
+```
+import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token = &quot;&quot;
+account_id = &quot;&quot;
+
+def get_instagram_data():
+    base_url = f&quot;https://graph.facebook.com/v11.0/{account_id}/media&quot;
+    params = {
+        &quot;fields&quot;: &quot;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&quot;,
+        &quot;access_token&quot;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&quot;data&quot;])
+
+        if &quot;paging&quot; in data and &quot;next&quot; in data[&quot;paging&quot;]:
+            base_url = data[&quot;paging&quot;][&quot;next&quot;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&quot;comments&quot;):
+            result[&quot;comments&quot;] = {&quot;data&quot;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&quot;comments&quot;, &quot;data&quot;],
+        meta=[
+            &quot;id&quot;, &quot;media_type&quot;, &quot;media_url&quot;, &quot;thumbnail_url&quot;,
+            &quot;permalink&quot;, &quot;caption&quot;, &quot;timestamp&quot;, &quot;like_count&quot;,
+            &quot;comments_count&quot;, &quot;insights&quot;
+        ],
+        meta_prefix=&quot;meta_&quot;, # Add a prefix to the metadata to avoid conflicts
+        errors=&quot;ignore&quot; # Ignore errors and use NaN for thumbnail images that do not exist
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&quot;Content&quot;, &quot;Analytics&quot;]
+choice = st.sidebar.radio(&quot;Menu&quot;, menu)
+
+if choice == &quot;Content&quot;:
+    selected_id = st.sidebar.selectbox(&quot;Select Post&quot;, df[&quot;meta_id&quot;].unique())
+    selected_data = df[df[&quot;meta_id&quot;] == selected_id].iloc[0]
+    image_url = selected_data[&quot;meta_media_url&quot;] if selected_data[&quot;meta_media_type&quot;] == &quot;IMAGE&quot; else selected_data[&quot;meta_thumbnail_url&quot;]
+
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&quot;Image not found&quot;)
+
+    if &quot;values&quot; in selected_data[&quot;meta_insights&quot;][0]:
+        likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&quot;values&quot;][0][&quot;value&quot;])) * 100
+    else:
+        likes_follows_percentage = 0
+
+    st.write(f&quot;Likes: {selected_data[&#39;meta_like_count&#39;]} ({likes_follows_percentage:.2f}%)&quot;)
+    st.write(f&quot;Comments: {selected_data[&#39;meta_comments_count&#39;]}&quot;)
+
+    comments_df = df[df[&quot;meta_id&quot;] == selected_id]
+    st.write(comments_df[[&quot;username&quot;, &quot;text&quot;]])
+
+elif choice == &quot;Analytics&quot;:
+    # Use data such as impressions and engagements to create interactive graphs and charts
+    # The following is a sample code, please modify it accordingly to match the actual data structure
+    categories = [&quot;Impressions&quot;, &quot;Engagement&quot;]
+    selected_category = st.selectbox(&quot;Select metric&quot;, categories)
+
+    if selected_category == &quot;Impressions&quot;:
+        # Create a graph using impression data
+        pass
+    elif selected_category == &quot;Engagement&quot;:
+        # Create a graph using engagement data
+        pass
+```
+
+エラー処理を追加した箇所は以下のようになります。
+
+```
+if &quot;values&quot; in selected_data[&quot;meta_insights&quot;][0]:
+    likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&quot;values&quot;][0][&quot;value&quot;])) * 100
+else:
+    likes_follows_percentage = 0
+```
+
+これで、エラーが解決され、コードが正常に動作するはずです。</div></article><article class="message"><div class="message-role">user</div><div class="message-content">&#39;&#39;&#39;
+import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token =&quot;&quot;
+account_id =&quot;&quot;
+
+def get_instagram_data():
+    base_url = f&quot;https://graph.facebook.com/v11.0/{account_id}/media&quot;
+    params = {
+        &quot;fields&quot;: &quot;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&quot;,
+        &quot;access_token&quot;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&quot;data&quot;])
+
+        if &quot;paging&quot; in data and &quot;next&quot; in data[&quot;paging&quot;]:
+            base_url = data[&quot;paging&quot;][&quot;next&quot;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&quot;comments&quot;):
+            result[&quot;comments&quot;] = {&quot;data&quot;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&#39;comments&#39;, &#39;data&#39;],
+        meta=[
+            &#39;id&#39;, &#39;media_type&#39;, &#39;media_url&#39;, &#39;thumbnail_url&#39;,
+            &#39;permalink&#39;, &#39;caption&#39;, &#39;timestamp&#39;, &#39;like_count&#39;,
+            &#39;comments_count&#39;, &#39;insights&#39;
+        ],
+        meta_prefix=&quot;meta_&quot;,  # Add a prefix to the metadata to avoid conflicts
+        errors=&#39;ignore&#39; # エラーを無視し、サムネイル画像が存在しない場合には NaN を設定
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&quot;Content&quot;, &quot;Analytics&quot;]
+choice = st.sidebar.radio(&quot;Menu&quot;, menu)
+
+if choice == &quot;Content&quot;:
+    selected_id = st.sidebar.selectbox(&quot;Select Post&quot;, df[&quot;meta_id&quot;].unique())
+    selected_data = df[df[&quot;meta_id&quot;] == selected_id].iloc[0]
+    image_url = selected_data[&quot;meta_media_url&quot;] if selected_data[&quot;meta_media_type&quot;] == &quot;IMAGE&quot; else selected_data[&quot;meta_thumbnail_url&quot;]
+    
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&quot;Image not found&quot;)
+
+    likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+
+    st.write(f&quot;Likes: {selected_data[&#39;meta_like_count&#39;]} ({likes_follows_percentage:.2f}%)&quot;)
+    st.write(f&quot;Comments: {selected_data[&#39;meta_comments_count&#39;]}&quot;)
+
+    comments_df = df[df[&quot;meta_id&quot;] == selected_id]
+    st.write(comments_df[[&#39;username&#39;, &#39;text&#39;]])
+
+elif choice == &quot;Analytics&quot;:
+    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法
+    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。
+    categories = [&quot;Impressions&quot;, &quot;Engagement&quot;]
+    selected_category = st.selectbox(&quot;Select metric&quot;, categories)
+
+    if selected_category == &quot;Impressions&quot;:
+        # インプレッションデータを使ったグラフの作成
+        ...
+    elif selected_category == &quot;Engagement&quot;:
+        # エンゲージメントデータを使ったグラフの作成
+        ...
+        
+&#39;&#39;&#39;
+
+上記のコードを実行すると、下記のエラーが表示されます。エラーへの対処を組み込んで、行頭のインデントを含みコード全体を表示してください。
+
+&#39;&#39;&#39;
+
+KeyError                                  Traceback (most recent call last)
+Cell In[22], line 69
+     66 else:
+     67     st.write(&quot;Image not found&quot;)
+---&gt; 69 likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+     71 st.write(f&quot;Likes: {selected_data[&#39;meta_like_count&#39;]} ({likes_follows_percentage:.2f}%)&quot;)
+     72 st.write(f&quot;Comments: {selected_data[&#39;meta_comments_count&#39;]}&quot;)
+
+KeyError: 0
+
+&#39;&#39;&#39;</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">すみません、以前の回答で修正箇所が正確に反映されていませんでした。以下が、エラー処理を正しく組み込んだコードです。
+
+```python
+import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token = &quot;&quot;
+account_id = &quot;&quot;
+
+def get_instagram_data():
+    base_url = f&quot;https://graph.facebook.com/v11.0/{account_id}/media&quot;
+    params = {
+        &quot;fields&quot;: &quot;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&quot;,
+        &quot;access_token&quot;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&quot;data&quot;])
+
+        if &quot;paging&quot; in data and &quot;next&quot; in data[&quot;paging&quot;]:
+            base_url = data[&quot;paging&quot;][&quot;next&quot;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&quot;comments&quot;):
+            result[&quot;comments&quot;] = {&quot;data&quot;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&#39;comments&#39;, &#39;data&#39;],
+        meta=[
+            &#39;id&#39;, &#39;media_type&#39;, &#39;media_url&#39;, &#39;thumbnail_url&#39;,
+            &#39;permalink&#39;, &#39;caption&#39;, &#39;timestamp&#39;, &#39;like_count&#39;,
+            &#39;comments_count&#39;, &#39;insights&#39;
+        ],
+        meta_prefix=&quot;meta_&quot;,  # Add a prefix to the metadata to avoid conflicts
+        errors=&#39;ignore&#39; # Ignore errors and use NaN for thumbnail images that do not exist
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&quot;Content&quot;, &quot;Analytics&quot;]
+choice = st.sidebar.radio(&quot;Menu&quot;, menu)
+
+if choice == &quot;Content&quot;:
+    selected_id = st.sidebar.selectbox(&quot;Select Post&quot;, df[&quot;meta_id&quot;].unique())
+    selected_data = df[df[&quot;meta_id&quot;] == selected_id].iloc[0]
+    image_url = selected_data[&quot;meta_media_url&quot;] if selected_data[&quot;meta_media_type&quot;] == &quot;IMAGE&quot; else selected_data[&quot;meta_thumbnail_url&quot;]
+    
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&quot;Image not found&quot;)
+
+    if selected_data[&quot;meta_insights&quot;] and &quot;values&quot; in selected_data[&quot;meta_insights&quot;][0]:
+        likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&quot;values&quot;][0][&quot;value&quot;])) * 100
+    else:
+        likes_follows_percentage = 0
+
+    st.write(f&quot;Likes: {selected_data[&#39;meta_like_count&#39;]} ({likes_follows_percentage:.2f}%)&quot;)
+    st.write(f&quot;Comments: {selected_data[&#39;meta_comments_count&#39;]}&quot;)
+
+    comments_df = df[df[&quot;meta_id&quot;] == selected_id]
+    st.write(comments_df[[&quot;username&quot;, &quot;text&quot;]])
+
+elif choice == &quot;Analytics&quot;:
+    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法
+    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。
+    categories = [&quot;Impressions&quot;, &quot;Engagement&quot;]
+    selected_category = st.selectbox(&quot;Select metric&quot;, categories)
+
+    if selected_category == &quot;Impressions&quot;:
+        # インプレッションデータを使ったグラフの作成
+        pass
+    elif selected_category == &quot;Engagement&quot;:
+        # エンゲージメントデータを使ったグラフの作成
+        pass
+```
+
+今回の修正箇所は以下の部分です。
+
+```python
+if selected_data[&quot;meta_insights&quot;] and &quot;values&quot; in selected_data[&quot;meta_insights&quot;][0]:
+    likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&quot;values&quot;][0][&quot;value&quot;])) * 100
+else:
+    likes_follows_percentage = 0
+```
+
+これにより、エラーが解決され、コードが正常に動作するはずです。</div></article><article class="message"><div class="message-role">user</div><div class="message-content">上記のコードを実行すると、下記のエラーが表示されます。エラーへの対処を組み込んで、行頭のインデントを含みコード全体を表示してください。なお、シングルクォーテーションマークは[&#39;]、ダブルクォーテーションマークは[&quot;]で統一して出力してください。
+
+
+
+&#39;&#39;&#39;
+KeyError                                  Traceback (most recent call last)
+Cell In[23], line 70
+     67 else:
+     68     st.write(&quot;Image not found&quot;)
+---&gt; 70 if selected_data[&quot;meta_insights&quot;] and &quot;values&quot; in selected_data[&quot;meta_insights&quot;][0]:
+     71     likes_follows_percentage = (float(selected_data[&quot;meta_like_count&quot;]) / float(selected_data[&quot;meta_insights&quot;][0][&quot;values&quot;][0][&quot;value&quot;])) * 100
+     72 else:
+
+KeyError: 0
+&#39;&#39;&#39;</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">おっしゃる通り、エラーがまだ解決されていませんでした。今回は、KeyErrorの対処方法としてKey存在チェックを行い、コード全体のシングルクォーテーションマークとダブルクォーテーションマークを統一しました。以下が修正されたコードです。
+
+```python
+import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token = &quot;&quot;
+account_id = &quot;&quot;
+
+def get_instagram_data():
+    base_url = f&#39;https://graph.facebook.com/v11.0/{account_id}/media&#39;
+    params = {
+        &#39;fields&#39;: &#39;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&#39;,
+        &#39;access_token&#39;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&#39;data&#39;])
+
+        if &#39;paging&#39; in data and &#39;next&#39; in data[&#39;paging&#39;]:
+            base_url = data[&#39;paging&#39;][&#39;next&#39;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&#39;comments&#39;):
+            result[&#39;comments&#39;] = {&#39;data&#39;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&#39;comments&#39;, &#39;data&#39;],
+        meta=[
+            &#39;id&#39;, &#39;media_type&#39;, &#39;media_url&#39;, &#39;thumbnail_url&#39;,
+            &#39;permalink&#39;, &#39;caption&#39;, &#39;timestamp&#39;, &#39;like_count&#39;,
+            &#39;comments_count&#39;, &#39;insights&#39;
+        ],
+        meta_prefix=&#39;meta_&#39;,  # Add a prefix to the metadata to avoid conflicts
+        errors=&#39;ignore&#39; # Ignore errors and use NaN for thumbnail images that do not exist
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&#39;Content&#39;, &#39;Analytics&#39;]
+choice = st.sidebar.radio(&#39;Menu&#39;, menu)
+
+if choice == &#39;Content&#39;:
+    selected_id = st.sidebar.selectbox(&#39;Select Post&#39;, df[&#39;meta_id&#39;].unique())
+    selected_data = df[df[&#39;meta_id&#39;] == selected_id].iloc[0]
+    image_url = selected_data[&#39;meta_media_url&#39;] if selected_data[&#39;meta_media_type&#39;] == &#39;IMAGE&#39; else selected_data[&#39;meta_thumbnail_url&#39;]
+    
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&#39;Image not found&#39;)
+
+    if &#39;meta_insights&#39; in selected_data and selected_data[&#39;meta_insights&#39;] and &#39;values&#39; in selected_data[&#39;meta_insights&#39;][0]:
+        likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(selected_data[&#39;meta_insights&#39;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+    else:
+        likes_follows_percentage = 0
+
+    st.write(f&#39;Likes: {selected_data[&quot;meta_like_count&quot;]} ({likes_follows_percentage:.2f}%)&#39;)
+    st.write(f&#39;Comments: {selected_data[&quot;meta_comments_count&quot;]}&#39;)
+
+    comments_df = df[df[&#39;meta_id&#39;] == selected_id]
+    st.write(comments_df[[&#39;username&#39;, &#39;text&#39;]])
+    
+elif choice == &#39;Analytics&#39;:
+    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法
+    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。
+    categories = [&#39;Impressions&#39;, &#39;Engagement&#39;]
+    selected_category = st.selectbox(&#39;Select metric&#39;, categories)
+
+    if selected_category == &#39;Impressions&#39;:
+        # インプレッションデータを使ったグラフの作成
+        pass
+    elif selected_category == &#39;Engagement&#39;:
+        # エンゲージメントデータを使ったグラフの作成
+        pass
+```
+
+今回の修正箇所は以下の部分です。
+
+```python
+if &#39;meta_insights&#39; in selected_data and selected_data[&#39;meta_insights&#39;] and &#39;values&#39; in selected_data[&#39;meta_insights&#39;][0]:
+    likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(selected_data[&#39;meta_insights&#39;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+else:
+    likes_follows_percentage = 0
+```
+
+これにより、エラーが解決され、コードが正常に動作するはずです。</div></article><article class="message"><div class="message-role">user</div><div class="message-content">上記のコードを実行すると、下記のエラーが表示されます。エラーへの対処を組み込んで、行頭のインデントを含みコード全体を表示してください。
+
+
+&#39;&#39;&#39;
+KeyError                                  Traceback (most recent call last)
+Cell In[25], line 69
+     66 else:
+     67     st.write(&#39;Image not found&#39;)
+---&gt; 69 if &#39;meta_insights&#39; in selected_data and selected_data[&#39;meta_insights&#39;] and &#39;values&#39; in selected_data[&#39;meta_insights&#39;][0]:
+     70     likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(selected_data[&#39;meta_insights&#39;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+     71 else:
+
+KeyError: 0
+
+&#39;&#39;&#39;</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">申し訳ありません。上の回答では、まだ問題が解決されていませんでした。こちらがKeyErrorを回避するために更新されたコードです。
+
+```python
+import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token = &quot;&quot;
+account_id = &quot;&quot;
+
+def get_instagram_data():
+    base_url = f&#39;https://graph.facebook.com/v11.0/{account_id}/media&#39;
+    params = {
+        &#39;fields&#39;: &#39;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&#39;,
+        &#39;access_token&#39;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&#39;data&#39;])
+
+        if &#39;paging&#39; in data and &#39;next&#39; in data[&#39;paging&#39;]:
+            base_url = data[&#39;paging&#39;][&#39;next&#39;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&#39;comments&#39;):
+            result[&#39;comments&#39;] = {&#39;data&#39;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&#39;comments&#39;, &#39;data&#39;],
+        meta=[
+            &#39;id&#39;, &#39;media_type&#39;, &#39;media_url&#39;, &#39;thumbnail_url&#39;,
+            &#39;permalink&#39;, &#39;caption&#39;, &#39;timestamp&#39;, &#39;like_count&#39;,
+            &#39;comments_count&#39;, &#39;insights&#39;
+        ],
+        meta_prefix=&#39;meta_&#39;,  # Add a prefix to the metadata to avoid conflicts
+        errors=&#39;ignore&#39; # Ignore errors and use NaN for thumbnail images that do not exist
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&#39;Content&#39;, &#39;Analytics&#39;]
+choice = st.sidebar.radio(&#39;Menu&#39;, menu)
+
+if choice == &#39;Content&#39;:
+    selected_id = st.sidebar.selectbox(&#39;Select Post&#39;, df[&#39;meta_id&#39;].unique())
+    selected_data = df[df[&#39;meta_id&#39;] == selected_id].iloc[0]
+    image_url = selected_data[&#39;meta_media_url&#39;] if selected_data[&#39;meta_media_type&#39;] == &#39;IMAGE&#39; else selected_data[&#39;meta_thumbnail_url&#39;]
+    
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&#39;Image not found&#39;)
+
+    if &#39;meta_insights&#39; in selected_data and selected_data[&#39;meta_insights&#39;] and len(selected_data[&#39;meta_insights&#39;]) &gt; 0 and &#39;values&#39; in selected_data[&#39;meta_insights&#39;][0]:
+        likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(selected_data[&#39;meta_insights&#39;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+    else:
+        likes_follows_percentage = 0
+
+    st.write(f&#39;Likes: {selected_data[&quot;meta_like_count&quot;]} ({likes_follows_percentage:.2f}%)&#39;)
+    st.write(f&#39;Comments: {selected_data[&quot;meta_comments_count&quot;]}&#39;)
+
+    comments_df = df[df[&#39;meta_id&#39;] == selected_id]
+    st.write(comments_df[[&#39;username&#39;, &#39;text&#39;]])
+    
+elif choice == &#39;Analytics&#39;:
+    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法
+    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。
+    categories = [&#39;Impressions&#39;, &#39;Engagement&#39;]
+    selected_category = st.selectbox(&#39;Select metric&#39;, categories)
+
+    if selected_category == &#39;Impressions&#39;:
+        # インプレッションデータを使ったグラフの作成
+        pass
+    elif selected_category == &#39;Engagement&#39;:
+        # エンゲージメントデータを使ったグラフの作成
+        pass
+```
+
+今回の修正箇所は以下の部分です。
+
+```python
+if &#39;meta_insights&#39; in selected_data and selected_data[&#39;meta_insights&#39;] and len(selected_data[&#39;meta_insights&#39;]) &gt; 0 and &#39;values&#39; in selected_data[&#39;meta_insights&#39;][0]:
+    likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(selected_data[&#39;meta_insights&#39;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+else:
+    likes_follows_percentage = 0
+```
+
+これにより、エラーが解決され、コードが正常に動作するはずです。</div></article><article class="message"><div class="message-role">user</div><div class="message-content">上記のコードを実行すると、下記のエラーが表示されます。エラーへの対処を組み込んで、行頭のインデントを含みコード全体を表示してください。
+
+&#39;&#39;&#39;
+KeyError                                  Traceback (most recent call last)
+Cell In[27], line 69
+     66 else:
+     67     st.write(&#39;Image not found&#39;)
+---&gt; 69 if &#39;meta_insights&#39; in selected_data and selected_data[&#39;meta_insights&#39;] and len(selected_data[&#39;meta_insights&#39;]) &gt; 0 and &#39;values&#39; in selected_data[&#39;meta_insights&#39;][0]:
+     70     likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(selected_data[&#39;meta_insights&#39;][0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+     71 else:
+
+KeyError: 0
+1
+
+&#39;&#39;&#39;</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">申し訳ありません。`selected_data`のdictにアクセスする前に、キーが存在するかどうかを確認することを試みましたが、エラーがまだ解決されていませんでした。
+
+`pd.Series`を使っている場合、`in`演算子ではキーが存在するかどうかのチェックが機能しないことが原因です。
+
+今回は、`get`メソッドを使って、キーの存在チェックを行うように修正しました。以下が更新されたコードです。
+
+```python
+import streamlit as st
+import pandas as pd
+import requests
+import json
+import plotly.express as px
+from PIL import Image
+from io import BytesIO
+
+# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定
+access_token = &quot;&quot;
+account_id = &quot;&quot;
+
+def get_instagram_data():
+    base_url = f&#39;https://graph.facebook.com/v11.0/{account_id}/media&#39;
+    params = {
+        &#39;fields&#39;: &#39;id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)&#39;,
+        &#39;access_token&#39;: access_token
+    }
+
+    results = []
+
+    while base_url:
+        response = requests.get(base_url, params=params)
+        data = json.loads(response.text)
+
+        results.extend(data[&#39;data&#39;])
+
+        if &#39;paging&#39; in data and &#39;next&#39; in data[&#39;paging&#39;]:
+            base_url = data[&#39;paging&#39;][&#39;next&#39;]
+        else:
+            base_url = None
+
+    for result in results:
+        # If &#39;comments&#39; does not exist in result, add an empty &#39;data&#39; list to it
+        if not result.get(&#39;comments&#39;):
+            result[&#39;comments&#39;] = {&#39;data&#39;: []}
+
+    df = pd.json_normalize(
+        results,
+        record_path=[&#39;comments&#39;, &#39;data&#39;],
+        meta=[
+            &#39;id&#39;, &#39;media_type&#39;, &#39;media_url&#39;, &#39;thumbnail_url&#39;,
+            &#39;permalink&#39;, &#39;caption&#39;, &#39;timestamp&#39;, &#39;like_count&#39;,
+            &#39;comments_count&#39;, &#39;insights&#39;
+        ],
+        meta_prefix=&#39;meta_&#39;,  # Add a prefix to the metadata to avoid conflicts
+        errors=&#39;ignore&#39; # Ignore errors and use NaN for thumbnail images that do not exist
+    )
+
+    return df
+
+df = get_instagram_data()
+
+menu = [&#39;Content&#39;, &#39;Analytics&#39;]
+choice = st.sidebar.radio(&#39;Menu&#39;, menu)
+
+if choice == &#39;Content&#39;:
+    selected_id = st.sidebar.selectbox(&#39;Select Post&#39;, df[&#39;meta_id&#39;].unique())
+    selected_data = df[df[&#39;meta_id&#39;] == selected_id].iloc[0]
+    image_url = selected_data[&#39;meta_media_url&#39;] if selected_data[&#39;meta_media_type&#39;] == &#39;IMAGE&#39; else selected_data[&#39;meta_thumbnail_url&#39;]
+    
+    if pd.notna(image_url):
+        image_response = requests.get(image_url)
+        image = Image.open(BytesIO(image_response.content))
+        st.image(image, use_column_width=True)
+    else:
+        st.write(&#39;Image not found&#39;)
+
+    meta_insights = selected_data.get(&#39;meta_insights&#39;)
+    if meta_insights and len(meta_insights) &gt; 0 and &#39;values&#39; in meta_insights[0]:
+        likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(meta_insights[0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+    else:
+        likes_follows_percentage = 0
+
+    st.write(f&#39;Likes: {selected_data[&quot;meta_like_count&quot;]} ({likes_follows_percentage:.2f}%)&#39;)
+    st.write(f&#39;Comments: {selected_data[&quot;meta_comments_count&quot;]}&#39;)
+
+    comments_df = df[df[&#39;meta_id&#39;] == selected_id]
+    st.write(comments_df[[&#39;username&#39;, &#39;text&#39;]])
+    
+elif choice == &#39;Analytics&#39;:
+    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法
+    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。
+    categories = [&#39;Impressions&#39;, &#39;Engagement&#39;]
+    selected_category = st.selectbox(&#39;Select metric&#39;, categories)
+
+    if selected_category == &#39;Impressions&#39;:
+        # インプレッションデータを使ったグラフの作成
+        pass
+    elif selected_category == &#39;Engagement&#39;:
+        # エンゲージメントデータを使ったグラフの作成
+        pass
+```
+
+今回の修正箇所は以下の部分です。
+
+```python
+meta_insights = selected_data.get(&#39;meta_insights&#39;)
+if meta_insights and len(meta_insights) &gt; 0 and &#39;values&#39; in meta_insights[0]:
+    likes_follows_percentage = (float(selected_data[&#39;meta_like_count&#39;]) / float(meta_insights[0][&#39;values&#39;][0][&#39;value&#39;])) * 100
+else:
+    likes_follows_percentage =</div></article><p class="thread-meta">Source: <a href="https://huggingface.co/datasets/allenai/WildChat-4.8M">allenai/WildChat-4.8M</a> · allenai/WildChat-4.8M</p><script type="application/json" id="artifact-data">[{"filename":"import-streamlit-as-st-1.txt","language":"txt","content":"import streamlit as st\nimport pandas as pd\nimport requests\nimport json\nimport plotly.express as px\nfrom PIL import Image\nfrom io import BytesIO\n\n# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定\naccess_token = \"\"\naccount_id = \"\"\n\ndef get_instagram_data():\n    base_url = f\"https://graph.facebook.com/v11.0/{account_id}/media\"\n    params = {\n        \"fields\": \"id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)\",\n        \"access_token\": access_token\n    }\n\n    results = []\n\n    while base_url:\n        response = requests.get(base_url, params=params)\n        data = json.loads(response.text)\n\n        results.extend(data[\"data\"])\n\n        if \"paging\" in data and \"next\" in data[\"paging\"]:\n            base_url = data[\"paging\"][\"next\"]\n        else:\n            base_url = None\n\n    for result in results:\n        # If 'comments' does not exist in result, add an empty 'data' list to it\n        if not result.get(\"comments\"):\n            result[\"comments\"] = {\"data\": []}\n\n    df = pd.json_normalize(\n        results,\n        record_path=[\"comments\", \"data\"],\n        meta=[\n            \"id\", \"media_type\", \"media_url\", \"thumbnail_url\",\n            \"permalink\", \"caption\", \"timestamp\", \"like_count\",\n            \"comments_count\", \"insights\"\n        ],\n        meta_prefix=\"meta_\", # Add a prefix to the metadata to avoid conflicts\n        errors=\"ignore\" # Ignore errors and use NaN for thumbnail images that do not exist\n    )\n\n    return df\n\ndf = get_instagram_data()\n\nmenu = [\"Content\", \"Analytics\"]\nchoice = st.sidebar.radio(\"Menu\", menu)\n\nif choice == \"Content\":\n    selected_id = st.sidebar.selectbox(\"Select Post\", df[\"meta_id\"].unique())\n    selected_data = df[df[\"meta_id\"] == selected_id].iloc[0]\n    image_url = selected_data[\"meta_media_url\"] if selected_data[\"meta_media_type\"] == \"IMAGE\" else selected_data[\"meta_thumbnail_url\"]\n\n    if pd.notna(image_url):\n        image_response = requests.get(image_url)\n        image = Image.open(BytesIO(image_response.content))\n        st.image(image, use_column_width=True)\n    else:\n        st.write(\"Image not found\")\n\n    if \"values\" in selected_data[\"meta_insights\"][0]:\n        likes_follows_percentage = (float(selected_data[\"meta_like_count\"]) / float(selected_data[\"meta_insights\"][0][\"values\"][0][\"value\"])) * 100\n    else:\n        likes_follows_percentage = 0\n\n    st.write(f\"Likes: {selected_data['meta_like_count']} ({likes_follows_percentage:.2f}%)\")\n    st.write(f\"Comments: {selected_data['meta_comments_count']}\")\n\n    comments_df = df[df[\"meta_id\"] == selected_id]\n    st.write(comments_df[[\"username\", \"text\"]])\n\nelif choice == \"Analytics\":\n    # Use data such as impressions and engagements to create interactive graphs and charts\n    # The following is a sample code, please modify it accordingly to match the actual data structure\n    categories = [\"Impressions\", \"Engagement\"]\n    selected_category = st.selectbox(\"Select metric\", categories)\n\n    if selected_category == \"Impressions\":\n        # Create a graph using impression data\n        pass\n    elif selected_category == \"Engagement\":\n        # Create a graph using engagement data\n        pass"},{"filename":"if-values-in-selected-data-m-2.txt","language":"txt","content":"if \"values\" in selected_data[\"meta_insights\"][0]:\n    likes_follows_percentage = (float(selected_data[\"meta_like_count\"]) / float(selected_data[\"meta_insights\"][0][\"values\"][0][\"value\"])) * 100\nelse:\n    likes_follows_percentage = 0"},{"filename":"import-streamlit-as-st-3.py","language":"python","content":"import streamlit as st\nimport pandas as pd\nimport requests\nimport json\nimport plotly.express as px\nfrom PIL import Image\nfrom io import BytesIO\n\n# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定\naccess_token = \"\"\naccount_id = \"\"\n\ndef get_instagram_data():\n    base_url = f\"https://graph.facebook.com/v11.0/{account_id}/media\"\n    params = {\n        \"fields\": \"id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)\",\n        \"access_token\": access_token\n    }\n\n    results = []\n\n    while base_url:\n        response = requests.get(base_url, params=params)\n        data = json.loads(response.text)\n\n        results.extend(data[\"data\"])\n\n        if \"paging\" in data and \"next\" in data[\"paging\"]:\n            base_url = data[\"paging\"][\"next\"]\n        else:\n            base_url = None\n\n    for result in results:\n        # If 'comments' does not exist in result, add an empty 'data' list to it\n        if not result.get(\"comments\"):\n            result[\"comments\"] = {\"data\": []}\n\n    df = pd.json_normalize(\n        results,\n        record_path=['comments', 'data'],\n        meta=[\n            'id', 'media_type', 'media_url', 'thumbnail_url',\n            'permalink', 'caption', 'timestamp', 'like_count',\n            'comments_count', 'insights'\n        ],\n        meta_prefix=\"meta_\",  # Add a prefix to the metadata to avoid conflicts\n        errors='ignore' # Ignore errors and use NaN for thumbnail images that do not exist\n    )\n\n    return df\n\ndf = get_instagram_data()\n\nmenu = [\"Content\", \"Analytics\"]\nchoice = st.sidebar.radio(\"Menu\", menu)\n\nif choice == \"Content\":\n    selected_id = st.sidebar.selectbox(\"Select Post\", df[\"meta_id\"].unique())\n    selected_data = df[df[\"meta_id\"] == selected_id].iloc[0]\n    image_url = selected_data[\"meta_media_url\"] if selected_data[\"meta_media_type\"] == \"IMAGE\" else selected_data[\"meta_thumbnail_url\"]\n    \n    if pd.notna(image_url):\n        image_response = requests.get(image_url)\n        image = Image.open(BytesIO(image_response.content))\n        st.image(image, use_column_width=True)\n    else:\n        st.write(\"Image not found\")\n\n    if selected_data[\"meta_insights\"] and \"values\" in selected_data[\"meta_insights\"][0]:\n        likes_follows_percentage = (float(selected_data[\"meta_like_count\"]) / float(selected_data[\"meta_insights\"][0][\"values\"][0][\"value\"])) * 100\n    else:\n        likes_follows_percentage = 0\n\n    st.write(f\"Likes: {selected_data['meta_like_count']} ({likes_follows_percentage:.2f}%)\")\n    st.write(f\"Comments: {selected_data['meta_comments_count']}\")\n\n    comments_df = df[df[\"meta_id\"] == selected_id]\n    st.write(comments_df[[\"username\", \"text\"]])\n\nelif choice == \"Analytics\":\n    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法\n    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。\n    categories = [\"Impressions\", \"Engagement\"]\n    selected_category = st.selectbox(\"Select metric\", categories)\n\n    if selected_category == \"Impressions\":\n        # インプレッションデータを使ったグラフの作成\n        pass\n    elif selected_category == \"Engagement\":\n        # エンゲージメントデータを使ったグラフの作成\n        pass"},{"filename":"if-selected-data-meta-insigh-4.py","language":"python","content":"if selected_data[\"meta_insights\"] and \"values\" in selected_data[\"meta_insights\"][0]:\n    likes_follows_percentage = (float(selected_data[\"meta_like_count\"]) / float(selected_data[\"meta_insights\"][0][\"values\"][0][\"value\"])) * 100\nelse:\n    likes_follows_percentage = 0"},{"filename":"import-streamlit-as-st-5.py","language":"python","content":"import streamlit as st\nimport pandas as pd\nimport requests\nimport json\nimport plotly.express as px\nfrom PIL import Image\nfrom io import BytesIO\n\n# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定\naccess_token = \"\"\naccount_id = \"\"\n\ndef get_instagram_data():\n    base_url = f'https://graph.facebook.com/v11.0/{account_id}/media'\n    params = {\n        'fields': 'id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)',\n        'access_token': access_token\n    }\n\n    results = []\n\n    while base_url:\n        response = requests.get(base_url, params=params)\n        data = json.loads(response.text)\n\n        results.extend(data['data'])\n\n        if 'paging' in data and 'next' in data['paging']:\n            base_url = data['paging']['next']\n        else:\n            base_url = None\n\n    for result in results:\n        # If 'comments' does not exist in result, add an empty 'data' list to it\n        if not result.get('comments'):\n            result['comments'] = {'data': []}\n\n    df = pd.json_normalize(\n        results,\n        record_path=['comments', 'data'],\n        meta=[\n            'id', 'media_type', 'media_url', 'thumbnail_url',\n            'permalink', 'caption', 'timestamp', 'like_count',\n            'comments_count', 'insights'\n        ],\n        meta_prefix='meta_',  # Add a prefix to the metadata to avoid conflicts\n        errors='ignore' # Ignore errors and use NaN for thumbnail images that do not exist\n    )\n\n    return df\n\ndf = get_instagram_data()\n\nmenu = ['Content', 'Analytics']\nchoice = st.sidebar.radio('Menu', menu)\n\nif choice == 'Content':\n    selected_id = st.sidebar.selectbox('Select Post', df['meta_id'].unique())\n    selected_data = df[df['meta_id'] == selected_id].iloc[0]\n    image_url = selected_data['meta_media_url'] if selected_data['meta_media_type'] == 'IMAGE' else selected_data['meta_thumbnail_url']\n    \n    if pd.notna(image_url):\n        image_response = requests.get(image_url)\n        image = Image.open(BytesIO(image_response.content))\n        st.image(image, use_column_width=True)\n    else:\n        st.write('Image not found')\n\n    if 'meta_insights' in selected_data and selected_data['meta_insights'] and 'values' in selected_data['meta_insights'][0]:\n        likes_follows_percentage = (float(selected_data['meta_like_count']) / float(selected_data['meta_insights'][0]['values'][0]['value'])) * 100\n    else:\n        likes_follows_percentage = 0\n\n    st.write(f'Likes: {selected_data[\"meta_like_count\"]} ({likes_follows_percentage:.2f}%)')\n    st.write(f'Comments: {selected_data[\"meta_comments_count\"]}')\n\n    comments_df = df[df['meta_id'] == selected_id]\n    st.write(comments_df[['username', 'text']])\n    \nelif choice == 'Analytics':\n    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法\n    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。\n    categories = ['Impressions', 'Engagement']\n    selected_category = st.selectbox('Select metric', categories)\n\n    if selected_category == 'Impressions':\n        # インプレッションデータを使ったグラフの作成\n        pass\n    elif selected_category == 'Engagement':\n        # エンゲージメントデータを使ったグラフの作成\n        pass"},{"filename":"if-meta-insights-in-selected-6.py","language":"python","content":"if 'meta_insights' in selected_data and selected_data['meta_insights'] and 'values' in selected_data['meta_insights'][0]:\n    likes_follows_percentage = (float(selected_data['meta_like_count']) / float(selected_data['meta_insights'][0]['values'][0]['value'])) * 100\nelse:\n    likes_follows_percentage = 0"},{"filename":"import-streamlit-as-st-7.py","language":"python","content":"import streamlit as st\nimport pandas as pd\nimport requests\nimport json\nimport plotly.express as px\nfrom PIL import Image\nfrom io import BytesIO\n\n# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定\naccess_token = \"\"\naccount_id = \"\"\n\ndef get_instagram_data():\n    base_url = f'https://graph.facebook.com/v11.0/{account_id}/media'\n    params = {\n        'fields': 'id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)',\n        'access_token': access_token\n    }\n\n    results = []\n\n    while base_url:\n        response = requests.get(base_url, params=params)\n        data = json.loads(response.text)\n\n        results.extend(data['data'])\n\n        if 'paging' in data and 'next' in data['paging']:\n            base_url = data['paging']['next']\n        else:\n            base_url = None\n\n    for result in results:\n        # If 'comments' does not exist in result, add an empty 'data' list to it\n        if not result.get('comments'):\n            result['comments'] = {'data': []}\n\n    df = pd.json_normalize(\n        results,\n        record_path=['comments', 'data'],\n        meta=[\n            'id', 'media_type', 'media_url', 'thumbnail_url',\n            'permalink', 'caption', 'timestamp', 'like_count',\n            'comments_count', 'insights'\n        ],\n        meta_prefix='meta_',  # Add a prefix to the metadata to avoid conflicts\n        errors='ignore' # Ignore errors and use NaN for thumbnail images that do not exist\n    )\n\n    return df\n\ndf = get_instagram_data()\n\nmenu = ['Content', 'Analytics']\nchoice = st.sidebar.radio('Menu', menu)\n\nif choice == 'Content':\n    selected_id = st.sidebar.selectbox('Select Post', df['meta_id'].unique())\n    selected_data = df[df['meta_id'] == selected_id].iloc[0]\n    image_url = selected_data['meta_media_url'] if selected_data['meta_media_type'] == 'IMAGE' else selected_data['meta_thumbnail_url']\n    \n    if pd.notna(image_url):\n        image_response = requests.get(image_url)\n        image = Image.open(BytesIO(image_response.content))\n        st.image(image, use_column_width=True)\n    else:\n        st.write('Image not found')\n\n    if 'meta_insights' in selected_data and selected_data['meta_insights'] and len(selected_data['meta_insights']) \\u003e 0 and 'values' in selected_data['meta_insights'][0]:\n        likes_follows_percentage = (float(selected_data['meta_like_count']) / float(selected_data['meta_insights'][0]['values'][0]['value'])) * 100\n    else:\n        likes_follows_percentage = 0\n\n    st.write(f'Likes: {selected_data[\"meta_like_count\"]} ({likes_follows_percentage:.2f}%)')\n    st.write(f'Comments: {selected_data[\"meta_comments_count\"]}')\n\n    comments_df = df[df['meta_id'] == selected_id]\n    st.write(comments_df[['username', 'text']])\n    \nelif choice == 'Analytics':\n    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法\n    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。\n    categories = ['Impressions', 'Engagement']\n    selected_category = st.selectbox('Select metric', categories)\n\n    if selected_category == 'Impressions':\n        # インプレッションデータを使ったグラフの作成\n        pass\n    elif selected_category == 'Engagement':\n        # エンゲージメントデータを使ったグラフの作成\n        pass"},{"filename":"if-meta-insights-in-selected-8.py","language":"python","content":"if 'meta_insights' in selected_data and selected_data['meta_insights'] and len(selected_data['meta_insights']) \\u003e 0 and 'values' in selected_data['meta_insights'][0]:\n    likes_follows_percentage = (float(selected_data['meta_like_count']) / float(selected_data['meta_insights'][0]['values'][0]['value'])) * 100\nelse:\n    likes_follows_percentage = 0"},{"filename":"import-streamlit-as-st-9.py","language":"python","content":"import streamlit as st\nimport pandas as pd\nimport requests\nimport json\nimport plotly.express as px\nfrom PIL import Image\nfrom io import BytesIO\n\n# 環境変数または事前に入力された情報からアクセストークンとアカウントIDを設定\naccess_token = \"\"\naccount_id = \"\"\n\ndef get_instagram_data():\n    base_url = f'https://graph.facebook.com/v11.0/{account_id}/media'\n    params = {\n        'fields': 'id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,like_count,comments_count,comments{username,profile_picture_url,text},insights.metric(impressions,engagement)',\n        'access_token': access_token\n    }\n\n    results = []\n\n    while base_url:\n        response = requests.get(base_url, params=params)\n        data = json.loads(response.text)\n\n        results.extend(data['data'])\n\n        if 'paging' in data and 'next' in data['paging']:\n            base_url = data['paging']['next']\n        else:\n            base_url = None\n\n    for result in results:\n        # If 'comments' does not exist in result, add an empty 'data' list to it\n        if not result.get('comments'):\n            result['comments'] = {'data': []}\n\n    df = pd.json_normalize(\n        results,\n        record_path=['comments', 'data'],\n        meta=[\n            'id', 'media_type', 'media_url', 'thumbnail_url',\n            'permalink', 'caption', 'timestamp', 'like_count',\n            'comments_count', 'insights'\n        ],\n        meta_prefix='meta_',  # Add a prefix to the metadata to avoid conflicts\n        errors='ignore' # Ignore errors and use NaN for thumbnail images that do not exist\n    )\n\n    return df\n\ndf = get_instagram_data()\n\nmenu = ['Content', 'Analytics']\nchoice = st.sidebar.radio('Menu', menu)\n\nif choice == 'Content':\n    selected_id = st.sidebar.selectbox('Select Post', df['meta_id'].unique())\n    selected_data = df[df['meta_id'] == selected_id].iloc[0]\n    image_url = selected_data['meta_media_url'] if selected_data['meta_media_type'] == 'IMAGE' else selected_data['meta_thumbnail_url']\n    \n    if pd.notna(image_url):\n        image_response = requests.get(image_url)\n        image = Image.open(BytesIO(image_response.content))\n        st.image(image, use_column_width=True)\n    else:\n        st.write('Image not found')\n\n    meta_insights = selected_data.get('meta_insights')\n    if meta_insights and len(meta_insights) \\u003e 0 and 'values' in meta_insights[0]:\n        likes_follows_percentage = (float(selected_data['meta_like_count']) / float(meta_insights[0]['values'][0]['value'])) * 100\n    else:\n        likes_follows_percentage = 0\n\n    st.write(f'Likes: {selected_data[\"meta_like_count\"]} ({likes_follows_percentage:.2f}%)')\n    st.write(f'Comments: {selected_data[\"meta_comments_count\"]}')\n\n    comments_df = df[df['meta_id'] == selected_id]\n    st.write(comments_df[['username', 'text']])\n    \nelif choice == 'Analytics':\n    # インプレッションやエンゲージメントなどのデータを使って、インタラクティブなグラフやチャートを作成する方法\n    # 以下はサンプルコードで、実際のデータ構造に合わせて適宜修正してください。\n    categories = ['Impressions', 'Engagement']\n    selected_category = st.selectbox('Select metric', categories)\n\n    if selected_category == 'Impressions':\n        # インプレッションデータを使ったグラフの作成\n        pass\n    elif selected_category == 'Engagement':\n        # エンゲージメントデータを使ったグラフの作成\n        pass"}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>

@@ -1,0 +1,632 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>How to write a docker-compose yml using a Dockerfile — ChatGPT | Open Archive</title><meta name="description" content="How to write a docker-compose yml using a Dockerfile Assuming you already have a Dockerfile for your application, to write a docker-compose.yml, follow these st"><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/how-to-write-a-docker-compose-yml-using-a-dockerfile-6b953c21/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="How to write a docker-compose yml using a Dockerfile — ChatGPT | Open Archive"><meta property="og:description" content="How to write a docker-compose yml using a Dockerfile Assuming you already have a Dockerfile for your application, to write a docker-compose.yml, follow these st"><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/how-to-write-a-docker-compose-yml-using-a-dockerfile-6b953c21/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="How to write a docker-compose yml using a Dockerfile — ChatGPT | Open Archive"><meta name="twitter:description" content="How to write a docker-compose yml using a Dockerfile Assuming you already have a Dockerfile for your application, to write a docker-compose.yml, follow these st"><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to write a docker-compose yml using a Dockerfile","description":"How to write a docker-compose yml using a Dockerfile Assuming you already have a Dockerfile for your application, to write a docker-compose.yml, follow these st","url":"https://ai-chats-archive.vercel.app/chat/how-to-write-a-docker-compose-yml-using-a-dockerfile-6b953c21/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, programming","dateModified":"2023-04-10T08:58:03","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>How to write a docker-compose yml using a Dockerfile</h1><p class="lead">How to write a docker-compose yml using a Dockerfile Assuming you already have a Dockerfile for your application, to write a docker-compose.yml, follow these st</p><div class="thread-meta"><span>Quality 100/100</span><span>6 messages</span><span>10 code blocks</span><span>ODC-BY-1.0</span></div><h2>Outputs</h2><section class="artifact"><h3>services-1.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button></div><pre><code>services:
+  my-app:
+    build:
+      context: .
+      dockerfile: Dockerfile</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>services-2.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>services:
+  my-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - ENV_VAR_1=value
+      - ENV_VAR_2=value
+    volumes:
+      - ./app:/app
+    ports:
+     - &quot;5000:5000&quot;</code></pre><div id="preview-1"></div></section><section class="artifact"><h3>from-paddlepaddle-paddle-2-1-3.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="2">Download file</button></div><pre><code>FROM paddlepaddle/paddle:2.1.2-gpu-cuda10.2-cudnn7
+
+RUN apt update &amp;&amp; \
+    apt install -y git &amp;&amp; \
+    git clone https://github.com/PaddlePaddle/PaddleOCR.git
+
+WORKDIR PaddleOCR
+
+RUN pip install -r requirements.txt &amp;&amp; \
+    pip install paddleocr
+
+VOLUME /app/images
+
+CMD [&quot;python3&quot;, &quot;tools/infer/predict_system.py&quot;, &quot;--image_dir&quot;, &quot;/app/images&quot;, &quot;--use_angle_cls&quot;, &quot;True&quot;, &quot;--use_space_char&quot;, &quot;True&quot;, &quot;--ir_optim&quot;, &quot;True&quot;, &quot;--rec_char_type&quot;, &quot;en&quot;, &quot;--lang&quot;, &quot;en&quot;]</code></pre><div id="preview-2"></div></section><section class="artifact"><h3>version-3-4.yml</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="3">Download file</button></div><pre><code>version: &#39;3&#39;
+
+services:
+  ocr:
+    build: .
+    ports:
+      - &quot;8000:8000&quot;
+    volumes:
+      - ./images:/app/images</code></pre><div id="preview-3"></div></section><section class="artifact"><h3>self-bn-batchnorm-8.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="4">Download file</button></div><pre><code>self.bn = BatchNorm(
+    num_filters,
+    weight_attr=ParamAttr(regularizer=L2Decay(0.0)),
+    bias_attr=ParamAttr(regularizer=L2Decay(0.0)))</code></pre><div id="preview-4"></div></section><section class="artifact"><h3>self-bn-batchnorm-9.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="5">Download file</button></div><pre><code>self.bn = BatchNorm(
+    out_channels,
+    weight_attr=ParamAttr(regularizer=L2Decay(0.0)),
+    bias_attr=ParamAttr(regularizer=L2Decay(0.0)))</code></pre><div id="preview-5"></div></section><section class="artifact"><h3>def-init-self-10.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="6">Download file</button></div><pre><code>def __init__(self,
+             in_channels,
+             out_channels,
+             stride,
+             dw_size=3,
+             split_pw=False,
+             use_rep=False,
+             use_se=False,
+             use_shortcut=False):
+    super().__init__()
+    self.in_channels = in_channels
+    self.out_channels = out_channels
+    self.is_repped = False
+
+    self.dw_size = dw_size
+    self.split_pw = split_pw
+    self.use_rep = use_rep
+    self.use_se = use_se
+    self.use_shortcut = True if use_shortcut and stride == 1 and in_channels == out_channels else False
+
+    if self.use_rep:
+        self.dw_conv_list = nn.LayerList()
+        for kernel_size in range(self.dw_size, 0, -2):
+            if kernel_size == 1 and stride != 1:
+                continue
+            dw_conv = ConvBNLayer(
+                in_channels=in_channels,
+                out_channels=in_channels,
+                kernel_size=kernel_size,
+                stride=stride,
+                groups=in_channels,
+                use_act=False)
+            self.dw_conv_list.append(dw_conv)
+        self.dw_conv = nn.Conv2D(
+            in_channels=in_channels,
+            out_channels=in_channels,
+            kernel_size=dw_size,
+            stride=stride,
+            padding=(dw_size - 1) // 2,
+            groups=in_channels)
+    else:
+        self.dw_conv = ConvBNLayer(
+            in_channels=in_channels,
+            out_channels=in_channels,
+            kernel_size=dw_size,
+            stride=stride,
+            groups=in_channels)
+
+    self.act = nn.ReLU()
+
+    if use_se:
+        self.se = SEModule(in_channels)
+
+    if self.split_pw:
+        pw_ratio = 0.5
+        self.pw_conv_1 = ConvBNLayer(
+            in_channels=in_channels,
+            kernel_size=1,
+            out_channels=int(out_channels * pw_ratio),
+            stride=1)
+        self.pw_conv_2 = ConvBNLayer(
+            in_channels=int(out_channels * pw_ratio),
+            kernel_size=1,
+            out_channels=out_channels,
+            stride=1)
+    else:
+        self.pw_conv = ConvBNLayer(
+            in_channels=in_channels,
+            kernel_size=1,
+            out_channels=out_channels,
+            stride=1)</code></pre><div id="preview-6"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">How to write a docker-compose yml using a Dockerfile</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Assuming you already have a Dockerfile for your application, to write a docker-compose.yml, follow these steps:
+
+1. Create a new file and name it `docker-compose.yml`. This will be the main configuration file for docker-compose.
+
+2. In the `docker-compose.yml` file, start with specifying the version of Docker Compose being used. For example, `version: &#39;3&#39;`.
+
+3. Next, specify the services you want to run using the `services` keyword. For each service, you&#39;ll need to provide a name for the service and a reference to its Dockerfile. For example:
+
+```
+services:
+  my-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+```
+
+4. Inside the service configuration, you can specify any other options you want such as environment variables, volumes, ports, etc. For example:
+
+```
+services:
+  my-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - ENV_VAR_1=value
+      - ENV_VAR_2=value
+    volumes:
+      - ./app:/app
+    ports:
+     - &quot;5000:5000&quot;
+```
+
+5. Save the `docker-compose.yml` file and run it using `docker-compose up`. This will build the image based on the Dockerfile and start the container with the specified configuration.
+
+Note: This is just a basic example and you can add more services, networks, and other configurations to your docker-compose.yml as needed.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">How to write a docker-compose yml using a Dockerfile to deploy a PaddleOCR model</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To deploy a PaddleOCR model using Docker and Docker Compose, you can follow these steps:
+
+1. Create a new directory for your project and navigate to it.
+
+2. Create a Dockerfile in the directory with the following content:
+
+```Dockerfile
+FROM paddlepaddle/paddle:2.1.2-gpu-cuda10.2-cudnn7
+
+RUN apt update &amp;&amp; \
+    apt install -y git &amp;&amp; \
+    git clone https://github.com/PaddlePaddle/PaddleOCR.git
+
+WORKDIR PaddleOCR
+
+RUN pip install -r requirements.txt &amp;&amp; \
+    pip install paddleocr
+
+VOLUME /app/images
+
+CMD [&quot;python3&quot;, &quot;tools/infer/predict_system.py&quot;, &quot;--image_dir&quot;, &quot;/app/images&quot;, &quot;--use_angle_cls&quot;, &quot;True&quot;, &quot;--use_space_char&quot;, &quot;True&quot;, &quot;--ir_optim&quot;, &quot;True&quot;, &quot;--rec_char_type&quot;, &quot;en&quot;, &quot;--lang&quot;, &quot;en&quot;]
+```
+
+This Dockerfile is based on the paddlepaddle/paddle image and installs the PaddleOCR repository, its dependencies, and the paddleocr package. It also sets the working directory to PaddleOCR and specifies a command to run when the container starts.
+
+3. Create a docker-compose.yml file with the following content:
+
+```yml
+version: &#39;3&#39;
+
+services:
+  ocr:
+    build: .
+    ports:
+      - &quot;8000:8000&quot;
+    volumes:
+      - ./images:/app/images
+```
+
+This docker-compose.yml file defines a service for the OCR engine. It uses the Dockerfile in the current directory and maps port 8000 to the container. It also mounts the local directory images to the container&#39;s /app/images directory, allowing you to easily access image files from outside the container.
+
+4. Create an `images` directory in the project directory and add some images to it. These images will be used for testing the OCR engine.
+
+5. Run `docker-compose up` to start the container. This will build the image and start the OCR engine.
+
+6. Once the container is up and running, you can test the OCR engine by using a web browser or a tool like curl to send image files to the engine. For example, if the OCR engine is running on `localhost:8000`, you can send a POST request with an image file to get the OCR result:
+
+```sh
+curl -X POST -F &#39;image=@/path/to/image/file&#39; http://localhost:8000/paddle-ocr/api/v1/ocr_system
+```
+
+The OCR engine will return the OCR result in JSON format.
+
+Note: This is just a basic example and the configuration can be adapted depending on your needs.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Fix any inconsistency in this code
+
+# copyright (c) 2022 PaddlePaddle Authors. All Rights Reserve.
+#
+# Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+from __future__ import absolute_import, division, print_function
+
+import os
+import paddle
+import paddle.nn as nn
+import paddle.nn.functional as F
+from paddle import ParamAttr
+from paddle.nn import AdaptiveAvgPool2D, BatchNorm, Conv2D, Dropout, Linear
+from paddle.regularizer import L2Decay
+from paddle.nn.initializer import KaimingNormal
+from paddle.utils.download import get_path_from_url
+
+# from ..base.theseus_layer import TheseusLayer
+# from ....utils.save_load import load_dygraph_pretrain, load_dygraph_pretrain_from_url
+
+MODEL_URLS = {
+    &quot;PPLCNetV2_base&quot;:
+    &quot;https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/legendary_models/PPLCNetV2_base_pretrained.pdparams&quot;,
+    # &quot;PPLCNetV2_base_ssld&quot;:
+    # &quot;https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/legendary_models/PPLCNetV2_base_ssld_pretrained.pdparams&quot;,
+}
+
+__all__ = list(MODEL_URLS.keys())
+
+NET_CONFIG = {
+    # in_channels, kernel_size, split_pw, use_rep, use_se, use_shortcut
+    &quot;stage1&quot;: [64, 3, False, False, False, False],
+    &quot;stage2&quot;: [128, 3, False, False, False, False],
+    &quot;stage3&quot;: [256, 5, True, True, True, False],
+    &quot;stage4&quot;: [512, 5, False, True, False, True],
+}
+
+
+def make_divisible(v, divisor=8, min_value=None):
+    if min_value is None:
+        min_value = divisor
+    new_v = max(min_value, int(v + divisor / 2) // divisor * divisor)
+    if new_v &lt; 0.9 * v:
+        new_v += divisor
+    return new_v
+
+
+class ConvBNLayer(nn.Layer):
+    def __init__(self,
+                 in_channels,
+                 out_channels,
+                 kernel_size,
+                 stride,
+                 groups=1,
+                 use_act=True):
+        super().__init__()
+        self.use_act = use_act
+        self.conv = Conv2D(
+            in_channels=in_channels,
+            out_channels=out_channels,
+            kernel_size=kernel_size,
+            stride=stride,
+            padding=(kernel_size - 1) // 2,
+            groups=groups,
+            weight_attr=ParamAttr(initializer=KaimingNormal()),
+            bias_attr=False)
+
+        self.bn = BatchNorm(
+            num_filters,
+            weight_attr=ParamAttr(regularizer=L2Decay(0.0)),
+            bias_attr=ParamAttr(regularizer=L2Decay(0.0)))
+        if self.use_act:
+            self.act = nn.ReLU()
+
+    def forward(self, x):
+        x = self.conv(x)
+        x = self.bn(x)
+        if self.use_act:
+            x = self.act(x)
+        return x
+
+
+class SEModule(nn.Layer):
+    def __init__(self, channel, reduction=4):
+        super().__init__()
+        self.avg_pool = AdaptiveAvgPool2D(1)
+        self.conv1 = Conv2D(
+            in_channels=channel,
+            out_channels=channel // reduction,
+            kernel_size=1,
+            stride=1,
+            padding=0)
+        self.relu = nn.ReLU()
+        self.conv2 = Conv2D(
+            in_channels=channel // reduction,
+            out_channels=channel,
+            kernel_size=1,
+            stride=1,
+            padding=0)
+        self.hardsigmoid = nn.Sigmoid()
+
+    def forward(self, x):
+        identity = x
+        x = self.avg_pool(x)
+        x = self.conv1(x)
+        x = self.relu(x)
+        x = self.conv2(x)
+        x = self.hardsigmoid(x)
+        x = paddle.multiply(x=identity, y=x)
+        return x
+
+
+class RepDepthwiseSeparable(nn.Layer):
+    def __init__(self,
+                 in_channels,
+                 out_channels,
+                 stride,
+                 dw_size=3,
+                 split_pw=False,
+                 use_rep=False,
+                 use_se=False,
+                 use_shortcut=False):
+        super().__init__()
+        self.in_channels = in_channels
+        self.out_channels = out_channels
+        self.is_repped = False
+
+        self.dw_size = dw_size
+        self.split_pw = split_pw
+        self.use_rep = use_rep
+        self.use_se = use_se
+        self.use_shortcut = True if use_shortcut and stride == 1 and in_channels == out_channels else False
+
+        if self.use_rep:
+            self.dw_conv_list = nn.LayerList()
+            for kernel_size in range(self.dw_size, 0, -2):
+                if kernel_size == 1 and stride != 1:
+                    continue
+                dw_conv = ConvBNLayer(
+                    in_channels=in_channels,
+                    out_channels=in_channels,
+                    kernel_size=kernel_size,
+                    stride=stride,
+                    groups=in_channels,
+                    use_act=False)
+                self.dw_conv_list.append(dw_conv)
+            self.dw_conv = nn.Conv2D(
+                in_channels=in_channels,
+                out_channels=in_channels,
+                kernel_size=dw_size,
+                stride=stride,
+                padding=(dw_size - 1) // 2,
+                groups=in_channels)
+        else:
+            self.dw_conv = ConvBNLayer(
+                in_channels=in_channels,
+                out_channels=in_channels,
+                kernel_size=dw_size,
+                stride=stride,
+                groups=in_channels)
+
+        self.act = nn.ReLU()
+
+        if use_se:
+            self.se = SEModule(in_channels)
+
+        if self.split_pw:
+            pw_ratio = 0.5
+            self.pw_conv_1 = ConvBNLayer(
+                in_channels=in_channels,
+                kernel_size=1,
+                out_channels=int(out_channels * pw_ratio),
+                stride=1)
+            self.pw_conv_2 = ConvBNLayer(
+                in_channels=int(out_channels * pw_ratio),
+                kernel_size=1,
+                out_channels=out_channels,
+                stride=1)
+        else:
+            self.pw_conv = ConvBNLayer(
+                in_channels=in_channels,
+                kernel_size=1,
+                out_channels=out_channels,
+                stride=1)
+
+    def forward(self, x):
+        if self.use_rep:
+            input_x = x
+            if self.is_repped:
+                x = self.act(self.dw_conv(x))
+            else:
+                y = self.dw_conv_list[0](x)
+                for dw_conv in self.dw_conv_list[1:]:
+                    y += dw_conv(x)
+                x = self.act(y)
+        else:
+            x = self.dw_conv(x)
+
+        if self.use_se:
+            x = self.se(x)
+        if self.split_pw:
+            x = self.pw_conv_1(x)
+            x = self.pw_conv_2(x)
+        else:
+            x = self.pw_conv(x)
+        if self.use_shortcut:
+            x = x + input_x
+        return x
+
+    def rep(self):
+        if self.use_rep:
+            self.is_repped = True
+            kernel, bias = self._get_equivalent_kernel_bias()
+            self.dw_conv.weight.set_value(kernel)
+            self.dw_conv.bias.set_value(bias)
+
+    def _get_equivalent_kernel_bias(self):
+        kernel_sum = 0
+        bias_sum = 0
+        for dw_conv in self.dw_conv_list:
+            kernel, bias = self._fuse_bn_tensor(dw_conv)
+            kernel = self._pad_tensor(kernel, to_size=self.dw_size)
+            kernel_sum += kernel
+            bias_sum += bias
+        return kernel_sum, bias_sum
+
+    def _fuse_bn_tensor(self, branch):
+        kernel = branch.conv.weight
+        running_mean = branch.bn._mean
+        running_var = branch.bn._variance
+        gamma = branch.bn.weight
+        beta = branch.bn.bias
+        eps = branch.bn._epsilon
+        std = (running_var + eps).sqrt()
+        t = (gamma / std).reshape((-1, 1, 1, 1))
+        return kernel * t, beta - running_mean * gamma / std
+
+    def _pad_tensor(self, tensor, to_size):
+        from_size = tensor.shape[-1]
+        if from_size == to_size:
+            return tensor
+        pad = (to_size - from_size) // 2
+        return F.pad(tensor, [pad, pad, pad, pad])
+
+
+class PPLCNetV2(nn.Layer):
+    def __init__(self,
+                 scale,
+                 depths,
+                 dropout_prob=0,
+                 use_last_conv=True,
+                 pretrained=False,
+                 use_ssld=False,
+                 ):
+        super().__init__()
+        self.scale = scale
+        self.use_last_conv = use_last_conv
+        # self.class_expand = class_expand
+
+        self.stem = nn.Sequential(* [
+            ConvBNLayer(
+                in_channels=3,
+                kernel_size=3,
+                out_channels=make_divisible(32 * scale),
+                stride=2), 
+            RepDepthwiseSeparable(
+                in_channels=make_divisible(32 * scale),
+                out_channels=make_divisible(64 * scale),
+                stride=1,
+                dw_size=3)
+        ])
+
+        # stages
+        self.stages = nn.LayerList()
+        for depth_idx, k in enumerate(NET_CONFIG):
+            in_channels, kernel_size, split_pw, use_rep, use_se, use_shortcut = NET_CONFIG[
+                k]
+            self.stages.append(
+                nn.Sequential(* [
+                    RepDepthwiseSeparable(
+                        in_channels=make_divisible((in_channels if i == 0 else
+                                                    in_channels * 2) * scale),
+                        out_channels=make_divisible(in_channels * 2 * scale),
+                        stride=2 if i == 0 else 1,
+                        dw_size=kernel_size,
+                        split_pw=split_pw,
+                        use_rep=use_rep,
+                        use_se=use_se,
+                        use_shortcut=use_shortcut)
+                    for i in range(depths[depth_idx])
+                ]))
+
+        if pretrained:
+            self._load_pretrained(
+                # MODEL_URLS[&#39;PPLCNet_x{}&#39;.format(scale)], use_ssld=False)
+                MODEL_URLS[f&#39;PPLCNetV2_base&#39;], use_ssld=use_ssld)
+
+    def forward(self, x):
+        outs = []
+        x = self.stem(x)
+        for stage in self.stages:
+            x = stage(x)
+            outs.append(x)
+        return outs
+
+    def _load_pretrained(self, pretrained_url, use_ssld=False):
+        if use_ssld:
+            pretrained_url = pretrained_url.replace(&quot;_pretrained&quot;,
+                                                    &quot;_ssld_pretrained&quot;)
+        print(pretrained_url)
+        local_weight_path = get_path_from_url(
+            pretrained_url, os.path.expanduser(&quot;~/.paddleclas/weights&quot;))
+        param_state_dict = paddle.load(local_weight_path)
+        self.set_dict(param_state_dict)
+        return</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">The following things should be fixed:
+
+1. Incorrect package import
+Change:
+```
+# from ..base.theseus_layer import TheseusLayer
+# from ....utils.save_load import load_dygraph_pretrain, load_dygraph_pretrain_from_url
+```
+to:
+```
+# from paddleclas.models.base.theseus_layer import TheseusLayer
+# from paddleclas.utils.save_load import load_dygraph_pretrain, load_dygraph_pretrain_from_url
+```
+
+2. Typo in the `ConvBNLayer` class
+Inside the `ConvBNLayer` class, change:
+```
+self.bn = BatchNorm(
+    num_filters,
+    weight_attr=ParamAttr(regularizer=L2Decay(0.0)),
+    bias_attr=ParamAttr(regularizer=L2Decay(0.0)))
+```
+to:
+```
+self.bn = BatchNorm(
+    out_channels,
+    weight_attr=ParamAttr(regularizer=L2Decay(0.0)),
+    bias_attr=ParamAttr(regularizer=L2Decay(0.0)))
+```
+
+3. Undefined variable in `RepDepthwiseSeparable` class
+Inside the `RepDepthwiseSeparable` class, change:
+```
+def __init__(self,
+             in_channels,
+             out_channels,
+             stride,
+             dw_size=3,
+             split_pw=False,
+             use_rep=False,
+             use_se=False,
+             use_shortcut=False):
+    super().__init__()
+    self.in_channels = in_channels
+    self.out_channels = out_channels
+    self.is_repped = False
+
+    self.dw_size = dw_size
+    self.split_pw = split_pw
+    self.use_rep = use_rep
+    self.use_se = use_se
+    self.use_shortcut = True if use_shortcut and stride == 1 and in_channels == out_channels else False
+
+    if self.use_rep:
+        self.dw_conv_list = nn.LayerList()
+        for kernel_size in range(self.dw_size, 0, -2):
+            if kernel_size == 1 and stride != 1:
+                continue
+            dw_conv = ConvBNLayer(
+                in_channels=in_channels,
+                out_channels=in_channels,
+                kernel_size=kernel_size,
+                stride=stride,
+                groups=in_channels,
+                use_act=False)
+            self.dw_conv_list.append(dw_conv)
+        self.dw_conv = nn.Conv2D(
+            in_channels=in_channels,
+            out_channels=in_channels,
+            kernel_size=dw_size,
+            stride=stride,
+            padding=(dw_size - 1) // 2,
+            groups=in_channels)
+    else:
+        self.dw_conv = ConvBNLayer(
+            in_channels=in_channels,
+            out_channels=in_channels,
+            kernel_size=dw_size,
+            stride=stride,
+            groups=in_channels)
+
+    self.act = nn.ReLU()
+
+    if use_se:
+        self.se = SEModule(in_channels)
+
+    if self.split_pw:
+        pw_ratio = 0.5
+        self.pw_conv_1 = ConvBNLayer(
+            in_channels=in_channels,
+            kernel_size=1,
+            out_channels=int(out_channels * pw_ratio),
+            stride=1)
+        self.pw_conv_2 = ConvBNLayer(
+            in_channels=int(out_channels * pw_ratio),
+            kernel_size=1,
+            out_channels=out_channels,
+            stride=1)
+    else:
+        self.pw_conv = ConvBNLayer(
+            in_channels=in_channels,
+            kernel_size=1,
+            out_channels=out_channels,
+            stride=1)
+```
+to:
+```</div></article><p class="thread-meta">Source: <a href="https://huggingface.co/datasets/allenai/WildChat-4.8M">allenai/WildChat-4.8M</a> · allenai/WildChat-4.8M</p><script type="application/json" id="artifact-data">[{"filename":"services-1.txt","language":"txt","content":"services:\n  my-app:\n    build:\n      context: .\n      dockerfile: Dockerfile"},{"filename":"services-2.txt","language":"txt","content":"services:\n  my-app:\n    build:\n      context: .\n      dockerfile: Dockerfile\n    environment:\n      - ENV_VAR_1=value\n      - ENV_VAR_2=value\n    volumes:\n      - ./app:/app\n    ports:\n     - \"5000:5000\""},{"filename":"from-paddlepaddle-paddle-2-1-3.txt","language":"dockerfile","content":"FROM paddlepaddle/paddle:2.1.2-gpu-cuda10.2-cudnn7\n\nRUN apt update \\u0026\\u0026 \\\n    apt install -y git \\u0026\\u0026 \\\n    git clone https://github.com/PaddlePaddle/PaddleOCR.git\n\nWORKDIR PaddleOCR\n\nRUN pip install -r requirements.txt \\u0026\\u0026 \\\n    pip install paddleocr\n\nVOLUME /app/images\n\nCMD [\"python3\", \"tools/infer/predict_system.py\", \"--image_dir\", \"/app/images\", \"--use_angle_cls\", \"True\", \"--use_space_char\", \"True\", \"--ir_optim\", \"True\", \"--rec_char_type\", \"en\", \"--lang\", \"en\"]"},{"filename":"version-3-4.yml","language":"yml","content":"version: '3'\n\nservices:\n  ocr:\n    build: .\n    ports:\n      - \"8000:8000\"\n    volumes:\n      - ./images:/app/images"},{"filename":"self-bn-batchnorm-8.txt","language":"txt","content":"self.bn = BatchNorm(\n    num_filters,\n    weight_attr=ParamAttr(regularizer=L2Decay(0.0)),\n    bias_attr=ParamAttr(regularizer=L2Decay(0.0)))"},{"filename":"self-bn-batchnorm-9.txt","language":"txt","content":"self.bn = BatchNorm(\n    out_channels,\n    weight_attr=ParamAttr(regularizer=L2Decay(0.0)),\n    bias_attr=ParamAttr(regularizer=L2Decay(0.0)))"},{"filename":"def-init-self-10.txt","language":"txt","content":"def __init__(self,\n             in_channels,\n             out_channels,\n             stride,\n             dw_size=3,\n             split_pw=False,\n             use_rep=False,\n             use_se=False,\n             use_shortcut=False):\n    super().__init__()\n    self.in_channels = in_channels\n    self.out_channels = out_channels\n    self.is_repped = False\n\n    self.dw_size = dw_size\n    self.split_pw = split_pw\n    self.use_rep = use_rep\n    self.use_se = use_se\n    self.use_shortcut = True if use_shortcut and stride == 1 and in_channels == out_channels else False\n\n    if self.use_rep:\n        self.dw_conv_list = nn.LayerList()\n        for kernel_size in range(self.dw_size, 0, -2):\n            if kernel_size == 1 and stride != 1:\n                continue\n            dw_conv = ConvBNLayer(\n                in_channels=in_channels,\n                out_channels=in_channels,\n                kernel_size=kernel_size,\n                stride=stride,\n                groups=in_channels,\n                use_act=False)\n            self.dw_conv_list.append(dw_conv)\n        self.dw_conv = nn.Conv2D(\n            in_channels=in_channels,\n            out_channels=in_channels,\n            kernel_size=dw_size,\n            stride=stride,\n            padding=(dw_size - 1) // 2,\n            groups=in_channels)\n    else:\n        self.dw_conv = ConvBNLayer(\n            in_channels=in_channels,\n            out_channels=in_channels,\n            kernel_size=dw_size,\n            stride=stride,\n            groups=in_channels)\n\n    self.act = nn.ReLU()\n\n    if use_se:\n        self.se = SEModule(in_channels)\n\n    if self.split_pw:\n        pw_ratio = 0.5\n        self.pw_conv_1 = ConvBNLayer(\n            in_channels=in_channels,\n            kernel_size=1,\n            out_channels=int(out_channels * pw_ratio),\n            stride=1)\n        self.pw_conv_2 = ConvBNLayer(\n            in_channels=int(out_channels * pw_ratio),\n            kernel_size=1,\n            out_channels=out_channels,\n            stride=1)\n    else:\n        self.pw_conv = ConvBNLayer(\n            in_channels=in_channels,\n            kernel_size=1,\n            out_channels=out_channels,\n            stride=1)"}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>

@@ -1,0 +1,303 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA c — ChatGPT | Open Archive</title><meta name="description" content="Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA codes -&gt; [name, lat, long], throwing away the rest "><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/can-you-write-a-python-script-to-load-this-csv-file-of-airport-data-098ca323/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA c — ChatGPT | Open Archive"><meta property="og:description" content="Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA codes -&gt; [name, lat, long], throwing away the rest "><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/can-you-write-a-python-script-to-load-this-csv-file-of-airport-data-098ca323/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA c — ChatGPT | Open Archive"><meta name="twitter:description" content="Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA codes -&gt; [name, lat, long], throwing away the rest "><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA c","description":"Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA codes -\\u003e [name, lat, long], throwing away the rest ","url":"https://ai-chats-archive.vercel.app/chat/can-you-write-a-python-script-to-load-this-csv-file-of-airport-data-098ca323/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, programming","dateModified":"July 14, 2023","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA c</h1><p class="lead">Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA codes -&gt; [name, lat, long], throwing away the rest </p><div class="thread-meta"><span>Quality 100/100</span><span>20 messages</span><span>9 code blocks</span><span>CC-BY-4.0</span></div><h2>Outputs</h2><section class="artifact"><h3>artifact-1-1.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button></div><pre><code>{
+    &#39;GKA&#39;: [&#39;Goroka Airport&#39;, &#39;-6.081689834590001&#39;, &#39;145.391998291&#39;],
+    &#39;MAG&#39;: [&#39;Madang Airport&#39;, &#39;-5.20707988739&#39;, &#39;145.789001465&#39;],
+    &#39;HGU&#39;: [&#39;Mount Hagen Kagamuga Airport&#39;, &#39;-5.826789855957031&#39;, &#39;144.29600524902344&#39;],
+    &#39;LAE&#39;: [&#39;Nadzab Airport&#39;, &#39;-6.569803&#39;, &#39;146.725977&#39;],
+    ...
+}</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>artifact-2-2.text</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>{
+    &#39;00A&#39;: [&#39;Total Rf Heliport&#39;, &#39;40.07080078125&#39;, &#39;-74.93360137939453&#39;],
+    &#39;00AA&#39;: [&#39;Aero B Ranch Airport&#39;, &#39;38.704022&#39;, &#39;-101.473911&#39;],
+    &#39;00AK&#39;: [&#39;Lowell Field&#39;, &#39;59.94919968&#39;, &#39;-151.695999146&#39;],
+    &#39;00AL&#39;: [&#39;Epps Airpark&#39;, &#39;34.86479949951172&#39;, &#39;-86.77030181884766&#39;],
+    &#39;00AR&#39;: [&#39;Newport Hospital &amp; Clinic Heliport&#39;, &#39;35.6087&#39;, &#39;-91.254898&#39;],
+    ...
+}</code></pre><div id="preview-1"></div></section><section class="artifact"><h3>iata-name-lat-long-3.text</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="2">Download file</button></div><pre><code>IATA,name,lat,long
+UTK,Utirik Airport,11.222,169.852005
+OCA,Ocean Reef Club Airport,25.325399398804,-80.274803161621
+PQS,Pilot Station Airport,61.934601,-162.899994
+CSE,Crested Butte Airpark,38.851918,-106.928341
+...</code></pre><div id="preview-2"></div></section><section class="artifact"><h3>import-csv-4.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="3">Download file</button></div><pre><code>import csv
+import math
+import argparse
+
+def load_airports(filename):
+    # Define the dictionary
+    airport_dict = {}
+
+    # Open the file
+    with open(filename, &#39;r&#39;) as f:
+        # Create a CSV reader
+        reader = csv.DictReader(f)
+        # Iterate over the rows
+        for row in reader:
+            # Get the IATA code, latitude, and longitude
+            iata_code = row[&#39;IATA&#39;]
+            lat = float(row[&#39;lat&#39;])
+            lon = float(row[&#39;long&#39;])
+            # Only keep rows where the IATA code is not empty
+            if iata_code:
+                airport_dict[iata_code] = (lat, lon)
+
+    return airport_dict
+
+def calculate_distance(lat1, lon1, lat2, lon2):
+    # Convert latitude and longitude from degrees to radians
+    lat1, lon1, lat2, lon2 = map(math.radians, [lat1, lon1, lat2, lon2])
+
+    # Haversine formula 
+    dlon = lon2 - lon1 
+    dlat = lat2 - lat1 
+    a = math.sin(dlat/2)**2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon/2)**2
+    c = 2 * math.asin(math.sqrt(a)) 
+
+    # Radius of earth in kilometers
+    r = 6371
+    return c * r
+
+def main():
+    parser = argparse.ArgumentParser(description=&quot;Calculate the distance between two airports.&quot;)
+    parser.add_argument(&#39;airport1&#39;, help=&quot;IATA code of the first airport&quot;)
+    parser.add_argument(&#39;airport2&#39;, help=&quot;IATA code of the second airport&quot;)
+
+    args = parser.parse_args()
+
+    airport_dict = load_airports(&#39;airports_corrected.csv&#39;)
+
+    if args.airport1 in airport_dict and args.airport2 in airport_dict:
+        lat1, lon1 = airport_dict[args.airport1]
+        lat2, lon2 = airport_dict[args.airport2]
+        distance = calculate_distance(lat1, lon1, lat2, lon2)
+        print(f&quot;The distance between {args.airport1} and {args.airport2} is {distance} kilometers.&quot;)
+    else:
+        print(&quot;One or both IATA codes are not found in the dataset.&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre><div id="preview-3"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">Can you write a python script to load this csv file of airport data, and turn this into a dictionary of IATA codes -&gt; [name, lat, long], throwing away the rest</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Here is a sample of the dictionary created from the airport data:
+
+```python
+{
+    &#39;GKA&#39;: [&#39;Goroka Airport&#39;, &#39;-6.081689834590001&#39;, &#39;145.391998291&#39;],
+    &#39;MAG&#39;: [&#39;Madang Airport&#39;, &#39;-5.20707988739&#39;, &#39;145.789001465&#39;],
+    &#39;HGU&#39;: [&#39;Mount Hagen Kagamuga Airport&#39;, &#39;-5.826789855957031&#39;, &#39;144.29600524902344&#39;],
+    &#39;LAE&#39;: [&#39;Nadzab Airport&#39;, &#39;-6.569803&#39;, &#39;146.725977&#39;],
+    ...
+}
+```
+
+The dictionary is in the format `{IATA Code: [Airport Name, Latitude, Longitude]}`. Note that the latitude and longitude values are stored as strings. If you need them as floating point numbers for calculations, let me know and I can adjust the script accordingly.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Can you save the output as a new csv with the columns IATA name lat long</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">I apologize for the mistake, there was a typo in the variable name. It should be `airport_dict` instead of `airports_dict`. Let&#39;s correct this and run the script again.
+I have created the cleaned CSV file with the required columns (IATA, name, lat, long). You can download it using the following link:
+
+[Download airports_clean.csv](sandbox:/mnt/data/airports_clean.csv)</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Seems like the data is from the wrong columns, I see something like:
+
+IATA,name,lat,long
+40.07080078125,00A,11,NA
+38.704022,00AA,3435,NA
+59.947733,00AK,450,NA</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">I apologize for the mistake, there was a typo in the variable name. It should be `airport_dict` instead of `airports_dict`. Let&#39;s correct this and run the script again.
+I have created the cleaned CSV file with the required columns (IATA, name, lat, long). You can download it using the following link:
+
+[Download airports_clean.csv](sandbox:/mnt/data/airports_clean.csv)
+I see now. Based on the preview of the dataset, it seems that the correct columns are:
+
+- IATA Code: &#39;iata_code&#39;
+- Name: &#39;name&#39;
+- Latitude: &#39;latitude_deg&#39;
+- Longitude: &#39;longitude_deg&#39;
+
+I&#39;ll adjust the script accordingly to extract the correct information.
+Here&#39;s a subset of the corrected data dictionary:
+
+```text
+{
+    &#39;00A&#39;: [&#39;Total Rf Heliport&#39;, &#39;40.07080078125&#39;, &#39;-74.93360137939453&#39;],
+    &#39;00AA&#39;: [&#39;Aero B Ranch Airport&#39;, &#39;38.704022&#39;, &#39;-101.473911&#39;],
+    &#39;00AK&#39;: [&#39;Lowell Field&#39;, &#39;59.94919968&#39;, &#39;-151.695999146&#39;],
+    &#39;00AL&#39;: [&#39;Epps Airpark&#39;, &#39;34.86479949951172&#39;, &#39;-86.77030181884766&#39;],
+    &#39;00AR&#39;: [&#39;Newport Hospital &amp; Clinic Heliport&#39;, &#39;35.6087&#39;, &#39;-91.254898&#39;],
+    ...
+}
+```
+
+Each key in the dictionary is an IATA code. The value associated with each key is a list containing the name of the airport and its latitude and longitude coordinates.
+
+Does this look like what you were expecting?</div></article><article class="message"><div class="message-role">user</div><div class="message-content">The airport_dict_corrected output looks right, the subset you showed looks wrong</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">I apologize for the mistake, there was a typo in the variable name. It should be `airport_dict` instead of `airports_dict`. Let&#39;s correct this and run the script again.
+I have created the cleaned CSV file with the required columns (IATA, name, lat, long). You can download it using the following link:
+
+[Download airports_clean.csv](sandbox:/mnt/data/airports_clean.csv)
+I see now. Based on the preview of the dataset, it seems that the correct columns are:
+
+- IATA Code: &#39;iata_code&#39;
+- Name: &#39;name&#39;
+- Latitude: &#39;latitude_deg&#39;
+- Longitude: &#39;longitude_deg&#39;
+
+I&#39;ll adjust the script accordingly to extract the correct information.
+Here&#39;s a subset of the corrected data dictionary:
+
+[CODE_BLOCK_0]
+
+Each key in the dictionary is an IATA code. The value associated with each key is a list containing the name of the airport and its latitude and longitude coordinates.
+
+Does this look like what you were expecting?
+I have created a new CSV file with the corrected columns (IATA, name, lat, long). You can download it using the following link:
+
+[Download airports_corrected.csv](sandbox:/mnt/data/airports_corrected.csv)</div></article><article class="message"><div class="message-role">user</div><div class="message-content">The final csv is correct, and shows the proper IATA codes, unlike the subset example you showed, here&#39;s the first few lines of what you provided me for example
+
+IATA,name,lat,long
+UTK,Utirik Airport,11.222,169.852005
+OCA,Ocean Reef Club Airport,25.325399398804,-80.274803161621
+PQS,Pilot Station Airport,61.934601,-162.899994
+CSE,Crested Butte Airpark,38.851918,-106.928341</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">I apologize for the mistake, there was a typo in the variable name. It should be `airport_dict` instead of `airports_dict`. Let&#39;s correct this and run the script again.
+I have created the cleaned CSV file with the required columns (IATA, name, lat, long). You can download it using the following link:
+
+[Download airports_clean.csv](sandbox:/mnt/data/airports_clean.csv)
+I see now. Based on the preview of the dataset, it seems that the correct columns are:
+
+- IATA Code: &#39;iata_code&#39;
+- Name: &#39;name&#39;
+- Latitude: &#39;latitude_deg&#39;
+- Longitude: &#39;longitude_deg&#39;
+
+I&#39;ll adjust the script accordingly to extract the correct information.
+Here&#39;s a subset of the corrected data dictionary:
+
+[CODE_BLOCK_0]
+
+Each key in the dictionary is an IATA code. The value associated with each key is a list containing the name of the airport and its latitude and longitude coordinates.
+
+Does this look like what you were expecting?
+I have created a new CSV file with the corrected columns (IATA, name, lat, long). You can download it using the following link:
+
+[Download airports_corrected.csv](sandbox:/mnt/data/airports_corrected.csv)</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Great, can you now write a new python script that will load this file, make a dict, and then take in passed in arguments via optparse for two IATA codes and provide the distance between them?</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">I apologize for the confusion earlier. I&#39;m glad that the final CSV file is correct. The data you&#39;ve shared indeed matches the expected format:
+
+```text
+IATA,name,lat,long
+UTK,Utirik Airport,11.222,169.852005
+OCA,Ocean Reef Club Airport,25.325399398804,-80.274803161621
+PQS,Pilot Station Airport,61.934601,-162.899994
+CSE,Crested Butte Airpark,38.851918,-106.928341
+...
+```
+
+Each row contains the IATA code, the name of the airport, and the latitude and longitude of the airport. If you have any other questions or need further assistance, feel free to ask!</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Can you share this script as a download link</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">I can certainly help with that. Here&#39;s a basic outline of what the Python script would look like. 
+
+This script uses the Haversine formula to calculate the distance between two points on the Earth&#39;s surface specified by their latitudes and longitudes. 
+
+The Haversine formula is an equation that can be used to find great-circle distances between two points on the surface of a sphere from their longitudes and latitudes. It is crucial in navigation, as it can provide the shortest distance between two points along the surface of the sphere.
+
+This script will use Python&#39;s built-in `math` module to perform the necessary trigonometric operations.
+
+Also, Python&#39;s `argparse` library is generally more recommended for parsing command-line arguments in modern Python scripts, so I&#39;ll use `argparse` instead of `optparse` which has been deprecated since Python 2.7.
+
+Here is the Python script:
+
+```python
+import csv
+import math
+import argparse
+
+def load_airports(filename):
+    # Define the dictionary
+    airport_dict = {}
+
+    # Open the file
+    with open(filename, &#39;r&#39;) as f:
+        # Create a CSV reader
+        reader = csv.DictReader(f)
+        # Iterate over the rows
+        for row in reader:
+            # Get the IATA code, latitude, and longitude
+            iata_code = row[&#39;IATA&#39;]
+            lat = float(row[&#39;lat&#39;])
+            lon = float(row[&#39;long&#39;])
+            # Only keep rows where the IATA code is not empty
+            if iata_code:
+                airport_dict[iata_code] = (lat, lon)
+
+    return airport_dict
+
+def calculate_distance(lat1, lon1, lat2, lon2):
+    # Convert latitude and longitude from degrees to radians
+    lat1, lon1, lat2, lon2 = map(math.radians, [lat1, lon1, lat2, lon2])
+
+    # Haversine formula 
+    dlon = lon2 - lon1 
+    dlat = lat2 - lat1 
+    a = math.sin(dlat/2)**2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon/2)**2
+    c = 2 * math.asin(math.sqrt(a)) 
+
+    # Radius of earth in kilometers
+    r = 6371
+    return c * r
+
+def main():
+    parser = argparse.ArgumentParser(description=&quot;Calculate the distance between two airports.&quot;)
+    parser.add_argument(&#39;airport1&#39;, help=&quot;IATA code of the first airport&quot;)
+    parser.add_argument(&#39;airport2&#39;, help=&quot;IATA code of the second airport&quot;)
+
+    args = parser.parse_args()
+
+    airport_dict = load_airports(&#39;airports_corrected.csv&#39;)
+
+    if args.airport1 in airport_dict and args.airport2 in airport_dict:
+        lat1, lon1 = airport_dict[args.airport1]
+        lat2, lon2 = airport_dict[args.airport2]
+        distance = calculate_distance(lat1, lon1, lat2, lon2)
+        print(f&quot;The distance between {args.airport1} and {args.airport2} is {distance} kilometers.&quot;)
+    else:
+        print(&quot;One or both IATA codes are not found in the dataset.&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    main()
+```
+
+To use this script from the command line, you would use a command like this:
+
+```sh
+python script_name.py IATA1 IATA2
+```
+
+Where `script_name.py` is the name of the Python file containing the script, and `IATA1` and `IATA2` are the IATA codes of the two airports you want to calculate the distance between. 
+
+Please note, in this environment, I can&#39;t execute the script with command-line arguments, but you should be able to run the script on your local machine.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">This worked great, for example I got 
+
+python .\airport_distance.py SEA DEN
+The distance between SEA and DEN is 1645.2195048389315 kilometers.</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">I have saved the Python script as a .py file. You can download it using the following link:
+
+[Download airport_distance.py](sandbox:/mnt/data/airport_distance.py)
+
+This script expects the file `airports_corrected.csv` to be in the same directory when it is run. If you place it elsewhere, you&#39;ll need to modify the filename in the `load_airports` function accordingly. Also, as mentioned earlier, please remember to replace &#39;script_name.py&#39; with &#39;airport_distance.py&#39; when running the command.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Can you make the following modifications to the script:
+- return miles instead of km
+- clip printed distance to 2 sig figs
+
+just show the changed lines</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">I&#39;m glad to hear that the script worked well for you! The calculated distance between Seattle-Tacoma International Airport (SEA) and Denver International Airport (DEN) is approximately 1645.22 kilometers, which seems about right.
+
+If you have any more questions or need further assistance with Python, data processing, or anything else, don&#39;t hesitate to ask!</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Perfect
+
+➜ airport_dists  python .\airport_distance.py SEA DEN
+The distance between SEA and DEN is 1022.30 miles.</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Sure, I can make those modifications. Here are the lines that need to be changed in the script:
+
+1. To convert the distance from kilometers to miles, you can replace this line:
+
+```python
+# Radius of earth in kilometers
+r = 6371
+```
+with
+```python
+# Radius of earth in miles
+r = 3958.8
+```
+The radius of Earth is approximately 3958.8 miles.
+
+2. To print the distance with two significant figures, you can replace this line:
+
+```python
+print(f&quot;The distance between {args.airport1} and {args.airport2} is {distance} kilometers.&quot;)
+```
+with
+```python
+print(f&quot;The distance between {args.airport1} and {args.airport2} is {distance:.2f} miles.&quot;)
+```
+The `:.2f` in `{distance:.2f}` is a format specification for precision, which will round the variable `distance` to the nearest hundredth of a mile.
+
+With these modifications, the script will now calculate the distance in miles and print the result with two decimal places.</div></article><p class="thread-meta">Source: <a href="https://zenodo.org/records/16392320">NAIST-SE/DevGPT v10</a> · <a href="https://chat.openai.com/share/0e575853-d732-4bde-87ac-5726b3ad0b37">Original shared conversation</a> · NAIST-SE/DevGPT v10</p><script type="application/json" id="artifact-data">[{"filename":"artifact-1-1.py","language":"python","content":"{\n    'GKA': ['Goroka Airport', '-6.081689834590001', '145.391998291'],\n    'MAG': ['Madang Airport', '-5.20707988739', '145.789001465'],\n    'HGU': ['Mount Hagen Kagamuga Airport', '-5.826789855957031', '144.29600524902344'],\n    'LAE': ['Nadzab Airport', '-6.569803', '146.725977'],\n    ...\n}"},{"filename":"artifact-2-2.text","language":"text","content":"{\n    '00A': ['Total Rf Heliport', '40.07080078125', '-74.93360137939453'],\n    '00AA': ['Aero B Ranch Airport', '38.704022', '-101.473911'],\n    '00AK': ['Lowell Field', '59.94919968', '-151.695999146'],\n    '00AL': ['Epps Airpark', '34.86479949951172', '-86.77030181884766'],\n    '00AR': ['Newport Hospital \\u0026 Clinic Heliport', '35.6087', '-91.254898'],\n    ...\n}"},{"filename":"iata-name-lat-long-3.text","language":"text","content":"IATA,name,lat,long\nUTK,Utirik Airport,11.222,169.852005\nOCA,Ocean Reef Club Airport,25.325399398804,-80.274803161621\nPQS,Pilot Station Airport,61.934601,-162.899994\nCSE,Crested Butte Airpark,38.851918,-106.928341\n..."},{"filename":"import-csv-4.py","language":"python","content":"import csv\nimport math\nimport argparse\n\ndef load_airports(filename):\n    # Define the dictionary\n    airport_dict = {}\n\n    # Open the file\n    with open(filename, 'r') as f:\n        # Create a CSV reader\n        reader = csv.DictReader(f)\n        # Iterate over the rows\n        for row in reader:\n            # Get the IATA code, latitude, and longitude\n            iata_code = row['IATA']\n            lat = float(row['lat'])\n            lon = float(row['long'])\n            # Only keep rows where the IATA code is not empty\n            if iata_code:\n                airport_dict[iata_code] = (lat, lon)\n\n    return airport_dict\n\ndef calculate_distance(lat1, lon1, lat2, lon2):\n    # Convert latitude and longitude from degrees to radians\n    lat1, lon1, lat2, lon2 = map(math.radians, [lat1, lon1, lat2, lon2])\n\n    # Haversine formula \n    dlon = lon2 - lon1 \n    dlat = lat2 - lat1 \n    a = math.sin(dlat/2)**2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon/2)**2\n    c = 2 * math.asin(math.sqrt(a)) \n\n    # Radius of earth in kilometers\n    r = 6371\n    return c * r\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Calculate the distance between two airports.\")\n    parser.add_argument('airport1', help=\"IATA code of the first airport\")\n    parser.add_argument('airport2', help=\"IATA code of the second airport\")\n\n    args = parser.parse_args()\n\n    airport_dict = load_airports('airports_corrected.csv')\n\n    if args.airport1 in airport_dict and args.airport2 in airport_dict:\n        lat1, lon1 = airport_dict[args.airport1]\n        lat2, lon2 = airport_dict[args.airport2]\n        distance = calculate_distance(lat1, lon1, lat2, lon2)\n        print(f\"The distance between {args.airport1} and {args.airport2} is {distance} kilometers.\")\n    else:\n        print(\"One or both IATA codes are not found in the dataset.\")\n\nif __name__ == \"__main__\":\n    main()"}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>

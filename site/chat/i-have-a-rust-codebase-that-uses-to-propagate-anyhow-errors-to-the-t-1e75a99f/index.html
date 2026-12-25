@@ -1,0 +1,362 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors — ChatGPT | Open Archive</title><meta name="description" content="I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors are often somewhat meaningless in the context of t"><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/i-have-a-rust-codebase-that-uses-to-propagate-anyhow-errors-to-the-t-1e75a99f/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors — ChatGPT | Open Archive"><meta property="og:description" content="I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors are often somewhat meaningless in the context of t"><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/i-have-a-rust-codebase-that-uses-to-propagate-anyhow-errors-to-the-t-1e75a99f/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors — ChatGPT | Open Archive"><meta name="twitter:description" content="I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors are often somewhat meaningless in the context of t"><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors","description":"I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors are often somewhat meaningless in the context of t","url":"https://ai-chats-archive.vercel.app/chat/i-have-a-rust-codebase-that-uses-to-propagate-anyhow-errors-to-the-t-1e75a99f/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, programming","dateModified":"February 15, 2024","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors</h1><p class="lead">I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors are often somewhat meaningless in the context of t</p><div class="thread-meta"><span>Quality 100/100</span><span>6 messages</span><span>5 code blocks</span><span>CC-BY-4.0</span></div><h2>Outputs</h2><section class="artifact"><h3>extern-crate-proc-macro-1.rust</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button></div><pre><code>extern crate proc_macro;
+
+   use proc_macro::TokenStream;
+   use quote::quote;
+   use syn::{parse_macro_input, ItemFn};
+
+   #[proc_macro_attribute]
+   pub fn add_context(_attr: TokenStream, item: TokenStream) -&gt; TokenStream {
+       let input_fn = parse_macro_input!(item as ItemFn);
+
+       let ItemFn {
+           attrs,
+           vis,
+           sig,
+           block,
+       } = input_fn;
+
+       let transformed_block = block.stmts.iter().map(|stmt| {
+           quote! {
+               {
+                   let res: Result&lt;_, anyhow::Error&gt; = (|| #stmt)();
+                   match res {
+                       Ok(val) =&gt; val,
+                       Err(e) =&gt; return Err(e.context(format!(&quot;{}:{}:{}&quot;, file!(), line!(), column!()))),
+                   }
+               }
+           }
+       });
+
+       let output = quote! {
+           #(#attrs)* #vis #sig {
+               #(#transformed_block)*
+           }
+       };
+
+       output.into()
+   }</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>use-error-context-macro-add--2.rust</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>use error_context_macro::add_context;
+
+   #[add_context]
+   fn my_function() -&gt; anyhow::Result&lt;()&gt; {
+       // Your code here, using `?` to propagate errors.
+       // The macro will automatically add context to the errors.
+   }</code></pre><div id="preview-1"></div></section><section class="artifact"><h3>extern-crate-proc-macro-3.rust</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="2">Download file</button></div><pre><code>extern crate proc_macro;
+
+use proc_macro::TokenStream;
+use quote::quote;
+use syn::{parse_macro_input, ItemFn, ReturnType, Stmt};
+
+#[proc_macro_attribute]
+pub fn add_context(_attr: TokenStream, item: TokenStream) -&gt; TokenStream {
+    let input_fn = parse_macro_input!(item as ItemFn);
+
+    let ItemFn {
+        attrs,
+        vis,
+        sig,
+        block,
+    } = input_fn;
+
+    let is_async = sig.asyncness.is_some();
+    let transformed_block = block.stmts.iter().map(|stmt| transform_stmt(stmt, is_async));
+
+    let output = quote! {
+        #(#attrs)* #vis #sig {
+            #(#transformed_block)*
+        }
+    };
+
+    output.into()
+}
+
+fn transform_stmt(stmt: &amp;Stmt, is_async: bool) -&gt; proc_macro2::TokenStream {
+    let transformed = if is_async {
+        quote! {
+            {
+                let res: Result&lt;_, anyhow::Error&gt; = async { #stmt }.await;
+                match res {
+                    Ok(val) =&gt; val,
+                    Err(e) =&gt; return Err(e.context(format!(&quot;{}:{}:{}&quot;, file!(), line!(), column!()))),
+                }
+            }
+        }
+    } else {
+        quote! {
+            {
+                let res: Result&lt;_, anyhow::Error&gt; = (|| #stmt)();
+                match res {
+                    Ok(val) =&gt; val,
+                    Err(e) =&gt; return Err(e.context(format!(&quot;{}:{}:{}&quot;, file!(), line!(), column!()))),
+                }
+            }
+        }
+    };
+
+    transformed.into()
+}</code></pre><div id="preview-2"></div></section><section class="artifact"><h3>5-autocontext-autocontext-4.txt</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="3">Download file</button></div><pre><code>5 | #[autocontext::autocontext]
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result&lt;(), Error&gt;`, found `()`
+6 | pub fn execute(mut user_args: Vec&lt;String&gt;, branch: &amp;str) -&gt; anyhow::Result&lt;()&gt; {
+  |                                                             ------------------ expected `Result&lt;(), anyhow::Error&gt;` because of return type
+  |
+  = note:   expected enum `Result&lt;(), anyhow::Error&gt;`
+          found unit type `()`
+  = note: this error originates in the attribute macro `autocontext::autocontext` (in Nightly builds, run with -Z macro-backtrace for more info)</code></pre><div id="preview-3"></div></section><section class="artifact"><h3>extern-crate-proc-macro-5.rust</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="4">Download file</button></div><pre><code>extern crate proc_macro;
+
+use proc_macro::TokenStream;
+use quote::quote;
+use syn::{parse_macro_input, ItemFn, ReturnType, Stmt};
+
+#[proc_macro_attribute]
+pub fn add_context(_attr: TokenStream, item: TokenStream) -&gt; TokenStream {
+    let input_fn = parse_macro_input!(item as ItemFn);
+
+    let ItemFn {
+        attrs,
+        vis,
+        sig,
+        block,
+    } = input_fn;
+
+    let is_async = sig.asyncness.is_some();
+    let transformed_block = block.stmts.iter().map(|stmt| transform_stmt(stmt, is_async));
+
+    let output = quote! {
+        #(#attrs)* #vis #sig {
+            #(#transformed_block)*
+        }
+    };
+
+    output.into()
+}
+
+fn transform_stmt(stmt: &amp;Stmt, is_async: bool) -&gt; proc_macro2::TokenStream {
+    let transformed = if is_async {
+        quote! {
+            {
+                let res: Result&lt;_, anyhow::Error&gt; = async { #stmt }.await;
+                res.map_err(|e| e.context(format!(&quot;{}:{}:{}&quot;, file!(), line!(), column!())))
+            }
+        }
+    } else {
+        quote! {
+            {
+                let res: Result&lt;_, anyhow::Error&gt; = (|| #stmt)();
+                res.map_err(|e| e.context(format!(&quot;{}:{}:{}&quot;, file!(), line!(), column!())))
+            }
+        }
+    };
+
+    transformed.into()
+}</code></pre><div id="preview-4"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">I have a Rust codebase that uses `?` to propagate anyhow errors to the top level. Unfortunately, these errors are often somewhat meaningless in the context of the entire codebase. E.g., opening a file fails. The problem is that there are many places in the codebase where we attempt to open files.
+
+I want to add context to errors.
+
+I know about anyhow&#39;s error contexts.
+
+Are there other options for adding context to anyhow errors? In particular, an ideal solution would look like me not having to add a `.context()` line to every single `?` error: that defeats the point! Instead, ideally I&#39;d like to make use of `line!()`-type macros so that when an error does occur, it is propagated with the original error message plus a file, line, character, etc, so it is easily traceable.
+
+Suggest how I can go about doing that. If it is not possible, suggest alternatives. Be creative. Don&#39;t tell me to consult forums or ask communities. Don&#39;t equivocate
+
+The procedural macro must work for both sync and async functions.</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To add context to anyhow errors in your Rust codebase, you can create a procedural macro that automatically adds file, line, and column information to the error before propagating it with `?`. This approach eliminates the need to manually add `.context()` to every error.
+
+Here&#39;s an example of how you might implement this:
+
+1. **Define the Procedural Macro:**
+
+   Create a new library crate for the procedural macro, let&#39;s call it `error_context_macro`.
+
+   In `error_context_macro/src/lib.rs`:
+
+   ```rust
+   extern crate proc_macro;
+
+   use proc_macro::TokenStream;
+   use quote::quote;
+   use syn::{parse_macro_input, ItemFn};
+
+   #[proc_macro_attribute]
+   pub fn add_context(_attr: TokenStream, item: TokenStream) -&gt; TokenStream {
+       let input_fn = parse_macro_input!(item as ItemFn);
+
+       let ItemFn {
+           attrs,
+           vis,
+           sig,
+           block,
+       } = input_fn;
+
+       let transformed_block = block.stmts.iter().map(|stmt| {
+           quote! {
+               {
+                   let res: Result&lt;_, anyhow::Error&gt; = (|| #stmt)();
+                   match res {
+                       Ok(val) =&gt; val,
+                       Err(e) =&gt; return Err(e.context(format!(&quot;{}:{}:{}&quot;, file!(), line!(), column!()))),
+                   }
+               }
+           }
+       });
+
+       let output = quote! {
+           #(#attrs)* #vis #sig {
+               #(#transformed_block)*
+           }
+       };
+
+       output.into()
+   }
+```
+
+2. **Use the Macro in Your Codebase:**
+
+   In your main codebase, add a dependency to the `error_context_macro` crate in your `Cargo.toml`.
+
+   Then, use the `#[add_context]` attribute macro on functions where you want to automatically add context to errors:
+
+   ```rust
+   use error_context_macro::add_context;
+
+   #[add_context]
+   fn my_function() -&gt; anyhow::Result&lt;()&gt; {
+       // Your code here, using `?` to propagate errors.
+       // The macro will automatically add context to the errors.
+   }
+```
+
+   For async functions, you can modify the macro to support them by checking if the function is async and applying the transformation accordingly.
+
+3. **Handling Async Functions:**
+
+   To support async functions, you can modify the macro to check if the function signature contains `async` and then apply the transformation accordingly. You might need to use a different approach for error handling in async blocks, such as using `.map_err()` to add context to the errors.
+
+This solution allows you to automatically add context to errors in your Rust codebase without manually adding `.context()` to every `?`. However, keep in mind that procedural macros can be complex, and this example is a simplified version. You may need to adjust it to fit your specific needs and handle edge cases.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Show the procedural macro, handling async functions.</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To handle async functions with the procedural macro, you can modify the macro to check if the function signature contains `async` and then apply the transformation accordingly. Here&#39;s an updated version of the macro that supports both sync and async functions:
+
+```rust
+extern crate proc_macro;
+
+use proc_macro::TokenStream;
+use quote::quote;
+use syn::{parse_macro_input, ItemFn, ReturnType, Stmt};
+
+#[proc_macro_attribute]
+pub fn add_context(_attr: TokenStream, item: TokenStream) -&gt; TokenStream {
+    let input_fn = parse_macro_input!(item as ItemFn);
+
+    let ItemFn {
+        attrs,
+        vis,
+        sig,
+        block,
+    } = input_fn;
+
+    let is_async = sig.asyncness.is_some();
+    let transformed_block = block.stmts.iter().map(|stmt| transform_stmt(stmt, is_async));
+
+    let output = quote! {
+        #(#attrs)* #vis #sig {
+            #(#transformed_block)*
+        }
+    };
+
+    output.into()
+}
+
+fn transform_stmt(stmt: &amp;Stmt, is_async: bool) -&gt; proc_macro2::TokenStream {
+    let transformed = if is_async {
+        quote! {
+            {
+                let res: Result&lt;_, anyhow::Error&gt; = async { #stmt }.await;
+                match res {
+                    Ok(val) =&gt; val,
+                    Err(e) =&gt; return Err(e.context(format!(&quot;{}:{}:{}&quot;, file!(), line!(), column!()))),
+                }
+            }
+        }
+    } else {
+        quote! {
+            {
+                let res: Result&lt;_, anyhow::Error&gt; = (|| #stmt)();
+                match res {
+                    Ok(val) =&gt; val,
+                    Err(e) =&gt; return Err(e.context(format!(&quot;{}:{}:{}&quot;, file!(), line!(), column!()))),
+                }
+            }
+        }
+    };
+
+    transformed.into()
+}
+```
+
+In this updated macro, we check if the function is async using `sig.asyncness.is_some()` and pass this information to the `transform_stmt` function. Inside `transform_stmt`, we use different transformations for async and sync functions. For async functions, we wrap the statement in an async block and use `.await` to handle the result.
+
+This approach should work for both sync and async functions, adding context to errors without requiring manual `.context()` calls for each `?` operator.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">I get the following errors:
+
+```
+5 | #[autocontext::autocontext]
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result&lt;(), Error&gt;`, found `()`
+6 | pub fn execute(mut user_args: Vec&lt;String&gt;, branch: &amp;str) -&gt; anyhow::Result&lt;()&gt; {
+  |                                                             ------------------ expected `Result&lt;(), anyhow::Error&gt;` because of return type
+  |
+  = note:   expected enum `Result&lt;(), anyhow::Error&gt;`
+          found unit type `()`
+  = note: this error originates in the attribute macro `autocontext::autocontext` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+```</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">The errors you&#39;re encountering seem to be related to the return type of the function and how the procedural macro is handling it. To address this issue, you can modify the procedural macro to ensure that it properly handles the return type of the function, especially when it&#39;s a `Result` type.
+
+Here&#39;s an updated version of the procedural macro that should handle both synchronous and asynchronous functions correctly:
+
+```rust
+extern crate proc_macro;
+
+use proc_macro::TokenStream;
+use quote::quote;
+use syn::{parse_macro_input, ItemFn, ReturnType, Stmt};
+
+#[proc_macro_attribute]
+pub fn add_context(_attr: TokenStream, item: TokenStream) -&gt; TokenStream {
+    let input_fn = parse_macro_input!(item as ItemFn);
+
+    let ItemFn {
+        attrs,
+        vis,
+        sig,
+        block,
+    } = input_fn;
+
+    let is_async = sig.asyncness.is_some();
+    let transformed_block = block.stmts.iter().map(|stmt| transform_stmt(stmt, is_async));
+
+    let output = quote! {
+        #(#attrs)* #vis #sig {
+            #(#transformed_block)*
+        }
+    };
+
+    output.into()
+}
+
+fn transform_stmt(stmt: &amp;Stmt, is_async: bool) -&gt; proc_macro2::TokenStream {
+    let transformed = if is_async {
+        quote! {
+            {
+                let res: Result&lt;_, anyhow::Error&gt; = async { #stmt }.await;
+                res.map_err(|e| e.context(format!(&quot;{}:{}:{}&quot;, file!(), line!(), column!())))
+            }
+        }
+    } else {
+        quote! {
+            {
+                let res: Result&lt;_, anyhow::Error&gt; = (|| #stmt)();
+                res.map_err(|e| e.context(format!(&quot;{}:{}:{}&quot;, file!(), line!(), column!())))
+            }
+        }
+    };
+
+    transformed.into()
+}
+```
+
+In this updated version, the macro transforms each statement in the function body to wrap it in a closure (for synchronous functions) or an async block (for asynchronous functions). It then uses `map_err` to add context to the error, including the file, line, and column information, before returning the result.
+
+This approach should handle both synchronous and asynchronous functions correctly and provide more meaningful error messages with context when an error occurs.</div></article><p class="thread-meta">Source: <a href="https://zenodo.org/records/16392320">NAIST-SE/DevGPT v10</a> · <a href="https://chat.openai.com/share/355ca365-1fab-4436-873b-ae41a0293a85">Original shared conversation</a> · NAIST-SE/DevGPT v10</p><script type="application/json" id="artifact-data">[{"filename":"extern-crate-proc-macro-1.rust","language":"rust","content":"extern crate proc_macro;\n\n   use proc_macro::TokenStream;\n   use quote::quote;\n   use syn::{parse_macro_input, ItemFn};\n\n   #[proc_macro_attribute]\n   pub fn add_context(_attr: TokenStream, item: TokenStream) -\\u003e TokenStream {\n       let input_fn = parse_macro_input!(item as ItemFn);\n\n       let ItemFn {\n           attrs,\n           vis,\n           sig,\n           block,\n       } = input_fn;\n\n       let transformed_block = block.stmts.iter().map(|stmt| {\n           quote! {\n               {\n                   let res: Result\\u003c_, anyhow::Error\\u003e = (|| #stmt)();\n                   match res {\n                       Ok(val) =\\u003e val,\n                       Err(e) =\\u003e return Err(e.context(format!(\"{}:{}:{}\", file!(), line!(), column!()))),\n                   }\n               }\n           }\n       });\n\n       let output = quote! {\n           #(#attrs)* #vis #sig {\n               #(#transformed_block)*\n           }\n       };\n\n       output.into()\n   }"},{"filename":"use-error-context-macro-add--2.rust","language":"rust","content":"use error_context_macro::add_context;\n\n   #[add_context]\n   fn my_function() -\\u003e anyhow::Result\\u003c()\\u003e {\n       // Your code here, using `?` to propagate errors.\n       // The macro will automatically add context to the errors.\n   }"},{"filename":"extern-crate-proc-macro-3.rust","language":"rust","content":"extern crate proc_macro;\n\nuse proc_macro::TokenStream;\nuse quote::quote;\nuse syn::{parse_macro_input, ItemFn, ReturnType, Stmt};\n\n#[proc_macro_attribute]\npub fn add_context(_attr: TokenStream, item: TokenStream) -\\u003e TokenStream {\n    let input_fn = parse_macro_input!(item as ItemFn);\n\n    let ItemFn {\n        attrs,\n        vis,\n        sig,\n        block,\n    } = input_fn;\n\n    let is_async = sig.asyncness.is_some();\n    let transformed_block = block.stmts.iter().map(|stmt| transform_stmt(stmt, is_async));\n\n    let output = quote! {\n        #(#attrs)* #vis #sig {\n            #(#transformed_block)*\n        }\n    };\n\n    output.into()\n}\n\nfn transform_stmt(stmt: \\u0026Stmt, is_async: bool) -\\u003e proc_macro2::TokenStream {\n    let transformed = if is_async {\n        quote! {\n            {\n                let res: Result\\u003c_, anyhow::Error\\u003e = async { #stmt }.await;\n                match res {\n                    Ok(val) =\\u003e val,\n                    Err(e) =\\u003e return Err(e.context(format!(\"{}:{}:{}\", file!(), line!(), column!()))),\n                }\n            }\n        }\n    } else {\n        quote! {\n            {\n                let res: Result\\u003c_, anyhow::Error\\u003e = (|| #stmt)();\n                match res {\n                    Ok(val) =\\u003e val,\n                    Err(e) =\\u003e return Err(e.context(format!(\"{}:{}:{}\", file!(), line!(), column!()))),\n                }\n            }\n        }\n    };\n\n    transformed.into()\n}"},{"filename":"5-autocontext-autocontext-4.txt","language":"txt","content":"5 | #[autocontext::autocontext]\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result\\u003c(), Error\\u003e`, found `()`\n6 | pub fn execute(mut user_args: Vec\\u003cString\\u003e, branch: \\u0026str) -\\u003e anyhow::Result\\u003c()\\u003e {\n  |                                                             ------------------ expected `Result\\u003c(), anyhow::Error\\u003e` because of return type\n  |\n  = note:   expected enum `Result\\u003c(), anyhow::Error\\u003e`\n          found unit type `()`\n  = note: this error originates in the attribute macro `autocontext::autocontext` (in Nightly builds, run with -Z macro-backtrace for more info)"},{"filename":"extern-crate-proc-macro-5.rust","language":"rust","content":"extern crate proc_macro;\n\nuse proc_macro::TokenStream;\nuse quote::quote;\nuse syn::{parse_macro_input, ItemFn, ReturnType, Stmt};\n\n#[proc_macro_attribute]\npub fn add_context(_attr: TokenStream, item: TokenStream) -\\u003e TokenStream {\n    let input_fn = parse_macro_input!(item as ItemFn);\n\n    let ItemFn {\n        attrs,\n        vis,\n        sig,\n        block,\n    } = input_fn;\n\n    let is_async = sig.asyncness.is_some();\n    let transformed_block = block.stmts.iter().map(|stmt| transform_stmt(stmt, is_async));\n\n    let output = quote! {\n        #(#attrs)* #vis #sig {\n            #(#transformed_block)*\n        }\n    };\n\n    output.into()\n}\n\nfn transform_stmt(stmt: \\u0026Stmt, is_async: bool) -\\u003e proc_macro2::TokenStream {\n    let transformed = if is_async {\n        quote! {\n            {\n                let res: Result\\u003c_, anyhow::Error\\u003e = async { #stmt }.await;\n                res.map_err(|e| e.context(format!(\"{}:{}:{}\", file!(), line!(), column!())))\n            }\n        }\n    } else {\n        quote! {\n            {\n                let res: Result\\u003c_, anyhow::Error\\u003e = (|| #stmt)();\n                res.map_err(|e| e.context(format!(\"{}:{}:{}\", file!(), line!(), column!())))\n            }\n        }\n    };\n\n    transformed.into()\n}"}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>

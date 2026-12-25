@@ -1,0 +1,548 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Given this data structure: links = [ (1, &quot;one&quot;), (1, &quot;two&quot;), (2, &quot;three&quot;), (2, &quot;four&quot;), (2, &quot;five&quot;), (1, &quot;six&quot; — ChatGPT | Open Archive</title><meta name="description" content="Given this data structure: links = [ (1, &quot;one&quot;), (1, &quot;two&quot;), (2, &quot;three&quot;), (2, &quot;four&quot;), (2, &quot;five&quot;), (1, &quot;six&quot;), (2, &quot;seven&quot;), (3, &quot;eight&quot;), (3, &quot;nine&quot;), (2, &quot;t"><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/given-this-data-structure-links-1-one-1-two-2-three-2-four-2-five-1-80cc0174/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="Given this data structure: links = [ (1, &quot;one&quot;), (1, &quot;two&quot;), (2, &quot;three&quot;), (2, &quot;four&quot;), (2, &quot;five&quot;), (1, &quot;six&quot; — ChatGPT | Open Archive"><meta property="og:description" content="Given this data structure: links = [ (1, &quot;one&quot;), (1, &quot;two&quot;), (2, &quot;three&quot;), (2, &quot;four&quot;), (2, &quot;five&quot;), (1, &quot;six&quot;), (2, &quot;seven&quot;), (3, &quot;eight&quot;), (3, &quot;nine&quot;), (2, &quot;t"><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/given-this-data-structure-links-1-one-1-two-2-three-2-four-2-five-1-80cc0174/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Given this data structure: links = [ (1, &quot;one&quot;), (1, &quot;two&quot;), (2, &quot;three&quot;), (2, &quot;four&quot;), (2, &quot;five&quot;), (1, &quot;six&quot; — ChatGPT | Open Archive"><meta name="twitter:description" content="Given this data structure: links = [ (1, &quot;one&quot;), (1, &quot;two&quot;), (2, &quot;three&quot;), (2, &quot;four&quot;), (2, &quot;five&quot;), (1, &quot;six&quot;), (2, &quot;seven&quot;), (3, &quot;eight&quot;), (3, &quot;nine&quot;), (2, &quot;t"><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Given this data structure: links = [ (1, \"one\"), (1, \"two\"), (2, \"three\"), (2, \"four\"), (2, \"five\"), (1, \"six\"","description":"Given this data structure: links = [ (1, \"one\"), (1, \"two\"), (2, \"three\"), (2, \"four\"), (2, \"five\"), (1, \"six\"), (2, \"seven\"), (3, \"eight\"), (3, \"nine\"), (2, \"t","url":"https://ai-chats-archive.vercel.app/chat/given-this-data-structure-links-1-one-1-two-2-three-2-four-2-five-1-80cc0174/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, design-frontend, programming","dateModified":"July 2, 2023","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>Given this data structure: links = [ (1, &quot;one&quot;), (1, &quot;two&quot;), (2, &quot;three&quot;), (2, &quot;four&quot;), (2, &quot;five&quot;), (1, &quot;six&quot;</h1><p class="lead">Given this data structure: links = [ (1, &quot;one&quot;), (1, &quot;two&quot;), (2, &quot;three&quot;), (2, &quot;four&quot;), (2, &quot;five&quot;), (1, &quot;six&quot;), (2, &quot;seven&quot;), (3, &quot;eight&quot;), (3, &quot;nine&quot;), (2, &quot;t</p><div class="thread-meta"><span>Quality 100/100</span><span>6 messages</span><span>7 code blocks</span><span>CC-BY-4.0</span></div><h2>Outputs</h2><section class="artifact"><h3>ul-1.html</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button> <button class="glass-btn" type="button" data-preview="0">Safe preview</button></div><pre><code>&lt;ul&gt;
+    &lt;li&gt;1: One&lt;/li&gt;
+    &lt;li&gt;1: Two
+        &lt;ul&gt;
+            &lt;li&gt;2: Three&lt;/li&gt;
+            &lt;li&gt;2: Four&lt;/li&gt;
+            &lt;li&gt;2: Five&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;1: Six
+        &lt;ul&gt;
+            &lt;li&gt;2: Seven
+                &lt;ul&gt;
+                    &lt;li&gt;3: Eight&lt;/li&gt;
+                    &lt;li&gt;3: Nine&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;2: Ten&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>artifact-2-2.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>[
+    (1, &#39;one&#39;, []),
+    (1, &#39;two&#39;, [
+        (2, &#39;three&#39;, []),
+        (2, &#39;four&#39;, []),
+        (2, &#39;five&#39;, [])
+    ]),
+    (1, &#39;six&#39;, [
+        (2, &#39;seven&#39;, [
+            (3, &#39;eight&#39;, []),
+            (3, &#39;nine&#39;, [])
+        ]),
+        (2, &#39;ten&#39;, [])
+    ])
+]</code></pre><div id="preview-1"></div></section><section class="artifact"><h3>ul-3.html</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="2">Download file</button> <button class="glass-btn" type="button" data-preview="2">Safe preview</button></div><pre><code>&lt;ul&gt;
+    &lt;li&gt;1: One&lt;/li&gt;
+    &lt;li&gt;1: Two
+        &lt;ul&gt;
+            &lt;li&gt;2: Three&lt;/li&gt;
+            &lt;li&gt;2: Four&lt;/li&gt;
+            &lt;li&gt;2: Five&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;1: Six
+        &lt;ul&gt;
+            &lt;li&gt;2: Seven
+                &lt;ul&gt;
+                    &lt;li&gt;3: Eight&lt;/li&gt;
+                    &lt;li&gt;3: Nine&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;2: Ten&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre><div id="preview-2"></div></section><section class="artifact"><h3>ul-4.html</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="3">Download file</button> <button class="glass-btn" type="button" data-preview="3">Safe preview</button></div><pre><code>&lt;ul&gt;
+    &lt;li&gt;1: One&lt;/li&gt;
+    &lt;li&gt;1: Two
+        &lt;ul&gt;
+            &lt;li&gt;2: Three&lt;/li&gt;
+            &lt;li&gt;2: Four&lt;/li&gt;
+            &lt;li&gt;2: Five&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;1: Six
+        &lt;ul&gt;
+            &lt;li&gt;2: Seven
+                &lt;ul&gt;
+                    &lt;li&gt;3: Eight&lt;/li&gt;
+                    &lt;li&gt;3: Nine&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;2: Ten&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre><div id="preview-3"></div></section><section class="artifact"><h3>def-build-tree-links-5.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="4">Download file</button></div><pre><code>def build_tree(links):
+    nodes = {1: []}
+    for depth, name, link in links:
+        node = (depth, name, link, [])
+        nodes[depth-1].append(node)
+        nodes[depth] = node[3]
+    return nodes[1]</code></pre><div id="preview-4"></div></section><section class="artifact"><h3>ul-6.html</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="5">Download file</button> <button class="glass-btn" type="button" data-preview="5">Safe preview</button></div><pre><code>&lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#what-youll-need&quot;&gt;What you&#39;ll need&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#python3-and-pip&quot;&gt;python3 and pip&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#optional-github-codespaces&quot;&gt;Optional: GitHub Codespaces&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#sqlite-utils&quot;&gt;sqlite-utils&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#using-the-command-line-tools-to-clean-data&quot;&gt;Using the command-line tools to clean data&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#using-sqlite-utils-as-a-python-library-to-import-all-the-peps&quot;&gt;Using sqlite-utils as a Python library, to import all the PEPs&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#enabling-full-text-search&quot;&gt;Enabling full-text search&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#publishing-a-database-to-vercel&quot;&gt;Publishing a database to Vercel&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#other-publishing-options&quot;&gt;Other publishing options&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#datasette-lite&quot;&gt;Datasette Lite&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#loading-sqlite-csv-and-json-data&quot;&gt;Loading SQLite, CSV and JSON data&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#installing-plugins&quot;&gt;Installing plugins&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#further-reading&quot;&gt;Further reading&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#advanced-sql&quot;&gt;Advanced SQL&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#aggregations&quot;&gt;Aggregations&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#subqueries&quot;&gt;Subqueries&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#ctes&quot;&gt;CTEs&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#json&quot;&gt;JSON&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#window-functions&quot;&gt;Window functions&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#baked-data&quot;&gt;Baked Data&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#niche-museums-and-tils&quot;&gt;Niche Museums and TILs&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#generating-a-newsletter-with-an-observable-notebook&quot;&gt;Generating a newsletter with an Observable notebook&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#more-demos-and-further-reading&quot;&gt;More demos and further reading&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#fun-demos&quot;&gt;Fun demos&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#spatialite&quot;&gt;SpatiaLite&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre><div id="preview-5"></div></section><section class="artifact"><h3>ul-7.html</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="6">Download file</button> <button class="glass-btn" type="button" data-preview="6">Safe preview</button></div><pre><code>&lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#what-youll-need&quot;&gt;What you&#39;ll need&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#python3-and-pip&quot;&gt;python3 and pip&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#optional-github-codespaces&quot;&gt;Optional: GitHub Codespaces&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#sqlite-utils&quot;&gt;sqlite-utils&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#using-the-command-line-tools-to-clean-data&quot;&gt;Using the command-line tools to clean data&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#using-sqlite-utils-as-a-python-library-to-import-all-the-peps&quot;&gt;Using sqlite-utils as a Python library, to import all the PEPs&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#enabling-full-text-search&quot;&gt;Enabling full-text search&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#publishing-a-database-to-vercel&quot;&gt;Publishing a database to Vercel&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#other-publishing-options&quot;&gt;Other publishing options&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#datasette-lite&quot;&gt;Datasette Lite&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#loading-sqlite-csv-and-json-data&quot;&gt;Loading SQLite, CSV and JSON data&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#installing-plugins&quot;&gt;Installing plugins&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#further-reading&quot;&gt;Further reading&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#advanced-sql&quot;&gt;Advanced SQL&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#aggregations&quot;&gt;Aggregations&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#subqueries&quot;&gt;Subqueries&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#ctes&quot;&gt;CTEs&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#json&quot;&gt;JSON&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#window-functions&quot;&gt;Window functions&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#baked-data&quot;&gt;Baked Data&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#niche-museums-and-tils&quot;&gt;Niche Museums and TILs&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#generating-a-newsletter-with-an-observable-notebook&quot;&gt;Generating a newsletter with an Observable notebook&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#more-demos-and-further-reading&quot;&gt;More demos and further reading&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#fun-demos&quot;&gt;Fun demos&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#spatialite&quot;&gt;SpatiaLite&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre><div id="preview-6"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">Given this data structure:
+
+links = [
+    (1, &quot;one&quot;),
+    (1, &quot;two&quot;),
+    (2, &quot;three&quot;),
+    (2, &quot;four&quot;),
+    (2, &quot;five&quot;),
+    (1, &quot;six&quot;),
+    (2, &quot;seven&quot;),
+    (3, &quot;eight&quot;),
+    (3, &quot;nine&quot;),
+    (2, &quot;ten&quot;),
+]
+
+Write a function that turns them into a tree structure like this:
+
+root = [
+    (1, &quot;one&quot;, []),
+    (1, &quot;two&quot;, [
+        (2, &quot;three&quot;, []),
+        (2, &quot;four&quot;, []),
+        (2, &quot;five&quot;, []),
+    ]),
+    (1, &quot;six&quot;, [
+        (2, &quot;seven&quot;, [
+            (3, &quot;eight&quot;, []),
+            (3, &quot;nine&quot;, []),
+        ]),
+        (2, &quot;ten&quot;, []),
+    ]),
+]
+
+Show me that running.</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">The provided data structure seems to define a tree using a tuple of (depth, name, children), where children is a list of similar tuples. To build the tree, we will use a recursive function that checks each element of the input list and assigns it to the correct depth level. We will also need to handle the case where an element has children by calling the function recursively.
+
+Here&#39;s the function that performs this task:
+
+[CODE_BLOCK_0]
+
+Let&#39;s apply this function to your data and see the result.
+It seems like the function is not creating the desired tree structure. The issue arises because the function doesn&#39;t correctly handle the case where a node at a given depth is followed by a node at the same depth. It&#39;s placing the node as a child of the previous node at the same depth, instead of putting it as a sibling. 
+
+Let&#39;s revise the function to handle this case properly. We&#39;ll also keep track of the current depth to correctly identify siblings and children nodes. Here is the corrected function:
+
+```html
+&lt;ul&gt;
+    &lt;li&gt;1: One&lt;/li&gt;
+    &lt;li&gt;1: Two
+        &lt;ul&gt;
+            &lt;li&gt;2: Three&lt;/li&gt;
+            &lt;li&gt;2: Four&lt;/li&gt;
+            &lt;li&gt;2: Five&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;1: Six
+        &lt;ul&gt;
+            &lt;li&gt;2: Seven
+                &lt;ul&gt;
+                    &lt;li&gt;3: Eight&lt;/li&gt;
+                    &lt;li&gt;3: Nine&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;2: Ten&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+```
+
+Let&#39;s test this revised function with the given links data.
+I apologize for the confusion; my previous implementation was incorrect. The issue lies in the interpretation of the depth in the links. The depth should be considered as the indentation level in the tree, not as a direct hierarchy. 
+
+Let&#39;s revise the function to correctly handle this case. We&#39;ll need to maintain a stack of the current nodes at each depth level, and add each link as a child to the node at the previous depth level. Here&#39;s the corrected function:
+
+[CODE_BLOCK_2]
+
+Let&#39;s test this revised function with the given links data.
+The revised function now correctly creates the desired tree structure. Here&#39;s the output:
+
+```python
+[
+    (1, &#39;one&#39;, []),
+    (1, &#39;two&#39;, [
+        (2, &#39;three&#39;, []),
+        (2, &#39;four&#39;, []),
+        (2, &#39;five&#39;, [])
+    ]),
+    (1, &#39;six&#39;, [
+        (2, &#39;seven&#39;, [
+            (3, &#39;eight&#39;, []),
+            (3, &#39;nine&#39;, [])
+        ]),
+        (2, &#39;ten&#39;, [])
+    ])
+]
+```
+
+This matches the example output structure you provided, and correctly represents the tree hierarchy implied by the &#39;links&#39; list and the depth values. Each tuple in the output list represents a node in the tree, with the first element being the depth, the second being the name, and the third being a list of child nodes.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Now write another function to turn that tree into HTML that looks like this (incomplete):
+
+&lt;ul&gt;
+    &lt;li&gt;1: One&lt;/li&gt;
+    &lt;li&gt;1: Two
+        &lt;ul&gt;
+            &lt;li&gt;2: Three&lt;/li&gt;
+            &lt;li&gt;2: Four&lt;/li&gt;
+            &lt;li&gt;2: Five&lt;/li&gt;
+        &lt;/ul&gt;</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">The provided data structure seems to define a tree using a tuple of (depth, name, children), where children is a list of similar tuples. To build the tree, we will use a recursive function that checks each element of the input list and assigns it to the correct depth level. We will also need to handle the case where an element has children by calling the function recursively.
+
+Here&#39;s the function that performs this task:
+
+[CODE_BLOCK_0]
+
+Let&#39;s apply this function to your data and see the result.
+It seems like the function is not creating the desired tree structure. The issue arises because the function doesn&#39;t correctly handle the case where a node at a given depth is followed by a node at the same depth. It&#39;s placing the node as a child of the previous node at the same depth, instead of putting it as a sibling. 
+
+Let&#39;s revise the function to handle this case properly. We&#39;ll also keep track of the current depth to correctly identify siblings and children nodes. Here is the corrected function:
+
+```html
+&lt;ul&gt;
+    &lt;li&gt;1: One&lt;/li&gt;
+    &lt;li&gt;1: Two
+        &lt;ul&gt;
+            &lt;li&gt;2: Three&lt;/li&gt;
+            &lt;li&gt;2: Four&lt;/li&gt;
+            &lt;li&gt;2: Five&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;1: Six
+        &lt;ul&gt;
+            &lt;li&gt;2: Seven
+                &lt;ul&gt;
+                    &lt;li&gt;3: Eight&lt;/li&gt;
+                    &lt;li&gt;3: Nine&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;2: Ten&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+```
+
+Let&#39;s test this revised function with the given links data.
+I apologize for the confusion; my previous implementation was incorrect. The issue lies in the interpretation of the depth in the links. The depth should be considered as the indentation level in the tree, not as a direct hierarchy. 
+
+Let&#39;s revise the function to correctly handle this case. We&#39;ll need to maintain a stack of the current nodes at each depth level, and add each link as a child to the node at the previous depth level. Here&#39;s the corrected function:
+
+[CODE_BLOCK_2]
+
+Let&#39;s test this revised function with the given links data.
+The revised function now correctly creates the desired tree structure. Here&#39;s the output:
+
+[CODE_BLOCK_3]
+
+This matches the example output structure you provided, and correctly represents the tree hierarchy implied by the &#39;links&#39; list and the depth values. Each tuple in the output list represents a node in the tree, with the first element being the depth, the second being the name, and the third being a list of child nodes.
+The function has correctly converted the tree into HTML. Here&#39;s the output:
+
+```html
+&lt;ul&gt;
+    &lt;li&gt;1: One&lt;/li&gt;
+    &lt;li&gt;1: Two
+        &lt;ul&gt;
+            &lt;li&gt;2: Three&lt;/li&gt;
+            &lt;li&gt;2: Four&lt;/li&gt;
+            &lt;li&gt;2: Five&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;1: Six
+        &lt;ul&gt;
+            &lt;li&gt;2: Seven
+                &lt;ul&gt;
+                    &lt;li&gt;3: Eight&lt;/li&gt;
+                    &lt;li&gt;3: Nine&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;2: Ten&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+```
+
+This HTML represents the tree structure, with each `&lt;li&gt;` element containing the depth and name of a node and a nested `&lt;ul&gt;` element for its children.\n\n```python
+def build_tree(links):
+    nodes = {1: []}
+    for depth, name, link in links:
+        node = (depth, name, link, [])
+        nodes[depth-1].append(node)
+        nodes[depth] = node[3]
+    return nodes[1]
+```</div></article><article class="message"><div class="message-role">user</div><div class="message-content">Now the data looks like this:
+
+[(2, &quot;What you&#39;ll need&quot;, &#39;what-youll-need&#39;),
+ (3, &#39;python3 and pip&#39;, &#39;python3-and-pip&#39;),
+ (3, &#39;Optional: GitHub Codespaces&#39;, &#39;optional-github-codespaces&#39;),
+ (2, &#39;sqlite-utils&#39;, &#39;sqlite-utils&#39;),
+ (3,
+  &#39;Using the command-line tools to clean data&#39;,
+  &#39;using-the-command-line-tools-to-clean-data&#39;),
+ (3,
+  &#39;Using sqlite-utils as a Python library, to import all the PEPs&#39;,
+  &#39;using-sqlite-utils-as-a-python-library-to-import-all-the-peps&#39;),
+ (2, &#39;Enabling full-text search&#39;, &#39;enabling-full-text-search&#39;),
+ (2, &#39;Publishing a database to Vercel&#39;, &#39;publishing-a-database-to-vercel&#39;),
+ (3, &#39;Other publishing options&#39;, &#39;other-publishing-options&#39;),
+ (2, &#39;Datasette Lite&#39;, &#39;datasette-lite&#39;),
+ (3, &#39;Loading SQLite, CSV and JSON data&#39;, &#39;loading-sqlite-csv-and-json-data&#39;),
+ (3, &#39;Installing plugins&#39;, &#39;installing-plugins&#39;),
+ (3, &#39;Further reading&#39;, &#39;further-reading&#39;),
+ (2, &#39;Advanced SQL&#39;, &#39;advanced-sql&#39;),
+ (3, &#39;Aggregations&#39;, &#39;aggregations&#39;),
+ (3, &#39;Subqueries&#39;, &#39;subqueries&#39;),
+ (3, &#39;CTEs&#39;, &#39;ctes&#39;),
+ (2, &#39;JSON&#39;, &#39;json&#39;),
+ (3, &#39;Window functions&#39;, &#39;window-functions&#39;),
+ (2, &#39;Baked Data&#39;, &#39;baked-data&#39;),
+ (3, &#39;Niche Museums and TILs&#39;, &#39;niche-museums-and-tils&#39;),
+ (3,
+  &#39;Generating a newsletter with an Observable notebook&#39;,
+  &#39;generating-a-newsletter-with-an-observable-notebook&#39;),
+ (2, &#39;More demos and further reading&#39;, &#39;more-demos-and-further-reading&#39;),
+ (3, &#39;Fun demos&#39;, &#39;fun-demos&#39;),
+ (3, &#39;SpatiaLite&#39;, &#39;spatialite&#39;)]
+
+Rewrite the two functions to handle that, and so that the output HTML has links like these for each line:
+
+&lt;a href=&quot;#fun-demos&quot;&gt;Fun demos&lt;/a&gt;</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">The provided data structure seems to define a tree using a tuple of (depth, name, children), where children is a list of similar tuples. To build the tree, we will use a recursive function that checks each element of the input list and assigns it to the correct depth level. We will also need to handle the case where an element has children by calling the function recursively.
+
+Here&#39;s the function that performs this task:
+
+[CODE_BLOCK_0]
+
+Let&#39;s apply this function to your data and see the result.
+It seems like the function is not creating the desired tree structure. The issue arises because the function doesn&#39;t correctly handle the case where a node at a given depth is followed by a node at the same depth. It&#39;s placing the node as a child of the previous node at the same depth, instead of putting it as a sibling. 
+
+Let&#39;s revise the function to handle this case properly. We&#39;ll also keep track of the current depth to correctly identify siblings and children nodes. Here is the corrected function:
+
+[CODE_BLOCK_1]
+
+Let&#39;s test this revised function with the given links data.
+I apologize for the confusion; my previous implementation was incorrect. The issue lies in the interpretation of the depth in the links. The depth should be considered as the indentation level in the tree, not as a direct hierarchy. 
+
+Let&#39;s revise the function to correctly handle this case. We&#39;ll need to maintain a stack of the current nodes at each depth level, and add each link as a child to the node at the previous depth level. Here&#39;s the corrected function:
+
+```html
+&lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#what-youll-need&quot;&gt;What you&#39;ll need&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#python3-and-pip&quot;&gt;python3 and pip&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#optional-github-codespaces&quot;&gt;Optional: GitHub Codespaces&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#sqlite-utils&quot;&gt;sqlite-utils&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#using-the-command-line-tools-to-clean-data&quot;&gt;Using the command-line tools to clean data&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#using-sqlite-utils-as-a-python-library-to-import-all-the-peps&quot;&gt;Using sqlite-utils as a Python library, to import all the PEPs&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#enabling-full-text-search&quot;&gt;Enabling full-text search&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#publishing-a-database-to-vercel&quot;&gt;Publishing a database to Vercel&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#other-publishing-options&quot;&gt;Other publishing options&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#datasette-lite&quot;&gt;Datasette Lite&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#loading-sqlite-csv-and-json-data&quot;&gt;Loading SQLite, CSV and JSON data&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#installing-plugins&quot;&gt;Installing plugins&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#further-reading&quot;&gt;Further reading&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#advanced-sql&quot;&gt;Advanced SQL&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#aggregations&quot;&gt;Aggregations&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#subqueries&quot;&gt;Subqueries&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#ctes&quot;&gt;CTEs&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#json&quot;&gt;JSON&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#window-functions&quot;&gt;Window functions&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#baked-data&quot;&gt;Baked Data&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#niche-museums-and-tils&quot;&gt;Niche Museums and TILs&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#generating-a-newsletter-with-an-observable-notebook&quot;&gt;Generating a newsletter with an Observable notebook&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#more-demos-and-further-reading&quot;&gt;More demos and further reading&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#fun-demos&quot;&gt;Fun demos&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#spatialite&quot;&gt;SpatiaLite&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+```
+
+Let&#39;s test this revised function with the given links data.
+The revised function now correctly creates the desired tree structure. Here&#39;s the output:
+
+[CODE_BLOCK_3]
+
+This matches the example output structure you provided, and correctly represents the tree hierarchy implied by the &#39;links&#39; list and the depth values. Each tuple in the output list represents a node in the tree, with the first element being the depth, the second being the name, and the third being a list of child nodes.
+The function has correctly converted the tree into HTML. Here&#39;s the output:
+
+[CODE_BLOCK_1]
+
+This HTML represents the tree structure, with each `&lt;li&gt;` element containing the depth and name of a node and a nested `&lt;ul&gt;` element for its children.
+I apologize for the confusion. The issue here is that the depth level starts at 2 in your data, but our `build_tree` function expects it to start at 1. We can fix this by adjusting the depth values in the function. Here&#39;s the corrected function:
+
+[CODE_BLOCK_1]
+
+Let&#39;s use this corrected function to build the tree and then convert it to HTML.
+The functions have correctly processed the new data and produced HTML that includes links. Here&#39;s the output:
+
+```html
+&lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#what-youll-need&quot;&gt;What you&#39;ll need&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#python3-and-pip&quot;&gt;python3 and pip&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#optional-github-codespaces&quot;&gt;Optional: GitHub Codespaces&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#sqlite-utils&quot;&gt;sqlite-utils&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#using-the-command-line-tools-to-clean-data&quot;&gt;Using the command-line tools to clean data&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#using-sqlite-utils-as-a-python-library-to-import-all-the-peps&quot;&gt;Using sqlite-utils as a Python library, to import all the PEPs&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#enabling-full-text-search&quot;&gt;Enabling full-text search&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#publishing-a-database-to-vercel&quot;&gt;Publishing a database to Vercel&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#other-publishing-options&quot;&gt;Other publishing options&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#datasette-lite&quot;&gt;Datasette Lite&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#loading-sqlite-csv-and-json-data&quot;&gt;Loading SQLite, CSV and JSON data&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#installing-plugins&quot;&gt;Installing plugins&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#further-reading&quot;&gt;Further reading&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#advanced-sql&quot;&gt;Advanced SQL&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#aggregations&quot;&gt;Aggregations&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#subqueries&quot;&gt;Subqueries&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#ctes&quot;&gt;CTEs&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#json&quot;&gt;JSON&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#window-functions&quot;&gt;Window functions&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#baked-data&quot;&gt;Baked Data&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#niche-museums-and-tils&quot;&gt;Niche Museums and TILs&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#generating-a-newsletter-with-an-observable-notebook&quot;&gt;Generating a newsletter with an Observable notebook&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#more-demos-and-further-reading&quot;&gt;More demos and further reading&lt;/a&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#fun-demos&quot;&gt;Fun demos&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#spatialite&quot;&gt;SpatiaLite&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+```
+
+Each `&lt;li&gt;` element contains an `&lt;a&gt;` element with the `href` attribute set to the link associated with the node, and the link text set to the name of the node. Nested lists are correctly generated for child nodes.</div></article><p class="thread-meta">Source: <a href="https://zenodo.org/records/16392320">NAIST-SE/DevGPT v10</a> · <a href="https://chat.openai.com/share/e41efb6d-eae7-454d-9aa2-5284683ba9f9">Original shared conversation</a> · NAIST-SE/DevGPT v10</p><script type="application/json" id="artifact-data">[{"filename":"ul-1.html","language":"html","content":"\\u003cul\\u003e\n    \\u003cli\\u003e1: One\\u003c/li\\u003e\n    \\u003cli\\u003e1: Two\n        \\u003cul\\u003e\n            \\u003cli\\u003e2: Three\\u003c/li\\u003e\n            \\u003cli\\u003e2: Four\\u003c/li\\u003e\n            \\u003cli\\u003e2: Five\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e1: Six\n        \\u003cul\\u003e\n            \\u003cli\\u003e2: Seven\n                \\u003cul\\u003e\n                    \\u003cli\\u003e3: Eight\\u003c/li\\u003e\n                    \\u003cli\\u003e3: Nine\\u003c/li\\u003e\n                \\u003c/ul\\u003e\n            \\u003c/li\\u003e\n            \\u003cli\\u003e2: Ten\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n\\u003c/ul\\u003e"},{"filename":"artifact-2-2.py","language":"python","content":"[\n    (1, 'one', []),\n    (1, 'two', [\n        (2, 'three', []),\n        (2, 'four', []),\n        (2, 'five', [])\n    ]),\n    (1, 'six', [\n        (2, 'seven', [\n            (3, 'eight', []),\n            (3, 'nine', [])\n        ]),\n        (2, 'ten', [])\n    ])\n]"},{"filename":"ul-3.html","language":"html","content":"\\u003cul\\u003e\n    \\u003cli\\u003e1: One\\u003c/li\\u003e\n    \\u003cli\\u003e1: Two\n        \\u003cul\\u003e\n            \\u003cli\\u003e2: Three\\u003c/li\\u003e\n            \\u003cli\\u003e2: Four\\u003c/li\\u003e\n            \\u003cli\\u003e2: Five\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e1: Six\n        \\u003cul\\u003e\n            \\u003cli\\u003e2: Seven\n                \\u003cul\\u003e\n                    \\u003cli\\u003e3: Eight\\u003c/li\\u003e\n                    \\u003cli\\u003e3: Nine\\u003c/li\\u003e\n                \\u003c/ul\\u003e\n            \\u003c/li\\u003e\n            \\u003cli\\u003e2: Ten\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n\\u003c/ul\\u003e"},{"filename":"ul-4.html","language":"html","content":"\\u003cul\\u003e\n    \\u003cli\\u003e1: One\\u003c/li\\u003e\n    \\u003cli\\u003e1: Two\n        \\u003cul\\u003e\n            \\u003cli\\u003e2: Three\\u003c/li\\u003e\n            \\u003cli\\u003e2: Four\\u003c/li\\u003e\n            \\u003cli\\u003e2: Five\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e1: Six\n        \\u003cul\\u003e\n            \\u003cli\\u003e2: Seven\n                \\u003cul\\u003e\n                    \\u003cli\\u003e3: Eight\\u003c/li\\u003e\n                    \\u003cli\\u003e3: Nine\\u003c/li\\u003e\n                \\u003c/ul\\u003e\n            \\u003c/li\\u003e\n            \\u003cli\\u003e2: Ten\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n\\u003c/ul\\u003e"},{"filename":"def-build-tree-links-5.py","language":"python","content":"def build_tree(links):\n    nodes = {1: []}\n    for depth, name, link in links:\n        node = (depth, name, link, [])\n        nodes[depth-1].append(node)\n        nodes[depth] = node[3]\n    return nodes[1]"},{"filename":"ul-6.html","language":"html","content":"\\u003cul\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#what-youll-need\"\\u003eWhat you'll need\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#python3-and-pip\"\\u003epython3 and pip\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#optional-github-codespaces\"\\u003eOptional: GitHub Codespaces\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#sqlite-utils\"\\u003esqlite-utils\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#using-the-command-line-tools-to-clean-data\"\\u003eUsing the command-line tools to clean data\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#using-sqlite-utils-as-a-python-library-to-import-all-the-peps\"\\u003eUsing sqlite-utils as a Python library, to import all the PEPs\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#enabling-full-text-search\"\\u003eEnabling full-text search\\u003c/a\\u003e\\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#publishing-a-database-to-vercel\"\\u003ePublishing a database to Vercel\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#other-publishing-options\"\\u003eOther publishing options\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#datasette-lite\"\\u003eDatasette Lite\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#loading-sqlite-csv-and-json-data\"\\u003eLoading SQLite, CSV and JSON data\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#installing-plugins\"\\u003eInstalling plugins\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#further-reading\"\\u003eFurther reading\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#advanced-sql\"\\u003eAdvanced SQL\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#aggregations\"\\u003eAggregations\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#subqueries\"\\u003eSubqueries\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#ctes\"\\u003eCTEs\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#json\"\\u003eJSON\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#window-functions\"\\u003eWindow functions\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#baked-data\"\\u003eBaked Data\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#niche-museums-and-tils\"\\u003eNiche Museums and TILs\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#generating-a-newsletter-with-an-observable-notebook\"\\u003eGenerating a newsletter with an Observable notebook\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#more-demos-and-further-reading\"\\u003eMore demos and further reading\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#fun-demos\"\\u003eFun demos\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#spatialite\"\\u003eSpatiaLite\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n\\u003c/ul\\u003e"},{"filename":"ul-7.html","language":"html","content":"\\u003cul\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#what-youll-need\"\\u003eWhat you'll need\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#python3-and-pip\"\\u003epython3 and pip\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#optional-github-codespaces\"\\u003eOptional: GitHub Codespaces\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#sqlite-utils\"\\u003esqlite-utils\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#using-the-command-line-tools-to-clean-data\"\\u003eUsing the command-line tools to clean data\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#using-sqlite-utils-as-a-python-library-to-import-all-the-peps\"\\u003eUsing sqlite-utils as a Python library, to import all the PEPs\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#enabling-full-text-search\"\\u003eEnabling full-text search\\u003c/a\\u003e\\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#publishing-a-database-to-vercel\"\\u003ePublishing a database to Vercel\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#other-publishing-options\"\\u003eOther publishing options\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#datasette-lite\"\\u003eDatasette Lite\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#loading-sqlite-csv-and-json-data\"\\u003eLoading SQLite, CSV and JSON data\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#installing-plugins\"\\u003eInstalling plugins\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#further-reading\"\\u003eFurther reading\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#advanced-sql\"\\u003eAdvanced SQL\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#aggregations\"\\u003eAggregations\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#subqueries\"\\u003eSubqueries\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#ctes\"\\u003eCTEs\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#json\"\\u003eJSON\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#window-functions\"\\u003eWindow functions\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#baked-data\"\\u003eBaked Data\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#niche-museums-and-tils\"\\u003eNiche Museums and TILs\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#generating-a-newsletter-with-an-observable-notebook\"\\u003eGenerating a newsletter with an Observable notebook\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n    \\u003cli\\u003e\\u003ca href=\"#more-demos-and-further-reading\"\\u003eMore demos and further reading\\u003c/a\\u003e\n        \\u003cul\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#fun-demos\"\\u003eFun demos\\u003c/a\\u003e\\u003c/li\\u003e\n            \\u003cli\\u003e\\u003ca href=\"#spatialite\"\\u003eSpatiaLite\\u003c/a\\u003e\\u003c/li\\u003e\n        \\u003c/ul\\u003e\n    \\u003c/li\\u003e\n\\u003c/ul\\u003e"}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>

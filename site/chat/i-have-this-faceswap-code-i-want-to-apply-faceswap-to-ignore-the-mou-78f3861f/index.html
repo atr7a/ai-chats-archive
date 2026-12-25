@@ -1,0 +1,626 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2 — ChatGPT | Open Archive</title><meta name="description" content="I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2 import numpy as np from PIL import Image, ImageDr"><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/i-have-this-faceswap-code-i-want-to-apply-faceswap-to-ignore-the-mou-78f3861f/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2 — ChatGPT | Open Archive"><meta property="og:description" content="I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2 import numpy as np from PIL import Image, ImageDr"><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/i-have-this-faceswap-code-i-want-to-apply-faceswap-to-ignore-the-mou-78f3861f/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2 — ChatGPT | Open Archive"><meta name="twitter:description" content="I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2 import numpy as np from PIL import Image, ImageDr"><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2","description":"I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2 import numpy as np from PIL import Image, ImageDr","url":"https://ai-chats-archive.vercel.app/chat/i-have-this-faceswap-code-i-want-to-apply-faceswap-to-ignore-the-mou-78f3861f/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, programming, research-analysis","dateModified":"December 30, 2023","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2</h1><p class="lead">I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2 import numpy as np from PIL import Image, ImageDr</p><div class="thread-meta"><span>Quality 100/100</span><span>6 messages</span><span>2 code blocks</span><span>CC-BY-4.0</span></div><h2>Outputs</h2><section class="artifact"><h3>import-cv2-1.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button></div><pre><code>import cv2
+import numpy as np
+from PIL import Image
+
+# ... [rest of your existing imports and code] ...
+
+def exclude_mouth_from_mask(mask: np.ndarray, face: FaceArea, exclusion_factor: float = 1.5) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Modify the mask to exclude the mouth region based on facial landmarks.
+
+    Parameters:
+    - mask (np.ndarray): The original face mask.
+    - face (FaceArea): The face area object containing landmarks and other facial data.
+    - exclusion_factor (float): Determines the size of the mouth exclusion zone.
+
+    Returns:
+    - np.ndarray: The modified mask with the mouth area excluded.
+    &quot;&quot;&quot;
+    if face.landmarks_on_image:  # Ensure landmarks are available
+        mouth_points = [landmark for landmark in face.landmarks_on_image if landmark.part in [&quot;Mouth&quot;]]
+        if mouth_points:
+            # Calculate mouth bounding box
+            xs = [point.x for point in mouth_points]
+            ys = [point.y for point in mouth_points]
+            x_min, x_max = min(xs), max(xs)
+            y_min, y_max = min(ys), max(ys)
+
+            # Expand the mouth region slightly based on the exclusion_factor
+            width_expansion = (x_max - x_min) * (exclusion_factor - 1) / 2
+            height_expansion = (y_max - y_min) * (exclusion_factor - 1) / 2
+            x_min, x_max = x_min - width_expansion, x_max + width_expansion
+            y_min, y_max = y_min - height_expansion, y_max + height_expansion
+
+            # Set the mouth region to 0 (black) in the mask
+            mask[int(y_min):int(y_max), int(x_min):int(x_max)] = 0
+
+    return mask
+
+
+def apply_face_mask_with_exclusion(swapped_image: np.ndarray, target_image: np.ndarray, target_face, entire_mask_image: np.array) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Apply the face mask with an exclusion zone for the mouth.
+
+    Parameters:
+    - swapped_image (np.ndarray): The image with the swapped face.
+    - target_image (np.ndarray): The target image where the face will be placed.
+    - target_face: The target face object containing facial information.
+    - entire_mask_image (np.array): The initial entire mask image.
+
+    Returns:
+    - np.ndarray: The result image with the face swapped, excluding the mouth region.
+    &quot;&quot;&quot;
+    # ... [rest of the existing apply_face_mask function] ...
+
+    # Modify the mask to exclude the mouth before applying it
+    mask = exclude_mouth_from_mask(mask, face)
+
+    # ... [rest of the existing apply_face_mask function] ...
+
+    return np.array(result)
+
+# Use apply_face_mask_with_exclusion instead of apply_face_mask when performing the face swap</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>from-typing-import-dict-name-2.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>from typing import Dict, NamedTuple, Tuple
+import numpy as np
+import cv2
+from PIL import Image
+
+# ... [rest of your existing imports] ...
+
+# Provided classes
+class Point(NamedTuple):
+    x: int
+    y: int
+
+class Landmarks(NamedTuple):
+    eye1: Point
+    eye2: Point
+    nose: Point
+    mouth1: Point
+    mouth2: Point
+
+# Updated Rect class with landmarks integration
+class Rect:
+    # ... [existing Rect class code] ...
+
+# Existing functions and code
+# ...
+
+def exclude_mouth_from_mask(mask: np.ndarray, rect: Rect) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Modify the mask to exclude the mouth region based on the provided landmarks.
+
+    Parameters:
+    - mask (np.ndarray): The original face mask.
+    - rect (Rect): The rect object containing landmarks.
+
+    Returns:
+    - np.ndarray: The modified mask with the mouth area excluded.
+    &quot;&quot;&quot;
+    if rect.landmarks and rect.landmarks.mouth1 and rect.landmarks.mouth2:
+        # Use the mouth landmarks to define the exclusion area
+        mouth1, mouth2 = rect.landmarks.mouth1, rect.landmarks.mouth2
+
+        # Calculate the bounding box for the mouth
+        x_min, y_min = min(mouth1.x, mouth2.x), min(mouth1.y, mouth2.y)
+        x_max, y_max = max(mouth1.x, mouth2.x), max(mouth1.y, mouth2.y)
+
+        # Set the mouth region to 0 (black) in the mask
+        mask[y_min:y_max, x_min:x_max] = 0
+
+    return mask
+
+# Existing apply_face_mask_with_exclusion function
+# ...
+
+def apply_face_mask_with_exclusion(swapped_image: np.ndarray, target_image: np.ndarray, target_face: Rect, entire_mask_image: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Apply the face mask with an exclusion zone for the mouth.
+
+    Parameters:
+    - swapped_image (np.ndarray): The image with the swapped face.
+    - target_image (np.ndarray): The target image where the face will be placed.
+    - target_face (Rect): The target face Rect object containing facial information and landmarks.
+    - entire_mask_image (np.ndarray): The initial entire mask image.
+
+    Returns:
+    - np.ndarray: The result image with the face swapped, excluding the mouth region.
+    &quot;&quot;&quot;
+
+    # ... [rest of the existing function code] ...
+
+    # Modify the mask to exclude the mouth before applying it
+    mask = exclude_mouth_from_mask(mask, target_face)
+
+    # ... [rest of the existing function code] ...
+
+    return np.array(result)
+
+# ... [rest of your script] ...</code></pre><div id="preview-1"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">I have this faceswap code - I want to apply faceswap to ignore the mouth - create additional code - import cv2
+import numpy as np
+from PIL import Image, ImageDraw
+
+from torchvision.transforms.functional import to_pil_image
+
+from scripts.reactor_logger import logger
+from scripts.reactor_inferencers.bisenet_mask_generator import BiSeNetMaskGenerator
+from scripts.reactor_entities.face import FaceArea
+from scripts.reactor_entities.rect import Rect
+
+
+colors = [
+    (255, 0, 0),
+    (0, 255, 0),
+    (0, 0, 255),
+    (255, 255, 0),
+    (255, 0, 255),
+    (0, 255, 255),
+    (255, 255, 255),
+    (128, 0, 0),
+    (0, 128, 0),
+    (128, 128, 0),
+    (0, 0, 128),
+    (0, 128, 128),
+]
+
+def color_generator(colors):
+    while True:
+        for color in colors:
+            yield color
+
+
+def process_face_image(
+        face: FaceArea,
+        **kwargs,
+    ) -&gt; Image:
+        image = np.array(face.image)
+        overlay = image.copy()
+        color_iter = color_generator(colors)
+        cv2.rectangle(overlay, (0, 0), (image.shape[1], image.shape[0]), next(color_iter), -1)
+        l, t, r, b = face.face_area_on_image
+        cv2.rectangle(overlay, (l, t), (r, b), (0, 0, 0), 10)
+        if face.landmarks_on_image is not None:
+            for landmark in face.landmarks_on_image:
+                cv2.circle(overlay, (int(landmark.x), int(landmark.y)), 6, (0, 0, 0), 10)
+        alpha = 0.3
+        output = cv2.addWeighted(image, 1 - alpha, overlay, alpha, 0)
+        
+        return Image.fromarray(output)
+
+
+def apply_face_mask(swapped_image:np.ndarray,target_image:np.ndarray,target_face,entire_mask_image:np.array)-&gt;np.ndarray:
+    logger.status(&quot;Correcting Face Mask&quot;)
+    mask_generator =  BiSeNetMaskGenerator()
+    face = FaceArea(target_image,Rect.from_ndarray(np.array(target_face.bbox)),1.6,512,&quot;&quot;)
+    face_image = np.array(face.image)
+    process_face_image(face)
+    face_area_on_image = face.face_area_on_image
+    mask = mask_generator.generate_mask(
+        face_image,
+        face_area_on_image=face_area_on_image,
+        affected_areas=[&quot;Face&quot;],
+        mask_size=0,
+        use_minimal_area=True
+    )
+    mask = cv2.blur(mask, (12, 12))
+    # &quot;&quot;&quot;entire_mask_image = np.zeros_like(target_image)&quot;&quot;&quot;
+    larger_mask = cv2.resize(mask, dsize=(face.width, face.height))
+    entire_mask_image[
+        face.top : face.bottom,
+        face.left : face.right,
+    ] = larger_mask
+   
+    result = Image.composite(Image.fromarray(swapped_image),Image.fromarray(target_image), Image.fromarray(entire_mask_image).convert(&quot;L&quot;))
+    return np.array(result)
+
+
+def rotate_array(image: np.ndarray, angle: float) -&gt; np.ndarray:
+    if angle == 0:
+        return image
+
+    h, w = image.shape[:2]
+    center = (w // 2, h // 2)
+
+    M = cv2.getRotationMatrix2D(center, angle, 1.0)
+    return cv2.warpAffine(image, M, (w, h))
+
+
+def rotate_image(image: Image, angle: float) -&gt; Image:
+    if angle == 0:
+        return image
+    return Image.fromarray(rotate_array(np.array(image), angle))
+
+
+def correct_face_tilt(angle: float) -&gt; bool:
+    angle = abs(angle)
+    if angle &gt; 180:
+        angle = 360 - angle
+    return angle &gt; 40
+
+
+def _dilate(arr: np.ndarray, value: int) -&gt; np.ndarray:
+    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (value, value))
+    return cv2.dilate(arr, kernel, iterations=1)
+
+
+def _erode(arr: np.ndarray, value: int) -&gt; np.ndarray:
+    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (value, value))
+    return cv2.erode(arr, kernel, iterations=1)
+
+
+def dilate_erode(img: Image.Image, value: int) -&gt; Image.Image:
+    &quot;&quot;&quot;
+    The dilate_erode function takes an image and a value.
+    If the value is positive, it dilates the image by that amount.
+    If the value is negative, it erodes the image by that amount.
+
+    Parameters
+    ----------
+        img: PIL.Image.Image
+            the image to be processed
+        value: int
+            kernel size of dilation or erosion
+
+    Returns
+    -------
+        PIL.Image.Image
+            The image that has been dilated or eroded
+    &quot;&quot;&quot;
+    if value == 0:
+        return img
+
+    arr = np.array(img)
+    arr = _dilate(arr, value) if value &gt; 0 else _erode(arr, -value)
+
+    return Image.fromarray(arr)
+
+def mask_to_pil(masks, shape: tuple[int, int]) -&gt; list[Image.Image]:
+    &quot;&quot;&quot;
+    Parameters
+    ----------
+    masks: torch.Tensor, dtype=torch.float32, shape=(N, H, W).
+        The device can be CUDA, but `to_pil_image` takes care of that.
+
+    shape: tuple[int, int]
+        (width, height) of the original image
+    &quot;&quot;&quot;
+    n = masks.shape[0]
+    return [to_pil_image(masks[i], mode=&quot;L&quot;).resize(shape) for i in range(n)]
+
+def create_mask_from_bbox(
+    bboxes: list[list[float]], shape: tuple[int, int]
+) -&gt; list[Image.Image]:
+    &quot;&quot;&quot;
+    Parameters
+    ----------
+        bboxes: list[list[float]]
+            list of [x1, y1, x2, y2]
+            bounding boxes
+        shape: tuple[int, int]
+            shape of the image (width, height)
+
+    Returns
+    -------
+        masks: list[Image.Image]
+        A list of masks
+
+    &quot;&quot;&quot;
+    masks = []
+    for bbox in bboxes:
+        mask = Image.new(&quot;L&quot;, shape, 0)
+        mask_draw = ImageDraw.Draw(mask)
+        mask_draw.rectangle(bbox, fill=255)
+        masks.append(mask)
+    return masks</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To modify the provided faceswap code to ignore the mouth area during the face swap process, you can add a function that specifically excludes the mouth region when generating the mask for the face. Here&#39;s how you can expand the existing code to achieve that:
+
+1. **Identify the Mouth Region**: Use facial landmarks to find the mouth&#39;s position.
+2. **Exclude Mouth from Mask**: Modify the mask generation to exclude the mouth area.
+3. **Adjust Mask Application**: Ensure the mouth exclusion is reflected when applying the mask.
+
+Below is the additional code integrated with the existing functions:
+
+```python
+import cv2
+import numpy as np
+from PIL import Image
+
+# ... [rest of your existing imports and code] ...
+
+def exclude_mouth_from_mask(mask: np.ndarray, face: FaceArea, exclusion_factor: float = 1.5) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Modify the mask to exclude the mouth region based on facial landmarks.
+
+    Parameters:
+    - mask (np.ndarray): The original face mask.
+    - face (FaceArea): The face area object containing landmarks and other facial data.
+    - exclusion_factor (float): Determines the size of the mouth exclusion zone.
+
+    Returns:
+    - np.ndarray: The modified mask with the mouth area excluded.
+    &quot;&quot;&quot;
+    if face.landmarks_on_image:  # Ensure landmarks are available
+        mouth_points = [landmark for landmark in face.landmarks_on_image if landmark.part in [&quot;Mouth&quot;]]
+        if mouth_points:
+            # Calculate mouth bounding box
+            xs = [point.x for point in mouth_points]
+            ys = [point.y for point in mouth_points]
+            x_min, x_max = min(xs), max(xs)
+            y_min, y_max = min(ys), max(ys)
+
+            # Expand the mouth region slightly based on the exclusion_factor
+            width_expansion = (x_max - x_min) * (exclusion_factor - 1) / 2
+            height_expansion = (y_max - y_min) * (exclusion_factor - 1) / 2
+            x_min, x_max = x_min - width_expansion, x_max + width_expansion
+            y_min, y_max = y_min - height_expansion, y_max + height_expansion
+
+            # Set the mouth region to 0 (black) in the mask
+            mask[int(y_min):int(y_max), int(x_min):int(x_max)] = 0
+
+    return mask
+
+
+def apply_face_mask_with_exclusion(swapped_image: np.ndarray, target_image: np.ndarray, target_face, entire_mask_image: np.array) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Apply the face mask with an exclusion zone for the mouth.
+
+    Parameters:
+    - swapped_image (np.ndarray): The image with the swapped face.
+    - target_image (np.ndarray): The target image where the face will be placed.
+    - target_face: The target face object containing facial information.
+    - entire_mask_image (np.array): The initial entire mask image.
+
+    Returns:
+    - np.ndarray: The result image with the face swapped, excluding the mouth region.
+    &quot;&quot;&quot;
+    # ... [rest of the existing apply_face_mask function] ...
+
+    # Modify the mask to exclude the mouth before applying it
+    mask = exclude_mouth_from_mask(mask, face)
+
+    # ... [rest of the existing apply_face_mask function] ...
+
+    return np.array(result)
+
+# Use apply_face_mask_with_exclusion instead of apply_face_mask when performing the face swap
+```
+
+This code assumes that the facial landmarks include parts labeled as &quot;Mouth&quot; and that these landmarks accurately surround the mouth area. You&#39;ll need to adjust the `exclusion_factor` to ensure the mouth is adequately covered. It integrates with the existing `apply_face_mask` function but adds the step of excluding the mouth before applying the mask.
+
+Before running this code, ensure your environment has the required libraries installed and that the facial landmarks your system provides are compatible with the logic used to identify the mouth region. This modification should allow the faceswap to proceed while leaving the original mouth intact.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">check this logic - 
+def apply_face_mask_with_exclusion(swapped_image: np.ndarray, target_image: np.ndarray, target_face, entire_mask_image: np.array) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Apply the face mask with an exclusion zone for the mouth.
+
+    Parameters:
+    - swapped_image (np.ndarray): The image with the swapped face.
+    - target_image (np.ndarray): The target image where the face will be placed.
+    - target_face: The target face object containing facial information.
+    - entire_mask_image (np.array): The initial entire mask image.
+
+    Returns:
+    - np.ndarray: The result image with the face swapped, excluding the mouth region.
+    &quot;&quot;&quot;
+
+    logger.status(&quot;Correcting Face Mask&quot;)
+    mask_generator =  BiSeNetMaskGenerator()
+    face = FaceArea(target_image,Rect.from_ndarray(np.array(target_face.bbox)),1.6,512,&quot;&quot;)
+    face_image = np.array(face.image)
+    process_face_image(face)
+    face_area_on_image = face.face_area_on_image
+    mask = mask_generator.generate_mask(
+        face_image,
+        face_area_on_image=face_area_on_image,
+        affected_areas=[&quot;Face&quot;],
+        mask_size=0,
+        use_minimal_area=True
+    )
+    mask = cv2.blur(mask, (12, 12))
+    
+    mask = exclude_mouth_from_mask(mask, face)
+    # &quot;&quot;&quot;entire_mask_image = np.zeros_like(target_image)&quot;&quot;&quot;
+    larger_mask = cv2.resize(mask, dsize=(face.width, face.height))
+    entire_mask_image[
+        face.top : face.bottom,
+        face.left : face.right,
+    ] = larger_mask
+   
+    result = Image.composite(Image.fromarray(swapped_image),Image.fromarray(target_image), Image.fromarray(entire_mask_image).convert(&quot;L&quot;))
+    return np.array(result)</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">The logic in your `apply_face_mask_with_exclusion` function seems well-structured and follows a clear sequence of steps to apply a face mask to an image while excluding the mouth area. Here&#39;s a breakdown and analysis of the logic:
+
+1. **Initialization and Preprocessing**:
+    - You start by setting up the necessary components and preprocessing the target face. This includes initializing the mask generator and creating a `FaceArea` object.
+    - You also process the face image and determine the area of the face on the image.
+
+2. **Mask Generation**:
+    - You generate a mask for the face using the `BiSeNetMaskGenerator`. This mask presumably covers the entire face area.
+    - The mask is then blurred using a Gaussian blur, which helps in smoothing the edges and blending the mask more naturally with the target image.
+
+3. **Mouth Exclusion**:
+    - The `exclude_mouth_from_mask` function is called to modify the mask so that it excludes the mouth region. This step is crucial to ensure that the mouth of the original image remains intact and is not covered by the swapped face.
+
+4. **Mask Application**:
+    - You resize the modified mask to fit the face area in the target image.
+    - The mask is then applied to the entire mask image at the location corresponding to the face.
+    - Finally, you composite the swapped image and the target image using the modified entire mask image. This step is where the actual face swapping happens, with the exclusion of the mouth area.
+
+5. **Returning the Result**:
+    - The result of the compositing is converted back to a NumPy array and returned.
+
+### Points to Consider:
+
+- **Error Handling**: Make sure to add error handling for situations where face landmarks might not be detected or the mouth region isn&#39;t clearly defined.
+- **Mask Generation**: Ensure that the `BiSeNetMaskGenerator` and other functions are configured correctly and return the expected outputs.
+- **FaceArea and Rect**: Verify that the `FaceArea` and `Rect` classes work as expected, especially how they handle coordinates and dimensions of the face.
+- **Performance**: If performance is a concern, especially for larger images or real-time processing, consider optimizing the mask generation and application steps.
+- **Testing**: Thoroughly test the function with a variety of face images and scenarios to ensure it behaves as expected, particularly around the mouth area.
+
+Overall, the logic appears sound, but the effectiveness and accuracy will heavily depend on the quality of the facial landmarks and the mask generation. Ensure you test it thoroughly with diverse images to validate its performance.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">update the code to exclude mouth with this relevant code - from typing import Dict, NamedTuple, Tuple
+
+import numpy as np
+
+
+class Point(NamedTuple):
+    x: int
+    y: int
+
+
+class Landmarks(NamedTuple):
+    eye1: Point
+    eye2: Point
+    nose: Point
+    mouth1: Point
+    mouth2: Point
+
+
+class Rect:
+    def __init__(
+        self,
+        left: int,
+        top: int,
+        right: int,
+        bottom: int,
+        tag: str = &quot;face&quot;,
+        landmarks: Landmarks = None,
+        attributes: Dict[str, str] = {},
+    ) -&gt; None:
+        self.tag = tag
+        self.left = left
+        self.top = top
+        self.right = right
+        self.bottom = bottom
+        self.center = int((right + left) / 2)
+        self.middle = int((top + bottom) / 2)
+        self.width = right - left
+        self.height = bottom - top
+        self.size = self.width * self.height
+        self.landmarks = landmarks
+        self.attributes = attributes
+
+    @classmethod
+    def from_ndarray(
+        cls,
+        face_box: np.ndarray,
+        tag: str = &quot;face&quot;,
+        landmarks: Landmarks = None,
+        attributes: Dict[str, str] = {},
+    ) -&gt; &quot;Rect&quot;:
+        left, top, right, bottom, *_ = list(map(int, face_box))
+        return cls(left, top, right, bottom, tag, landmarks, attributes)
+
+    def to_tuple(self) -&gt; Tuple[int, int, int, int]:
+        return self.left, self.top, self.right, self.bottom
+
+    def to_square(self):
+        left, top, right, bottom = self.to_tuple()
+
+        width = right - left
+        height = bottom - top
+
+        if width % 2 == 1:
+            right = right + 1
+            width = width + 1
+        if height % 2 == 1:
+            bottom = bottom + 1
+            height = height + 1
+
+        diff = int(abs(width - height) / 2)
+        if width &gt; height:
+            top = top - diff
+            bottom = bottom + diff
+        else:
+            left = left - diff
+            right = right + diff
+
+        return left, top, right, bottom</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To update the code to exclude the mouth using the provided `Rect` and `Landmarks` classes, you&#39;ll need to adjust the `exclude_mouth_from_mask` function. This function will now use the landmarks to define the mouth area more accurately. Here&#39;s how you can integrate the new classes and update the function:
+
+1. **Integrate the New Classes**: Include the `Point`, `Landmarks`, and `Rect` classes in your script.
+
+2. **Update the `exclude_mouth_from_mask` Function**: Modify this function to use the `Landmarks` provided by the `Rect` object.
+
+Here&#39;s the updated code:
+
+```python
+from typing import Dict, NamedTuple, Tuple
+import numpy as np
+import cv2
+from PIL import Image
+
+# ... [rest of your existing imports] ...
+
+# Provided classes
+class Point(NamedTuple):
+    x: int
+    y: int
+
+class Landmarks(NamedTuple):
+    eye1: Point
+    eye2: Point
+    nose: Point
+    mouth1: Point
+    mouth2: Point
+
+# Updated Rect class with landmarks integration
+class Rect:
+    # ... [existing Rect class code] ...
+
+# Existing functions and code
+# ...
+
+def exclude_mouth_from_mask(mask: np.ndarray, rect: Rect) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Modify the mask to exclude the mouth region based on the provided landmarks.
+
+    Parameters:
+    - mask (np.ndarray): The original face mask.
+    - rect (Rect): The rect object containing landmarks.
+
+    Returns:
+    - np.ndarray: The modified mask with the mouth area excluded.
+    &quot;&quot;&quot;
+    if rect.landmarks and rect.landmarks.mouth1 and rect.landmarks.mouth2:
+        # Use the mouth landmarks to define the exclusion area
+        mouth1, mouth2 = rect.landmarks.mouth1, rect.landmarks.mouth2
+
+        # Calculate the bounding box for the mouth
+        x_min, y_min = min(mouth1.x, mouth2.x), min(mouth1.y, mouth2.y)
+        x_max, y_max = max(mouth1.x, mouth2.x), max(mouth1.y, mouth2.y)
+
+        # Set the mouth region to 0 (black) in the mask
+        mask[y_min:y_max, x_min:x_max] = 0
+
+    return mask
+
+# Existing apply_face_mask_with_exclusion function
+# ...
+
+def apply_face_mask_with_exclusion(swapped_image: np.ndarray, target_image: np.ndarray, target_face: Rect, entire_mask_image: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Apply the face mask with an exclusion zone for the mouth.
+
+    Parameters:
+    - swapped_image (np.ndarray): The image with the swapped face.
+    - target_image (np.ndarray): The target image where the face will be placed.
+    - target_face (Rect): The target face Rect object containing facial information and landmarks.
+    - entire_mask_image (np.ndarray): The initial entire mask image.
+
+    Returns:
+    - np.ndarray: The result image with the face swapped, excluding the mouth region.
+    &quot;&quot;&quot;
+
+    # ... [rest of the existing function code] ...
+
+    # Modify the mask to exclude the mouth before applying it
+    mask = exclude_mouth_from_mask(mask, target_face)
+
+    # ... [rest of the existing function code] ...
+
+    return np.array(result)
+
+# ... [rest of your script] ...
+```
+
+In this updated code:
+
+- The `exclude_mouth_from_mask` function now takes a `Rect` object instead of a generic `FaceArea`. It uses the landmarks directly from this `Rect` to determine the mouth&#39;s position.
+- The `apply_face_mask_with_exclusion` function now expects the `target_face` to be a `Rect` object with the necessary landmarks.
+
+Make sure you test this updated code with images where the landmarks are well-defined to ensure the mouth exclusion works as intended. Also, adjust the landmarks and exclusion logic as needed based on the specific details of your facial landmark detection system.</div></article><p class="thread-meta">Source: <a href="https://zenodo.org/records/16392320">NAIST-SE/DevGPT v10</a> · <a href="https://chat.openai.com/share/52479b66-940e-4786-b638-6493dfc86e4e">Original shared conversation</a> · NAIST-SE/DevGPT v10</p><script type="application/json" id="artifact-data">[{"filename":"import-cv2-1.py","language":"python","content":"import cv2\nimport numpy as np\nfrom PIL import Image\n\n# ... [rest of your existing imports and code] ...\n\ndef exclude_mouth_from_mask(mask: np.ndarray, face: FaceArea, exclusion_factor: float = 1.5) -\\u003e np.ndarray:\n    \"\"\"\n    Modify the mask to exclude the mouth region based on facial landmarks.\n\n    Parameters:\n    - mask (np.ndarray): The original face mask.\n    - face (FaceArea): The face area object containing landmarks and other facial data.\n    - exclusion_factor (float): Determines the size of the mouth exclusion zone.\n\n    Returns:\n    - np.ndarray: The modified mask with the mouth area excluded.\n    \"\"\"\n    if face.landmarks_on_image:  # Ensure landmarks are available\n        mouth_points = [landmark for landmark in face.landmarks_on_image if landmark.part in [\"Mouth\"]]\n        if mouth_points:\n            # Calculate mouth bounding box\n            xs = [point.x for point in mouth_points]\n            ys = [point.y for point in mouth_points]\n            x_min, x_max = min(xs), max(xs)\n            y_min, y_max = min(ys), max(ys)\n\n            # Expand the mouth region slightly based on the exclusion_factor\n            width_expansion = (x_max - x_min) * (exclusion_factor - 1) / 2\n            height_expansion = (y_max - y_min) * (exclusion_factor - 1) / 2\n            x_min, x_max = x_min - width_expansion, x_max + width_expansion\n            y_min, y_max = y_min - height_expansion, y_max + height_expansion\n\n            # Set the mouth region to 0 (black) in the mask\n            mask[int(y_min):int(y_max), int(x_min):int(x_max)] = 0\n\n    return mask\n\n\ndef apply_face_mask_with_exclusion(swapped_image: np.ndarray, target_image: np.ndarray, target_face, entire_mask_image: np.array) -\\u003e np.ndarray:\n    \"\"\"\n    Apply the face mask with an exclusion zone for the mouth.\n\n    Parameters:\n    - swapped_image (np.ndarray): The image with the swapped face.\n    - target_image (np.ndarray): The target image where the face will be placed.\n    - target_face: The target face object containing facial information.\n    - entire_mask_image (np.array): The initial entire mask image.\n\n    Returns:\n    - np.ndarray: The result image with the face swapped, excluding the mouth region.\n    \"\"\"\n    # ... [rest of the existing apply_face_mask function] ...\n\n    # Modify the mask to exclude the mouth before applying it\n    mask = exclude_mouth_from_mask(mask, face)\n\n    # ... [rest of the existing apply_face_mask function] ...\n\n    return np.array(result)\n\n# Use apply_face_mask_with_exclusion instead of apply_face_mask when performing the face swap"},{"filename":"from-typing-import-dict-name-2.py","language":"python","content":"from typing import Dict, NamedTuple, Tuple\nimport numpy as np\nimport cv2\nfrom PIL import Image\n\n# ... [rest of your existing imports] ...\n\n# Provided classes\nclass Point(NamedTuple):\n    x: int\n    y: int\n\nclass Landmarks(NamedTuple):\n    eye1: Point\n    eye2: Point\n    nose: Point\n    mouth1: Point\n    mouth2: Point\n\n# Updated Rect class with landmarks integration\nclass Rect:\n    # ... [existing Rect class code] ...\n\n# Existing functions and code\n# ...\n\ndef exclude_mouth_from_mask(mask: np.ndarray, rect: Rect) -\\u003e np.ndarray:\n    \"\"\"\n    Modify the mask to exclude the mouth region based on the provided landmarks.\n\n    Parameters:\n    - mask (np.ndarray): The original face mask.\n    - rect (Rect): The rect object containing landmarks.\n\n    Returns:\n    - np.ndarray: The modified mask with the mouth area excluded.\n    \"\"\"\n    if rect.landmarks and rect.landmarks.mouth1 and rect.landmarks.mouth2:\n        # Use the mouth landmarks to define the exclusion area\n        mouth1, mouth2 = rect.landmarks.mouth1, rect.landmarks.mouth2\n\n        # Calculate the bounding box for the mouth\n        x_min, y_min = min(mouth1.x, mouth2.x), min(mouth1.y, mouth2.y)\n        x_max, y_max = max(mouth1.x, mouth2.x), max(mouth1.y, mouth2.y)\n\n        # Set the mouth region to 0 (black) in the mask\n        mask[y_min:y_max, x_min:x_max] = 0\n\n    return mask\n\n# Existing apply_face_mask_with_exclusion function\n# ...\n\ndef apply_face_mask_with_exclusion(swapped_image: np.ndarray, target_image: np.ndarray, target_face: Rect, entire_mask_image: np.ndarray) -\\u003e np.ndarray:\n    \"\"\"\n    Apply the face mask with an exclusion zone for the mouth.\n\n    Parameters:\n    - swapped_image (np.ndarray): The image with the swapped face.\n    - target_image (np.ndarray): The target image where the face will be placed.\n    - target_face (Rect): The target face Rect object containing facial information and landmarks.\n    - entire_mask_image (np.ndarray): The initial entire mask image.\n\n    Returns:\n    - np.ndarray: The result image with the face swapped, excluding the mouth region.\n    \"\"\"\n\n    # ... [rest of the existing function code] ...\n\n    # Modify the mask to exclude the mouth before applying it\n    mask = exclude_mouth_from_mask(mask, target_face)\n\n    # ... [rest of the existing function code] ...\n\n    return np.array(result)\n\n# ... [rest of your script] ..."}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>

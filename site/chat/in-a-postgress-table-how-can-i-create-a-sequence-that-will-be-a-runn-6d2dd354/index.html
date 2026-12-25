@@ -1,0 +1,751 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination — ChatGPT | Open Archive</title><meta name="description" content="in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination of two columns. say I have a table called label_d"><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/in-a-postgress-table-how-can-i-create-a-sequence-that-will-be-a-runn-6d2dd354/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination — ChatGPT | Open Archive"><meta property="og:description" content="in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination of two columns. say I have a table called label_d"><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/in-a-postgress-table-how-can-i-create-a-sequence-that-will-be-a-runn-6d2dd354/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination — ChatGPT | Open Archive"><meta name="twitter:description" content="in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination of two columns. say I have a table called label_d"><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination","description":"in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination of two columns. say I have a table called label_d","url":"https://ai-chats-archive.vercel.app/chat/in-a-postgress-table-how-can-i-create-a-sequence-that-will-be-a-runn-6d2dd354/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, programming","dateModified":"April 25, 2024","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination</h1><p class="lead">in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination of two columns. say I have a table called label_d</p><div class="thread-meta"><span>Quality 100/100</span><span>12 messages</span><span>13 code blocks</span><span>CC-BY-4.0</span></div><h2>Outputs</h2><section class="artifact"><h3>create-or-replace-function-u-2.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button></div><pre><code>CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Generate a unique value using the sequence
+    NEW.value := CONCAT(NEW.taxonomy, &#39;-&#39;, NEW.model, &#39;-&#39;, NEW.index_name, &#39;-&#39;, NEXTVAL(&#39;label_value_seq&#39;));
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>create-trigger-set-unique-va-3.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>CREATE TRIGGER set_unique_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();</code></pre><div id="preview-1"></div></section><section class="artifact"><h3>create-a-sequence-for-genera-4.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="2">Download file</button></div><pre><code>-- Create a sequence for generating unique numbers
+CREATE SEQUENCE label_value_seq;
+
+-- Create a trigger function that updates the &#39;value&#39; column
+CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Generate a unique value for the &#39;value&#39; column
+    NEW.value := CONCAT(NEW.taxonomy, &#39;-&#39;, NEW.model, &#39;-&#39;, NEW.index_name, &#39;-&#39;, NEXTVAL(&#39;label_value_seq&#39;));
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create a trigger that invokes the function before each insert
+CREATE TRIGGER set_unique_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();</code></pre><div id="preview-2"></div></section><section class="artifact"><h3>create-table-label-sequence--5.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="3">Download file</button></div><pre><code>CREATE TABLE label_sequence_tracker (
+    taxonomy TEXT,
+    model TEXT,
+    index_name TEXT,
+    last_value INT,
+    PRIMARY KEY (taxonomy, model, index_name)
+);</code></pre><div id="preview-3"></div></section><section class="artifact"><h3>create-or-replace-function-u-6.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="4">Download file</button></div><pre><code>CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+DECLARE
+    current_value INT;
+BEGIN
+    -- Check if the group already has an entry and update or insert accordingly
+    SELECT last_value INTO current_value FROM label_sequence_tracker
+    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+
+    IF FOUND THEN
+        -- Increment the existing sequence number for this group
+        UPDATE label_sequence_tracker SET last_value = current_value + 1
+        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+        NEW.value := current_value + 1;
+    ELSE
+        -- Start a new sequence for a new group
+        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)
+        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);
+        NEW.value := 0;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;</code></pre><div id="preview-4"></div></section><section class="artifact"><h3>create-trigger-set-unique-se-7.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="5">Download file</button></div><pre><code>CREATE TRIGGER set_unique_sequence_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();</code></pre><div id="preview-5"></div></section><section class="artifact"><h3>create-a-table-to-track-the--8.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="6">Download file</button></div><pre><code>-- Create a table to track the sequence numbers for each group
+CREATE TABLE label_sequence_tracker (
+    taxonomy TEXT,
+    model TEXT,
+    index_name TEXT,
+    last_value INT,
+    PRIMARY KEY (taxonomy, model, index_name)
+);
+
+-- Create a trigger function to update the &#39;value&#39; column with a unique sequence number per group
+CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+DECLARE
+    current_value INT;
+BEGIN
+    -- Select the last sequence number for the current group
+    SELECT last_value INTO current_value FROM label_sequence_tracker
+    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+
+    IF FOUND THEN
+        -- If found, increment the sequence and update
+        UPDATE label_sequence_tracker SET last_value = current_value + 1
+        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+        NEW.value := current_value + 1;
+    ELSE
+        -- If not found, start at 0 and insert a new record
+        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)
+        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);
+        NEW.value := 0;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create a trigger that invokes the function before each insert
+CREATE TRIGGER set_unique_sequence_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();</code></pre><div id="preview-6"></div></section><section class="artifact"><h3>create-or-replace-function-c-9.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="7">Download file</button></div><pre><code>CREATE OR REPLACE FUNCTION clean_label_sequence_tracker()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Check if there are remaining entries with the same group
+    IF NOT EXISTS (SELECT 1 FROM label_definitions WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name) THEN
+        -- Delete the sequence tracker for this group if no entries are left
+        DELETE FROM label_sequence_tracker
+        WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;
+    END IF;
+
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;</code></pre><div id="preview-7"></div></section><section class="artifact"><h3>create-trigger-clean-sequenc-10.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="8">Download file</button></div><pre><code>CREATE TRIGGER clean_sequence_tracker
+AFTER DELETE ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION clean_label_sequence_tracker();</code></pre><div id="preview-8"></div></section><section class="artifact"><h3>table-to-track-the-sequence--11.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="9">Download file</button></div><pre><code>-- Table to track the sequence numbers for each group
+CREATE TABLE label_sequence_tracker (
+    taxonomy TEXT,
+    model TEXT,
+    index_name TEXT,
+    last_value INT,
+    PRIMARY KEY (taxonomy, model, index_name)
+);
+
+-- Trigger function for updates
+CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+DECLARE
+    current_value INT;
+BEGIN
+    SELECT last_value INTO current_value FROM label_sequence_tracker
+    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+
+    IF FOUND THEN
+        UPDATE label_sequence_tracker SET last_value = current_value + 1
+        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+        NEW.value := current_value + 1;
+    ELSE
+        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)
+        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);
+        NEW.value := 0;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger for insertions
+CREATE TRIGGER set_unique_sequence_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();
+
+-- Trigger function for deletions
+CREATE OR REPLACE FUNCTION clean_label_sequence_tracker()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM label_definitions WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name) THEN
+        DELETE FROM label_sequence_tracker
+        WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;
+    END IF;
+
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger for deletions
+CREATE TRIGGER clean_sequence_tracker
+AFTER DELETE ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION clean_label_sequence_tracker();</code></pre><div id="preview-9"></div></section><section class="artifact"><h3>adding-the-label-id-column-t-12.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="10">Download file</button></div><pre><code>-- Adding the label_id column to the label_definitions table
+ALTER TABLE label_definitions ADD COLUMN label_id INT;
+
+-- Create a table to track the sequence numbers for each group
+CREATE TABLE label_sequence_tracker (
+    taxonomy TEXT,
+    model TEXT,
+    index_name TEXT,
+    last_value INT,
+    PRIMARY KEY (taxonomy, model, index_name)
+);
+
+-- Trigger function for inserts that updates the label_id column
+CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+DECLARE
+    current_value INT;
+BEGIN
+    SELECT last_value INTO current_value FROM label_sequence_tracker
+    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+
+    IF FOUND THEN
+        UPDATE label_sequence_tracker SET last_value = current_value + 1
+        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+        NEW.label_id := current_value + 1;
+    ELSE
+        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)
+        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);
+        NEW.label_id := 0;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger for handling inserts
+CREATE TRIGGER set_unique_sequence_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();
+
+-- Trigger function for deletions to clean up the sequence tracker
+CREATE OR REPLACE FUNCTION clean_label_sequence_tracker()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM label_definitions WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name) THEN
+        DELETE FROM label_sequence_tracker
+        WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;
+    END IF;
+
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger for handling deletions
+CREATE TRIGGER clean_sequence_tracker
+AFTER DELETE ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION clean_label_sequence_tracker();</code></pre><div id="preview-10"></div></section><section class="artifact"><h3>check-if-the-label-id-column-13.sql</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="11">Download file</button></div><pre><code>-- Check if the label_id column exists and add it to the label_definitions table if it does not
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT FROM information_schema.columns 
+        WHERE table_name=&#39;label_definitions&#39; AND column_name=&#39;label_id&#39;
+    ) THEN
+        ALTER TABLE label_definitions ADD COLUMN label_id INT;
+    END IF;
+END $$;
+
+-- Create a sequence tracker table if it does not exist
+CREATE TABLE IF NOT EXISTS label_sequence_tracker (
+    taxonomy TEXT,
+    model TEXT,
+    index_name TEXT,
+    last_value INT,
+    PRIMARY KEY (taxonomy, model, index_name)
+);
+
+-- Trigger function for inserts that updates the label_id column
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT * FROM pg_proc WHERE proname = &#39;update_label_value&#39;) THEN
+        CREATE OR REPLACE FUNCTION update_label_value()
+        RETURNS TRIGGER AS $$
+        DECLARE
+            current_value INT;
+        BEGIN
+            SELECT last_value INTO current_value FROM label_sequence_tracker
+            WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+
+            IF FOUND THEN
+                UPDATE label_sequence_tracker SET last_value = current_value + 1
+                WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+                NEW.label_id := current_value + 1;
+            ELSE
+                INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)
+                VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);
+                NEW.label_id := 0;
+            END IF;
+
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+    END IF;
+END $$;
+
+-- Trigger for handling inserts
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT * FROM pg_trigger WHERE tgname = &#39;set_unique_sequence_value&#39;
+    ) THEN
+        CREATE TRIGGER set_unique_sequence_value
+        BEFORE INSERT ON label_definitions
+        FOR EACH ROW
+        EXECUTE FUNCTION update_label_value();
+    END IF;
+END $$;
+
+-- Trigger function for deletions to clean up the sequence tracker
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT * FROM pg_proc WHERE proname = &#39;clean_label_sequence_tracker&#39;) THEN
+        CREATE OR REPLACE FUNCTION clean_label_sequence_tracker()
+        RETURNS TRIGGER AS $$
+        BEGIN
+            IF NOT EXISTS (
+                SELECT 1 FROM label_definitions 
+                WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name
+            ) THEN
+                DELETE FROM label_sequence_tracker
+                WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;
+            END IF;
+
+            RETURN OLD;
+        END;
+        $$ LANGUAGE plpgsql;
+    END IF;
+END $$;
+
+-- Trigger for handling deletions
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT * FROM pg_trigger WHERE tgname = &#39;clean_sequence_tracker&#39;
+    ) THEN
+        CREATE TRIGGER clean_sequence_tracker
+        AFTER DELETE ON label_definitions
+        FOR EACH ROW
+        EXECUTE FUNCTION clean_label_sequence_tracker();
+    END IF;
+END $$;</code></pre><div id="preview-11"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">in a postgress table, how can I create a sequence that will be a running sequence and unique but a combination of two columns. say I have a table called label_definitions, with columns taxonomy, value, model and index_name. I want to have a unique running sequence for the value column on a unique combination of taxonomy, model and index_name</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To achieve a unique, running sequence for the `value` column in your PostgreSQL table `label_definitions`, based on a unique combination of the `taxonomy`, `model`, and `index_name` columns, you can use a combination of a sequence object and a trigger. Here’s how you can do it:
+
+1. **Create a Sequence**: This will generate a running number that you can use for sequencing.
+
+```sql
+CREATE SEQUENCE label_value_seq;
+```
+
+2. **Create a Trigger Function**: This function will be executed every time a row is inserted into the table. It will generate a unique value for the `value` column based on the `taxonomy`, `model`, and `index_name`.
+
+```sql
+CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Generate a unique value using the sequence
+    NEW.value := CONCAT(NEW.taxonomy, &#39;-&#39;, NEW.model, &#39;-&#39;, NEW.index_name, &#39;-&#39;, NEXTVAL(&#39;label_value_seq&#39;));
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+3. **Create a Trigger**: Attach the trigger to the `label_definitions` table so that it calls the function every time a row is inserted.
+
+```sql
+CREATE TRIGGER set_unique_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();
+```
+
+### How It Works:
+- The sequence `label_value_seq` continuously provides a unique number.
+- Before inserting a new row, the trigger `set_unique_value` fires and calls the `update_label_value()` function.
+- This function constructs a unique `value` by concatenating the fields `taxonomy`, `model`, and `index_name` with the next value from the sequence, ensuring that each entry in the `value` column is unique and contains a running sequence number.
+
+### Additional Considerations:
+- Ensure that the combined length of the concatenated fields plus the sequence does not exceed the maximum length of the `value` column.
+- Consider the performance implications if your table grows very large, as triggers can slow down data insertion due to the additional processing required.
+- If `taxonomy`, `model`, and `index_name` are not guaranteed to be non-null, you might need to handle potential NULL values appropriately in your concatenation logic within the trigger function.
+
+This setup ensures that every insert into your `label_definitions` table results in a unique and sequential identifier for the `value` column, based on the specified fields.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">please output this as one sql block</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Certainly! Here&#39;s the complete SQL script combining all the elements into one block to create the sequence, trigger function, and trigger for the `label_definitions` table in PostgreSQL:
+
+```sql
+-- Create a sequence for generating unique numbers
+CREATE SEQUENCE label_value_seq;
+
+-- Create a trigger function that updates the &#39;value&#39; column
+CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Generate a unique value for the &#39;value&#39; column
+    NEW.value := CONCAT(NEW.taxonomy, &#39;-&#39;, NEW.model, &#39;-&#39;, NEW.index_name, &#39;-&#39;, NEXTVAL(&#39;label_value_seq&#39;));
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create a trigger that invokes the function before each insert
+CREATE TRIGGER set_unique_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();
+```
+
+This SQL block is ready to be executed in your PostgreSQL environment to set up the automatic generation of a unique `value` for each new row based on the combination of `taxonomy`, `model`, and `index_name`, along with a running sequence number.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">i want th enew value just to be a unique running sequence. 0, 1, 2 not a string. I just want the value to be unique per grouping of taxonomy,model and index_name</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Ah, I see! You want to generate a unique running sequence number for each combination of `taxonomy`, `model`, and `index_name` in the `label_definitions` table. This involves using a slightly different approach where the sequence number is not global but specific to each group. Unfortunately, PostgreSQL doesn&#39;t support automatic sequences per group directly, so we need to simulate this behavior using a custom approach.
+
+You can achieve this using a combination of a table to keep track of the sequence numbers for each group and a trigger to update the sequence. Here’s how you can set it up:
+
+1. **Create a Table to Track Sequences**: This table will store the last sequence number for each unique group.
+
+```sql
+CREATE TABLE label_sequence_tracker (
+    taxonomy TEXT,
+    model TEXT,
+    index_name TEXT,
+    last_value INT,
+    PRIMARY KEY (taxonomy, model, index_name)
+);
+```
+
+2. **Create a Trigger Function**: This function will check if there&#39;s an existing entry for the combination of `taxonomy`, `model`, and `index_name`. If it exists, it will increment the `last_value`; if not, it will create a new entry starting from 0.
+
+```sql
+CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+DECLARE
+    current_value INT;
+BEGIN
+    -- Check if the group already has an entry and update or insert accordingly
+    SELECT last_value INTO current_value FROM label_sequence_tracker
+    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+
+    IF FOUND THEN
+        -- Increment the existing sequence number for this group
+        UPDATE label_sequence_tracker SET last_value = current_value + 1
+        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+        NEW.value := current_value + 1;
+    ELSE
+        -- Start a new sequence for a new group
+        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)
+        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);
+        NEW.value := 0;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+3. **Create a Trigger**: This will attach the trigger function to the table so that it&#39;s executed before each row is inserted.
+
+```sql
+CREATE TRIGGER set_unique_sequence_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();
+```
+
+### Combined SQL Block:
+
+```sql
+-- Create a table to track the sequence numbers for each group
+CREATE TABLE label_sequence_tracker (
+    taxonomy TEXT,
+    model TEXT,
+    index_name TEXT,
+    last_value INT,
+    PRIMARY KEY (taxonomy, model, index_name)
+);
+
+-- Create a trigger function to update the &#39;value&#39; column with a unique sequence number per group
+CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+DECLARE
+    current_value INT;
+BEGIN
+    -- Select the last sequence number for the current group
+    SELECT last_value INTO current_value FROM label_sequence_tracker
+    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+
+    IF FOUND THEN
+        -- If found, increment the sequence and update
+        UPDATE label_sequence_tracker SET last_value = current_value + 1
+        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+        NEW.value := current_value + 1;
+    ELSE
+        -- If not found, start at 0 and insert a new record
+        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)
+        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);
+        NEW.value := 0;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create a trigger that invokes the function before each insert
+CREATE TRIGGER set_unique_sequence_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();
+```
+
+This setup ensures that each combination of `taxonomy`, `model`, and `index_name` in `label_definitions` has its unique running sequence, which is tracked separately in the `label_sequence_tracker` table. Each group starts from `0` and increments by `1` for each new row added to that group.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">hmm if we remove a combination from the label_definitions table, then we should remove it from the tacker table</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To ensure that entries in the `label_sequence_tracker` table are removed when their corresponding group is no longer present in the `label_definitions` table, you&#39;ll need an additional mechanism to clean up the tracker table. This could be achieved through a trigger that runs on deletion from the `label_definitions` table. Here’s how you could set this up:
+
+1. **Create a Trigger Function for Deletion**: This function will remove the tracking entry if there are no more rows with the specific combination of `taxonomy`, `model`, and `index_name` in the `label_definitions` table after a deletion occurs.
+
+```sql
+CREATE OR REPLACE FUNCTION clean_label_sequence_tracker()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Check if there are remaining entries with the same group
+    IF NOT EXISTS (SELECT 1 FROM label_definitions WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name) THEN
+        -- Delete the sequence tracker for this group if no entries are left
+        DELETE FROM label_sequence_tracker
+        WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;
+    END IF;
+
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+2. **Create a Trigger for Deletion**: Attach this trigger to the `label_definitions` table to execute the cleanup function whenever a row is deleted.
+
+```sql
+CREATE TRIGGER clean_sequence_tracker
+AFTER DELETE ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION clean_label_sequence_tracker();
+```
+
+### Combined SQL Block with Deletion Mechanism:
+
+```sql
+-- Table to track the sequence numbers for each group
+CREATE TABLE label_sequence_tracker (
+    taxonomy TEXT,
+    model TEXT,
+    index_name TEXT,
+    last_value INT,
+    PRIMARY KEY (taxonomy, model, index_name)
+);
+
+-- Trigger function for updates
+CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+DECLARE
+    current_value INT;
+BEGIN
+    SELECT last_value INTO current_value FROM label_sequence_tracker
+    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+
+    IF FOUND THEN
+        UPDATE label_sequence_tracker SET last_value = current_value + 1
+        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+        NEW.value := current_value + 1;
+    ELSE
+        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)
+        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);
+        NEW.value := 0;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger for insertions
+CREATE TRIGGER set_unique_sequence_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();
+
+-- Trigger function for deletions
+CREATE OR REPLACE FUNCTION clean_label_sequence_tracker()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM label_definitions WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name) THEN
+        DELETE FROM label_sequence_tracker
+        WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;
+    END IF;
+
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger for deletions
+CREATE TRIGGER clean_sequence_tracker
+AFTER DELETE ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION clean_label_sequence_tracker();
+```
+
+This complete setup now handles both the creation of sequence numbers as new rows are added and the cleanup of the tracker entries when a specific combination of `taxonomy`, `model`, and `index_name` is fully removed from the `label_definitions` table.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">please also add to the script the creation of hte column label_id into label_definitions table , that will be populated from the sequence and the triggers</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Certainly! Let&#39;s include the addition of the `label_id` column to the `label_definitions` table in the complete SQL script. We&#39;ll set up the sequence, the triggers for inserting and updating the sequence, and also the mechanism to clean up the tracker table upon deletion.
+
+Here’s the revised SQL block:
+
+```sql
+-- Adding the label_id column to the label_definitions table
+ALTER TABLE label_definitions ADD COLUMN label_id INT;
+
+-- Create a table to track the sequence numbers for each group
+CREATE TABLE label_sequence_tracker (
+    taxonomy TEXT,
+    model TEXT,
+    index_name TEXT,
+    last_value INT,
+    PRIMARY KEY (taxonomy, model, index_name)
+);
+
+-- Trigger function for inserts that updates the label_id column
+CREATE OR REPLACE FUNCTION update_label_value()
+RETURNS TRIGGER AS $$
+DECLARE
+    current_value INT;
+BEGIN
+    SELECT last_value INTO current_value FROM label_sequence_tracker
+    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+
+    IF FOUND THEN
+        UPDATE label_sequence_tracker SET last_value = current_value + 1
+        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+        NEW.label_id := current_value + 1;
+    ELSE
+        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)
+        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);
+        NEW.label_id := 0;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger for handling inserts
+CREATE TRIGGER set_unique_sequence_value
+BEFORE INSERT ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION update_label_value();
+
+-- Trigger function for deletions to clean up the sequence tracker
+CREATE OR REPLACE FUNCTION clean_label_sequence_tracker()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM label_definitions WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name) THEN
+        DELETE FROM label_sequence_tracker
+        WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;
+    END IF;
+
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger for handling deletions
+CREATE TRIGGER clean_sequence_tracker
+AFTER DELETE ON label_definitions
+FOR EACH ROW
+EXECUTE FUNCTION clean_label_sequence_tracker();
+```
+
+### Explanation:
+- **Column Addition**: The `label_id` column is added to the `label_definitions` table to store the unique sequence number.
+- **Sequence Tracking**: A separate table `label_sequence_tracker` keeps track of the last value used for each combination of `taxonomy`, `model`, and `index_name`.
+- **Insert Trigger**: Before inserting a new row, the `update_label_value` function checks if a sequence already exists for the combination, increments it if it does, or creates a new entry starting at 0 if it doesn&#39;t.
+- **Deletion Trigger**: After deleting a row, the `clean_label_sequence_tracker` function checks if any rows with the same combination remain. If none remain, it cleans up the entry from the tracker table.
+
+This setup ensures that the `label_id` is correctly managed and cleaned up, maintaining the integrity and uniqueness of sequence numbers per group combination.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">please adjust this entire script to add ever element only if doesnt&#39; exist</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Certainly! Below is the modified SQL script where each element of the database—like the table, column, sequence, and trigger functions—are created only if they do not already exist. This avoids errors that might arise from attempting to recreate existing database objects.
+
+### Adjusted SQL Script:
+
+```sql
+-- Check if the label_id column exists and add it to the label_definitions table if it does not
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT FROM information_schema.columns 
+        WHERE table_name=&#39;label_definitions&#39; AND column_name=&#39;label_id&#39;
+    ) THEN
+        ALTER TABLE label_definitions ADD COLUMN label_id INT;
+    END IF;
+END $$;
+
+-- Create a sequence tracker table if it does not exist
+CREATE TABLE IF NOT EXISTS label_sequence_tracker (
+    taxonomy TEXT,
+    model TEXT,
+    index_name TEXT,
+    last_value INT,
+    PRIMARY KEY (taxonomy, model, index_name)
+);
+
+-- Trigger function for inserts that updates the label_id column
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT * FROM pg_proc WHERE proname = &#39;update_label_value&#39;) THEN
+        CREATE OR REPLACE FUNCTION update_label_value()
+        RETURNS TRIGGER AS $$
+        DECLARE
+            current_value INT;
+        BEGIN
+            SELECT last_value INTO current_value FROM label_sequence_tracker
+            WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+
+            IF FOUND THEN
+                UPDATE label_sequence_tracker SET last_value = current_value + 1
+                WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;
+                NEW.label_id := current_value + 1;
+            ELSE
+                INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)
+                VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);
+                NEW.label_id := 0;
+            END IF;
+
+            RETURN NEW;
+        END;
+        $$ LANGUAGE plpgsql;
+    END IF;
+END $$;
+
+-- Trigger for handling inserts
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT * FROM pg_trigger WHERE tgname = &#39;set_unique_sequence_value&#39;
+    ) THEN
+        CREATE TRIGGER set_unique_sequence_value
+        BEFORE INSERT ON label_definitions
+        FOR EACH ROW
+        EXECUTE FUNCTION update_label_value();
+    END IF;
+END $$;
+
+-- Trigger function for deletions to clean up the sequence tracker
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT * FROM pg_proc WHERE proname = &#39;clean_label_sequence_tracker&#39;) THEN
+        CREATE OR REPLACE FUNCTION clean_label_sequence_tracker()
+        RETURNS TRIGGER AS $$
+        BEGIN
+            IF NOT EXISTS (
+                SELECT 1 FROM label_definitions 
+                WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name
+            ) THEN
+                DELETE FROM label_sequence_tracker
+                WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;
+            END IF;
+
+            RETURN OLD;
+        END;
+        $$ LANGUAGE plpgsql;
+    END IF;
+END $$;
+
+-- Trigger for handling deletions
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT * FROM pg_trigger WHERE tgname = &#39;clean_sequence_tracker&#39;
+    ) THEN
+        CREATE TRIGGER clean_sequence_tracker
+        AFTER DELETE ON label_definitions
+        FOR EACH ROW
+        EXECUTE FUNCTION clean_label_sequence_tracker();
+    END IF;
+END $$;
+```
+
+### Script Explanation:
+
+- **Column Addition**: The script uses a `DO` block to conditionally add the `label_id` column if it does not exist.
+- **Sequence Tracker Table**: The table creation statement uses `IF NOT EXISTS` to avoid creating the table if it already exists.
+- **Trigger Functions and Triggers**: Conditional checks for the existence of functions and triggers are wrapped in `DO` blocks, ensuring that they&#39;re created only if they do not already exist.
+
+This script should be safe to run in an environment where some of the components may already be set up without causing any conflicts or errors.</div></article><p class="thread-meta">Source: <a href="https://zenodo.org/records/16392320">NAIST-SE/DevGPT v10</a> · <a href="https://chat.openai.com/share/7ba381c1-f53c-41f7-93d1-54a61dbf19c1">Original shared conversation</a> · NAIST-SE/DevGPT v10</p><script type="application/json" id="artifact-data">[{"filename":"create-or-replace-function-u-2.sql","language":"sql","content":"CREATE OR REPLACE FUNCTION update_label_value()\nRETURNS TRIGGER AS $$\nBEGIN\n    -- Generate a unique value using the sequence\n    NEW.value := CONCAT(NEW.taxonomy, '-', NEW.model, '-', NEW.index_name, '-', NEXTVAL('label_value_seq'));\n    RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;"},{"filename":"create-trigger-set-unique-va-3.sql","language":"sql","content":"CREATE TRIGGER set_unique_value\nBEFORE INSERT ON label_definitions\nFOR EACH ROW\nEXECUTE FUNCTION update_label_value();"},{"filename":"create-a-sequence-for-genera-4.sql","language":"sql","content":"-- Create a sequence for generating unique numbers\nCREATE SEQUENCE label_value_seq;\n\n-- Create a trigger function that updates the 'value' column\nCREATE OR REPLACE FUNCTION update_label_value()\nRETURNS TRIGGER AS $$\nBEGIN\n    -- Generate a unique value for the 'value' column\n    NEW.value := CONCAT(NEW.taxonomy, '-', NEW.model, '-', NEW.index_name, '-', NEXTVAL('label_value_seq'));\n    RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- Create a trigger that invokes the function before each insert\nCREATE TRIGGER set_unique_value\nBEFORE INSERT ON label_definitions\nFOR EACH ROW\nEXECUTE FUNCTION update_label_value();"},{"filename":"create-table-label-sequence--5.sql","language":"sql","content":"CREATE TABLE label_sequence_tracker (\n    taxonomy TEXT,\n    model TEXT,\n    index_name TEXT,\n    last_value INT,\n    PRIMARY KEY (taxonomy, model, index_name)\n);"},{"filename":"create-or-replace-function-u-6.sql","language":"sql","content":"CREATE OR REPLACE FUNCTION update_label_value()\nRETURNS TRIGGER AS $$\nDECLARE\n    current_value INT;\nBEGIN\n    -- Check if the group already has an entry and update or insert accordingly\n    SELECT last_value INTO current_value FROM label_sequence_tracker\n    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;\n\n    IF FOUND THEN\n        -- Increment the existing sequence number for this group\n        UPDATE label_sequence_tracker SET last_value = current_value + 1\n        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;\n        NEW.value := current_value + 1;\n    ELSE\n        -- Start a new sequence for a new group\n        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)\n        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);\n        NEW.value := 0;\n    END IF;\n\n    RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;"},{"filename":"create-trigger-set-unique-se-7.sql","language":"sql","content":"CREATE TRIGGER set_unique_sequence_value\nBEFORE INSERT ON label_definitions\nFOR EACH ROW\nEXECUTE FUNCTION update_label_value();"},{"filename":"create-a-table-to-track-the--8.sql","language":"sql","content":"-- Create a table to track the sequence numbers for each group\nCREATE TABLE label_sequence_tracker (\n    taxonomy TEXT,\n    model TEXT,\n    index_name TEXT,\n    last_value INT,\n    PRIMARY KEY (taxonomy, model, index_name)\n);\n\n-- Create a trigger function to update the 'value' column with a unique sequence number per group\nCREATE OR REPLACE FUNCTION update_label_value()\nRETURNS TRIGGER AS $$\nDECLARE\n    current_value INT;\nBEGIN\n    -- Select the last sequence number for the current group\n    SELECT last_value INTO current_value FROM label_sequence_tracker\n    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;\n\n    IF FOUND THEN\n        -- If found, increment the sequence and update\n        UPDATE label_sequence_tracker SET last_value = current_value + 1\n        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;\n        NEW.value := current_value + 1;\n    ELSE\n        -- If not found, start at 0 and insert a new record\n        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)\n        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);\n        NEW.value := 0;\n    END IF;\n\n    RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- Create a trigger that invokes the function before each insert\nCREATE TRIGGER set_unique_sequence_value\nBEFORE INSERT ON label_definitions\nFOR EACH ROW\nEXECUTE FUNCTION update_label_value();"},{"filename":"create-or-replace-function-c-9.sql","language":"sql","content":"CREATE OR REPLACE FUNCTION clean_label_sequence_tracker()\nRETURNS TRIGGER AS $$\nBEGIN\n    -- Check if there are remaining entries with the same group\n    IF NOT EXISTS (SELECT 1 FROM label_definitions WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name) THEN\n        -- Delete the sequence tracker for this group if no entries are left\n        DELETE FROM label_sequence_tracker\n        WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;\n    END IF;\n\n    RETURN OLD;\nEND;\n$$ LANGUAGE plpgsql;"},{"filename":"create-trigger-clean-sequenc-10.sql","language":"sql","content":"CREATE TRIGGER clean_sequence_tracker\nAFTER DELETE ON label_definitions\nFOR EACH ROW\nEXECUTE FUNCTION clean_label_sequence_tracker();"},{"filename":"table-to-track-the-sequence--11.sql","language":"sql","content":"-- Table to track the sequence numbers for each group\nCREATE TABLE label_sequence_tracker (\n    taxonomy TEXT,\n    model TEXT,\n    index_name TEXT,\n    last_value INT,\n    PRIMARY KEY (taxonomy, model, index_name)\n);\n\n-- Trigger function for updates\nCREATE OR REPLACE FUNCTION update_label_value()\nRETURNS TRIGGER AS $$\nDECLARE\n    current_value INT;\nBEGIN\n    SELECT last_value INTO current_value FROM label_sequence_tracker\n    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;\n\n    IF FOUND THEN\n        UPDATE label_sequence_tracker SET last_value = current_value + 1\n        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;\n        NEW.value := current_value + 1;\n    ELSE\n        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)\n        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);\n        NEW.value := 0;\n    END IF;\n\n    RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- Trigger for insertions\nCREATE TRIGGER set_unique_sequence_value\nBEFORE INSERT ON label_definitions\nFOR EACH ROW\nEXECUTE FUNCTION update_label_value();\n\n-- Trigger function for deletions\nCREATE OR REPLACE FUNCTION clean_label_sequence_tracker()\nRETURNS TRIGGER AS $$\nBEGIN\n    IF NOT EXISTS (SELECT 1 FROM label_definitions WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name) THEN\n        DELETE FROM label_sequence_tracker\n        WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;\n    END IF;\n\n    RETURN OLD;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- Trigger for deletions\nCREATE TRIGGER clean_sequence_tracker\nAFTER DELETE ON label_definitions\nFOR EACH ROW\nEXECUTE FUNCTION clean_label_sequence_tracker();"},{"filename":"adding-the-label-id-column-t-12.sql","language":"sql","content":"-- Adding the label_id column to the label_definitions table\nALTER TABLE label_definitions ADD COLUMN label_id INT;\n\n-- Create a table to track the sequence numbers for each group\nCREATE TABLE label_sequence_tracker (\n    taxonomy TEXT,\n    model TEXT,\n    index_name TEXT,\n    last_value INT,\n    PRIMARY KEY (taxonomy, model, index_name)\n);\n\n-- Trigger function for inserts that updates the label_id column\nCREATE OR REPLACE FUNCTION update_label_value()\nRETURNS TRIGGER AS $$\nDECLARE\n    current_value INT;\nBEGIN\n    SELECT last_value INTO current_value FROM label_sequence_tracker\n    WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;\n\n    IF FOUND THEN\n        UPDATE label_sequence_tracker SET last_value = current_value + 1\n        WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;\n        NEW.label_id := current_value + 1;\n    ELSE\n        INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)\n        VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);\n        NEW.label_id := 0;\n    END IF;\n\n    RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- Trigger for handling inserts\nCREATE TRIGGER set_unique_sequence_value\nBEFORE INSERT ON label_definitions\nFOR EACH ROW\nEXECUTE FUNCTION update_label_value();\n\n-- Trigger function for deletions to clean up the sequence tracker\nCREATE OR REPLACE FUNCTION clean_label_sequence_tracker()\nRETURNS TRIGGER AS $$\nBEGIN\n    IF NOT EXISTS (SELECT 1 FROM label_definitions WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name) THEN\n        DELETE FROM label_sequence_tracker\n        WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;\n    END IF;\n\n    RETURN OLD;\nEND;\n$$ LANGUAGE plpgsql;\n\n-- Trigger for handling deletions\nCREATE TRIGGER clean_sequence_tracker\nAFTER DELETE ON label_definitions\nFOR EACH ROW\nEXECUTE FUNCTION clean_label_sequence_tracker();"},{"filename":"check-if-the-label-id-column-13.sql","language":"sql","content":"-- Check if the label_id column exists and add it to the label_definitions table if it does not\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT FROM information_schema.columns \n        WHERE table_name='label_definitions' AND column_name='label_id'\n    ) THEN\n        ALTER TABLE label_definitions ADD COLUMN label_id INT;\n    END IF;\nEND $$;\n\n-- Create a sequence tracker table if it does not exist\nCREATE TABLE IF NOT EXISTS label_sequence_tracker (\n    taxonomy TEXT,\n    model TEXT,\n    index_name TEXT,\n    last_value INT,\n    PRIMARY KEY (taxonomy, model, index_name)\n);\n\n-- Trigger function for inserts that updates the label_id column\nDO $$\nBEGIN\n    IF NOT EXISTS (SELECT * FROM pg_proc WHERE proname = 'update_label_value') THEN\n        CREATE OR REPLACE FUNCTION update_label_value()\n        RETURNS TRIGGER AS $$\n        DECLARE\n            current_value INT;\n        BEGIN\n            SELECT last_value INTO current_value FROM label_sequence_tracker\n            WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;\n\n            IF FOUND THEN\n                UPDATE label_sequence_tracker SET last_value = current_value + 1\n                WHERE taxonomy = NEW.taxonomy AND model = NEW.model AND index_name = NEW.index_name;\n                NEW.label_id := current_value + 1;\n            ELSE\n                INSERT INTO label_sequence_tracker (taxonomy, model, index_name, last_value)\n                VALUES (NEW.taxonomy, NEW.model, NEW.index_name, 0);\n                NEW.label_id := 0;\n            END IF;\n\n            RETURN NEW;\n        END;\n        $$ LANGUAGE plpgsql;\n    END IF;\nEND $$;\n\n-- Trigger for handling inserts\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT * FROM pg_trigger WHERE tgname = 'set_unique_sequence_value'\n    ) THEN\n        CREATE TRIGGER set_unique_sequence_value\n        BEFORE INSERT ON label_definitions\n        FOR EACH ROW\n        EXECUTE FUNCTION update_label_value();\n    END IF;\nEND $$;\n\n-- Trigger function for deletions to clean up the sequence tracker\nDO $$\nBEGIN\n    IF NOT EXISTS (SELECT * FROM pg_proc WHERE proname = 'clean_label_sequence_tracker') THEN\n        CREATE OR REPLACE FUNCTION clean_label_sequence_tracker()\n        RETURNS TRIGGER AS $$\n        BEGIN\n            IF NOT EXISTS (\n                SELECT 1 FROM label_definitions \n                WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name\n            ) THEN\n                DELETE FROM label_sequence_tracker\n                WHERE taxonomy = OLD.taxonomy AND model = OLD.model AND index_name = OLD.index_name;\n            END IF;\n\n            RETURN OLD;\n        END;\n        $$ LANGUAGE plpgsql;\n    END IF;\nEND $$;\n\n-- Trigger for handling deletions\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT * FROM pg_trigger WHERE tgname = 'clean_sequence_tracker'\n    ) THEN\n        CREATE TRIGGER clean_sequence_tracker\n        AFTER DELETE ON label_definitions\n        FOR EACH ROW\n        EXECUTE FUNCTION clean_label_sequence_tracker();\n    END IF;\nEND $$;"}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>

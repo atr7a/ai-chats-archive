@@ -1,0 +1,2371 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license arXiv:2403.13570v1 [cs.CV] — ChatGPT | Open Archive</title><meta name="description" content="create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license arXiv:2403.13570v1 [cs.CV] 20 Mar 2024 (eccv) Package eccv Warning: Package "><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/create-moels-in-torch-diffusers-license-arxiv-org-perpetual-non-excl-eab9478c/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license arXiv:2403.13570v1 [cs.CV] — ChatGPT | Open Archive"><meta property="og:description" content="create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license arXiv:2403.13570v1 [cs.CV] 20 Mar 2024 (eccv) Package eccv Warning: Package "><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/create-moels-in-torch-diffusers-license-arxiv-org-perpetual-non-excl-eab9478c/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license arXiv:2403.13570v1 [cs.CV] — ChatGPT | Open Archive"><meta name="twitter:description" content="create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license arXiv:2403.13570v1 [cs.CV] 20 Mar 2024 (eccv) Package eccv Warning: Package "><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license arXiv:2403.13570v1 [cs.CV]","description":"create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license arXiv:2403.13570v1 [cs.CV] 20 Mar 2024 (eccv) Package eccv Warning: Package ","url":"https://ai-chats-archive.vercel.app/chat/create-moels-in-torch-diffusers-license-arxiv-org-perpetual-non-excl-eab9478c/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, design-frontend, programming, research-analysis","dateModified":"March 23, 2024","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license arXiv:2403.13570v1 [cs.CV]</h1><p class="lead">create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license arXiv:2403.13570v1 [cs.CV] 20 Mar 2024 (eccv) Package eccv Warning: Package </p><div class="thread-meta"><span>Quality 100/100</span><span>10 messages</span><span>13 code blocks</span><span>CC-BY-4.0</span></div><h2>Outputs</h2><section class="artifact"><h3>import-torch-1.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button></div><pre><code>import torch
+from torch import nn
+from torchvision.models import vit_b_16
+
+class Static3DHeadSynthesizer(nn.Module):
+    def __init__(self):
+        super(Static3DHeadSynthesizer, self).__init__()
+        self.encoder = vit_b_16(pretrained=True)  # Using a Vision Transformer as the encoder
+        self.decoder = nn.Sequential(
+            nn.Linear(768, 1024),  # Assuming 768 is the output feature size of the encoder
+            nn.ReLU(),
+            nn.Linear(1024, 768),  # Output to match tri-plane size for NeRF
+        )
+
+    def forward(self, x):
+        encoded_features = self.encoder(x)
+        tri_planes = self.decoder(encoded_features)
+        return tri_planes
+
+# Assuming usage
+model = Static3DHeadSynthesizer()
+# Input image tensor shape should be compatible with the model&#39;s requirements
+input_tensor = torch.rand((1, 3, 224, 224))  # Example input tensor
+output = model(input_tensor)
+assert output.shape == (1, 768), &quot;Output shape should match the expected tri-plane size&quot;</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>import-torch-2.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>import torch
+from torch import nn
+from torchvision.models import vit_b_16
+
+class CrossAttention(nn.Module):
+    def __init__(self, embed_dim):
+        super(CrossAttention, self).__init__()
+        self.attention = nn.MultiheadAttention(embed_dim=embed_dim, num_heads=12)
+
+    def forward(self, query, key, value):
+        return self.attention(query, key, value)[0]
+
+class MotionAware4DHeadSynthesizer(nn.Module):
+    def __init__(self):
+        super(MotionAware4DHeadSynthesizer, self).__init__()
+        self.encoder = vit_b_16(pretrained=True)  # Vision Transformer as the backbone
+        self.cross_attention = CrossAttention(embed_dim=768)  # Embedding dimension matching ViT
+        self.decoder = nn.Sequential(
+            nn.Linear(768, 1024),
+            nn.ReLU(),
+            nn.Linear(1024, 768),  # Tri-plane size
+        )
+
+    def forward(self, x, motion_embedding):
+        encoded_features = self.encoder(x)
+        
+        # Motion embedding reshaped to match the cross-attention query format
+        motion_query = motion_embedding.unsqueeze(1)
+        attended_features = self.cross_attention(motion_query, encoded_features, encoded_features)
+        
+        tri_planes = self.decoder(attended_features.squeeze(1))
+        return tri_planes
+
+# Assuming usage
+model = MotionAware4DHeadSynthesizer()
+input_tensor = torch.rand((1, 3, 224, 224))  # Example input tensor
+motion_embedding = torch.rand((1, 768))  # Example motion embedding
+output = model(input_tensor, motion_embedding)
+
+# Ensure the output dimensions are correct
+assert output.shape == (1, 768), &quot;Output shape should match the expected tri-plane size&quot;</code></pre><div id="preview-1"></div></section><section class="artifact"><h3>class-multiviewsynthesizer-n-3.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="2">Download file</button></div><pre><code>class MultiViewSynthesizer(nn.Module):
+    def __init__(self, base_synthesizer):
+        super(MultiViewSynthesizer, self).__init__()
+        self.base_synthesizer = base_synthesizer
+
+    def forward(self, x, viewpoints):
+        # Generate multi-view images by synthesizing the head from different viewpoints
+        synthesized_views = []
+        for viewpoint in viewpoints:
+            synthesized_view = self.base_synthesizer(x, viewpoint)
+            synthesized_views.append(synthesized_view)
+        return torch.stack(synthesized_views)</code></pre><div id="preview-2"></div></section><section class="artifact"><h3>class-crossviewreenactment-n-4.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="3">Download file</button></div><pre><code>class CrossViewReenactment(nn.Module):
+    def __init__(self, synthesizer):
+        super(CrossViewReenactment, self).__init__()
+        self.synthesizer = synthesizer
+
+    def forward(self, source_image, driving_motion, viewpoints):
+        # Generate synthesized views based on the driving motion and viewpoints
+        synthesized_views = []
+        for viewpoint in viewpoints:
+            motion_embedding = driving_motion  # This would be extracted from a driving frame in practice
+            synthesized_view = self.synthesizer(source_image, motion_embedding, viewpoint)
+            synthesized_views.append(synthesized_view)
+        return torch.stack(synthesized_views)</code></pre><div id="preview-3"></div></section><section class="artifact"><h3>def-train-model-data-loader--5.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="4">Download file</button></div><pre><code>def train(model, data_loader, optimizer, num_epochs):
+    model.train()
+    for epoch in range(num_epochs):
+        for batch in data_loader:
+            source_images, driving_images, viewpoints = batch
+            
+            # Forward pass
+            synthesized_views = model(source_images, driving_images, viewpoints)
+            
+            # Compute loss
+            loss = compute_loss(synthesized_views, driving_images, viewpoints)
+            
+            # Backward pass and optimize
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
+
+def compute_loss(synthesized_views, driving_images, viewpoints):
+    # Loss computation would involve comparing synthesized views with target views,
+    # enforcing geometric and appearance consistency, and ensuring motion accuracy.
+    # Placeholder for actual loss computation logic
+    return torch.randn(1)</code></pre><div id="preview-4"></div></section><section class="artifact"><h3>class-motionembeddingextract-6.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="5">Download file</button></div><pre><code>class MotionEmbeddingExtractor(nn.Module):
+    def __init__(self):
+        super(MotionEmbeddingExtractor, self).__init__()
+        # Placeholder for motion embedding network architecture
+        self.extractor = nn.Sequential(
+            nn.Linear(1024, 512),
+            nn.ReLU(),
+            nn.Linear(512, 256),
+        )
+
+    def forward(self, image):
+        return self.extractor(image)</code></pre><div id="preview-5"></div></section><section class="artifact"><h3>from-torchvision-models-impo-7.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="6">Download file</button></div><pre><code>from torchvision.models import vit_b_16
+
+   class VisionTransformerBackbone(nn.Module):
+       def __init__(self):
+           super().__init__()
+           self.vit = vit_b_16(pretrained=True)
+
+       def forward(self, x):
+           return self.vit(x)</code></pre><div id="preview-6"></div></section><section class="artifact"><h3>class-triplanegenerator-nn-m-8.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="7">Download file</button></div><pre><code>class TriplaneGenerator(nn.Module):
+       def __init__(self, feature_dim, triplane_dim):
+           super().__init__()
+           self.fc_layers = nn.Sequential(
+               nn.Linear(feature_dim, 1024),
+               nn.ReLU(),
+               nn.Linear(1024, triplane_dim)
+           )
+
+       def forward(self, features):
+           return self.fc_layers(features)</code></pre><div id="preview-7"></div></section><section class="artifact"><h3>def-generate-pseudo-multi-vi-9.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="8">Download file</button></div><pre><code>def generate_pseudo_multi_view(synthesizer, video_frames, camera_poses):
+       multi_view_frames = []
+       for frame in video_frames:
+           for pose in camera_poses:
+               pseudo_view = synthesizer(frame, pose)
+               multi_view_frames.append(pseudo_view)
+       return multi_view_frames</code></pre><div id="preview-8"></div></section><section class="artifact"><h3>def-cross-view-self-reenactm-10.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="9">Download file</button></div><pre><code>def cross_view_self_reenactment(model, source_frame, driving_frames, camera_poses):
+       synthesized_frames = []
+       for pose in camera_poses:
+           for driving_frame in driving_frames:
+               synthesized_frame = model(source_frame, driving_frame, pose)
+               synthesized_frames.append(synthesized_frame)
+       return synthesized_frames</code></pre><div id="preview-9"></div></section><section class="artifact"><h3>class-motionawaresynthesizer-11.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="10">Download file</button></div><pre><code>class MotionAwareSynthesizer(nn.Module):
+       def __init__(self, feature_extractor, triplane_generator, motion_encoder):
+           super().__init__()
+           self.feature_extractor = feature_extractor
+           self.triplane_generator = triplane_generator
+           self.motion_encoder = motion_encoder
+
+       def forward(self, source_image, driving_image):
+           source_features = self.feature_extractor(source_image)
+           driving_features = self.motion_encoder(driving_image)
+           combined_features = source_features + driving_features  # Example combination logic
+           triplanes = self.triplane_generator(combined_features)
+           return triplanes</code></pre><div id="preview-10"></div></section><section class="artifact"><h3>def-train-model-model-optimi-12.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="11">Download file</button></div><pre><code>def train_model(model, optimizer, data_loader, epochs):
+       for epoch in range(epochs):
+           for batch in data_loader:
+               source_images, driving_images, camera_poses = batch
+               optimizer.zero_grad()
+               loss = 0
+               for source, driving in zip(source_images, driving_images):
+                   synthesized_views = cross_view_self_reenactment(model, source, driving, camera_poses)
+                   loss += compute_loss(synthesized_views, driving, camera_poses)
+               loss.backward()
+               optimizer.step()</code></pre><div id="preview-11"></div></section><section class="artifact"><h3>import-torch-13.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="12">Download file</button></div><pre><code>import torch
+import torch.nn as nn
+import torch.optim as optim
+
+class Full4DHeadSynthesizer(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.feature_extractor = VisionTransformerBackbone()
+        self.triplane_generator = TriplaneGenerator(768, 2048)  # Example dimensions
+        self.motion_encoder = MotionEmbeddingExtractor()
+        self.renderer = NeRFRenderer()  # Placeholder for a Neural Radiance Field renderer
+
+    def forward(self, source_image, driving_image):
+        source_features = self.feature_extractor(source_image)
+        motion_features = self.motion_encoder(driving_image)
+        combined_features = torch.cat((source_features, motion_features), dim=1)
+        triplanes = self.triplane_generator(combined_features)
+        rendered_output = self.renderer(triplanes)  # Render the final image from triplanes
+        return rendered_output
+
+# Example training loop
+def train_model(model, optimizer, data_loader, epochs):
+    for epoch in range(epochs):
+        for batch in data_loader:
+            source_images, driving_images = batch
+            optimizer.zero_grad()
+            loss = 0
+            for source, driving in zip(source_images, driving_images):
+                output = model(source, driving)
+                loss += compute_loss(output, source, driving)  # Placeholder for loss computation
+            loss.backward()
+            optimizer.step()
+
+# Instantiate model and optimizer
+model = Full4DHeadSynthesizer()
+optimizer = optim.Adam(model.parameters(), lr=1e-4)
+
+# Placeholder for data loader
+data_loader = DataLoader(...)  # Assume a DataLoader is defined
+
+# Train the model
+train_model(model, optimizer, data_loader, epochs=10)</code></pre><div id="preview-12"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">create moels in torch /diffusers License: arXiv.org perpetual non-exclusive license
+arXiv:2403.13570v1 [cs.CV] 20 Mar 2024
+(eccv) Package eccv Warning: Package ‘hyperref’ is loaded with option ‘pagebackref’, which is *not* recommended for camera-ready version
+
+1
+Portrait4D-v2: Pseudo Multi-View Data Creates Better 4D Head Synthesizer
+Yu Deng
+Duomin Wang
+Baoyuan Wang
+Abstract
+In this paper, we propose a novel learning approach for feed-forward one-shot 4D head avatar synthesis. Different from existing methods that often learn from reconstructing monocular videos guided by 3DMM, we employ pseudo multi-view videos to learn a 4D head synthesizer in a data-driven manner, avoiding reliance on inaccurate 3DMM reconstruction that could be detrimental to the synthesis performance. The key idea is to first learn a 3D head synthesizer using synthetic multi-view images to convert monocular real videos into multi-view ones, and then utilize the pseudo multi-view videos to learn a 4D head synthesizer via cross-view self-reenactment. By leveraging a simple vision transformer backbone with motion-aware cross-attentions, our method exhibits superior performance compared to previous methods in terms of reconstruction fidelity, geometry consistency, and motion control accuracy. We hope our method offers novel insights into integrating 3D priors with 2D supervisions for improved 4D head avatar creation.
+
+Keywords: Head avatar Video reenactment NeRF
+1Introduction
+One-shot head avatar synthesis has garnered significant attention in recent years among computer vision and graphics community. Its typical problem setting is to generate photorealistic portrait videos given a source image for appearance and a series of driving motions (from videos) for animation. Over time, the technical solution has witnessed a paradigm shift from leveraging 2D generative models [40, 4, 44, 49, 13] to animatable 3D (i.e., 4D) synthesizers [26, 30, 51, 41], where the latter maintain better geometry consistency under significant head motions and support free-view rendering favored in AR/VR scenarios.
+
+Different from 2D-based methods that directly generate 2D frames via neural networks, 3D approaches synthesize head avatars in 3D space and leverage camera projection from 3D to 2D to produce the final result. While the 2D methods are often learned in a self-supervised manner using monocular videos [4, 44], the 3D counterparts are difficult to follow a similar procedure due to the scarcity of 3D data. Learning the 3D approaches via weak supervisions from the monocular videos often turns to be highly ill-posed without resorting to proper 3D priors. Although plenty of existing methods [26, 34, 30, 51, 31] utilize head models such as 3D Morphable Models (3DMMs) [37, 29, 2] to help alleviate this problem, the inaccuracy of monocular 3DMM reconstructors [12, 14] and the limited expressiveness of a 3DMM itself often restrict them from synthesizing lifelike head avatars.
+
+Ideally, if we have access to large-scale multi-view videos, it is possible to learn an image-to-4D synthesizer in a data-driven manner following recent successes in the 3D reconstruction field [42, 19, 28, 58]. However, collecting such large amount of data with enough diversity for learning a generalizable head synthesizer can be impractical. A recent method Portrait4D [11] learns a 4D GAN in advance to synthesize large-scale multi-view data for training, yet the learned 4D GAN still requires 3DMM for expression control which is less vivid than real data.
+
+Refer to caption
+Figure 1:Our method utilizes a feed-forward 4D head synthesizer to create photorealistic head avatars from a single source image. The facial expressions and neck pose of the 3D heads can be precisely controlled by another driving frame (e.g., see the mouth, eye gaze, and forehead wrinkles). The synthesized results also support free-view rendering, thanks to the underlying accurate head geometries. Best viewed with zoom-in.
+This paper suggests a more practical way for learning a one-shot 4D head synthesizer using pseudo multi-view videos. The key intuition is to turn existing monocular videos into multi-view ones by learning a static head novel view synthesizer (i.e. 3D synthesizer) in advance. This brings us several advantages: (1) Monocular videos exhibit high scalability for learning a generalizable head synthesizer thanks to an easy access to public datasets [36, 56, 46] and Internet videos. (2) Monocular head novel view synthesis has been proven achievable through knowledge distillation from a 3D GAN learned solely with in-the-wild images [42], thereby enabling the creation of multi-view videos from monocular inputs with minimal effort. (3) Multi-view videos would facilitate geometry learning and enable using motion representation learned from expressive data beyond 3DMM description. These factors help us avoid a heavy reliance on 3DMM for geometry reconstruction [26, 6], expression manipulation [30, 48, 31], or pose estimation [30, 34, 51], leading to a faithful 4D head synthesizer with accurate geometry prediction and vivid motion control (see Fig. 1).
+
+Specifically, we adopt a vision-transformer-based encoder-decoder architecture for the head synthesizer following Portrait4D [11] to predict triplane-based head NeRF [5, 35] from a source image. A motion embedding [43] extracted from a driving image is responsible for controlling expression of the predicted tri-planes via motion-related cross-attention layers. At the first stage, we disable all motion-related layers and enforce the synthesizer to learn static tri-plane reconstruction from source images using synthetic data from a pre-trained 3D GAN [11]. This yields a powerful 3D head synthesizer that can well generalize to real data. At the second stage, we start from the 3D synthesizer and activate all the motion-related components to learn the full model using real videos. We maintain a fixed copy of the pre-trained 3D synthesizer and use it to transform monocular video frames into multi-view ones for cross-view self-reenactment, where we extract motion embedding from a driving frame at an arbitrary viewpoint and learn to reconstruct the same frame from a different random perspective. This way, the geometry priors of the 3D synthesizer can be seamlessly distilled into the full 4D head synthesizer meanwhile detailed motion control can be learned via the self-reenacting process on real videos. Considering that the 3D synthesizer is imperfect, we focus more on reconstructing the original real driving frames and treat any other synthetic multi-view frames as regularization.
+
+It is worth emphasizing that our intention is not to design an advanced network architecture but to explore a novel learning paradigm suitable for one-shot 4D head synthesis by creating pseudo multi-view videos from existing monocular ones. This yields a fundamental difference between our method and the previous ones that learn from reconstructing monocular video frames [30, 51, 41, 48, 6]. Certainly, our learning paradigm can be incorporated into these frameworks as well. We demonstrate that by simply using a transformer backbone following [11], our method (i.e., Portrait4D-v2) largely outperforms previous approaches in terms of reconstruction fidelity, geometry consistency, and motion control accuracy. We hope that our method will serve as inspiration for future works, encouraging a more seamless integration of 3D priors with in-the-wild 2D data for creating generalizable 4D head avatar synthesizers.
+
+2Related Work
+We review approaches falling in the scenario of one-shot head avatar synthesis, which perform subject-agnostic head creation and animation given a single appearance image. We categorize them into 2D-based and 3D-aware ones, depending on whether or not they leverage an explicit camera model for rendering.
+
+2D-based talking head generation.
+The success of CNNs in image generation [21, 25] have given rise to plenty of approaches leveraging 2D networks for direct head image synthesis [4, 44, 15]. A common strategy among them is to interwine the latent features of appearance and motion within the 2D generative network to achieve photorealisitic and animatable image generation. An earlier work [52] injects appearance embedding into a U-Net backbone via AdaIN [20] to transfer driving landmarks to reenacted images. [4] and follow-up works [55, 43] learn disentangled latent representations of appearance and motion as input to a StyleGAN-like [25] generator. A prevailing trend in recent methods [40, 44, 38, 17, 13, 53] involves enforcing warping field onto intermediate appearance feature maps, leveraging the inherent characteristics of facial movements. However, these methods fall short in maintaining the head geometry consistency under large pose changes due to a lack of 3D understanding. While some methods [44, 13] introduce 3D inductive bias into the framework, they cannot fully alleviate the inconsistency issue with their learned non-physical projection process from 3D to 2D. In addition, none of the above methods support free-view rendering owing to the absence of an explicit camera model.
+
+3D-aware head avatar synthesis.
+To allow free-view rendering with more strict 3D consistency, recent works incorporate 3D representations and perspective camera projection into the head image synthesis process. Earlier methods [47, 26] utilize morphable meshes to represent head geometries and textures, and successive works [18, 34, 30, 51, 31, 6, 48] leverage more advanced representations such as NeRFs [35, 5] to better model hairs and other accessories. Notably, introducing the 3D representations poses significant challenges for the model to learn monocular 3D reconstruction and animation from 2D videos, which is highly ill-posed without leveraging 3D priors or multi-view data. Consequently, some methods [18, 57] resort to multi-view videos collected from constrained environment as supervision, yet the limited diversity of the training data restricts their generalizability to unconstrained images. Another line of works stick to in-the-wild videos as supervision and leverage monocular 3DMM reconstructors [12, 14, 9] to facilitate 3D geometry and motion learning, by using reconstructed 3DMM meshes for head modeling [47, 26], estimating camera poses for feature transformation [30] and image rendering [34, 51], or utilizing 3DMM expressions for animation synthesis [30, 31, 6, 48]. Nevertheless, the limited reconstruction accuracy and expressiveness of 3DMM hinder them from synthesizing faithful head avatars. [41] avoids using 3DMM and achieves expression disentanglement in a data-driven manner leveraging a 3D head synthesizer [42] for pose canonicalization. Still, it uses monocular videos as supervision which differs from our learning paradigm. A recent method Portrait4D [11] learns from synthetic data of multi views. However, its data is generated by a 4D GAN with 3DMM-based expression control, which exhibits a non-negligible domain gap when compared to real videos of subtle facial expressions, and thus can limit the generalizability of the learned model.
+
+3Preliminaries: Triplane-Based 3D Representation
+We follow previous successes [5, 30, 42, 11] to model 3D head via a triplane-based NeRF representation [5]. Tri-plane depicts a 3D volumetric space using three orthogonal 2D feature planes 
+𝐓
+�
+⁢
+�
+,
+𝐓
+�
+⁢
+�
+,
+𝐓
+�
+⁢
+�
+, each representing projected 3D features onto corresponding axis-aligned planes 
+�
+⁢
+�
+,
+�
+⁢
+�
+,
+�
+⁢
+�
+, respectively. Given a point 
+𝐱
+∈
+ℝ
+3
+, its volume density 
+�
+∈
+ℝ
+ and color 
+𝐜
+∈
+ℝ
+�
+�
+ can be decoded from the tri-plane via:
+
+(
+𝐜
+,
+�
+)
+=
+MLP
+⁢
+(
+𝐓
+�
+⁢
+�
+⁢
+(
+𝐱
+)
++
+𝐓
+�
+⁢
+�
+⁢
+(
+𝐱
+)
++
+𝐓
+�
+⁢
+�
+⁢
+(
+𝐱
+)
+)
+,
+(1)
+where 
+𝐓
+⋅
+⁢
+(
+𝐱
+)
+ denotes projecting 
+𝐱
+ onto the corresponding plane for feature acquisition, and 
+MLP
+ decodes the summed feature to the final radiance (i.e., color and density). Following volume rendering process [23] as in NeRF [35], one can obtain a 2D feature image 
+�
+�
+ (usually the first three channels represent RGB color) from the 3D space by accumulating radiance of each point along rays from a given camera viewpoint 
+𝜽
+. The rendered image 
+�
+�
+ is then sent into a 2D super-resolution module [5, 45] yielding a final synthesized image 
+�
+ at a higher resolution. For brevity, we use a single renderer 
+ℛ
+ to represent the above rendering process from the tri-plane 
+𝐓
+ to the final image 
+�
+, leading to 
+�
+=
+ℛ
+⁢
+(
+𝐓
+,
+𝜽
+)
+.
+
+4Method
+Our goal is to synthesize an animatable 3D head represented by the tri-plane 
+𝐓
+ from a source image 
+�
+^
+�
+, where 
+𝐓
+ faithfully reconstructs the source appearance and its head motion mimics that from another driving image 
+�
+^
+�
+. We adopt the feed-forward backbone of Portrait4D [11] which directly predicts 
+𝐓
+ from the input images via a transformer-based reconstructor 
+Ψ
+ (Sec. 4.1). To learn 
+Ψ
+ for faithful head avatar synthesis, we create pseudo multi-view videos from monocular ones as supervision, by first learning a 3D head synthesizer 
+Ψ
+3
+⁢
+�
+ to generate novel views of each video frame (Sec. 4.2), and then leveraging the synthesized multi-view videos to perform cross-view self-reenactment for training 
+Ψ
+ (Sec. 4.3). Figure 2 shows the overview and we describe each part in detail below.
+
+4.1Revisiting Portrait4D Reconstructor
+We begin by revisiting the tri-plane reconstructor 
+Ψ
+ of Portrait4D which uses a hybrid structure of CNNs and Vision Transformer (ViT) blocks. Specifically, two CNN encoders are first leveraged to extract global and detail appearance feature maps from the source image, respectively. The global feature map is then sent to several ViT blocks for pose canonicalization, and further concatenated with the detail feature map and fed into a ViT decoder with convolutions to generate the final tri-plane 
+𝐓
+. To inject motion information for reenactment, Portrait4D introduces additional cross-attention layers into each canonicalization ViT block, where the cross-attentions in the first several blocks receive motion embedding 
+𝒗
+�
+ of the source image for expression neutralization and the remaining receive that of the driving image (i.e., 
+𝒗
+�
+) for reenactment (see Fig. 2). For faithful expression reconstruction, Portrait4D leverages a pre-trained 2D motion encoder 
+�
+�
+⁢
+�
+⁢
+�
+ [43] learned from video reenactment to extract the motion embedding.
+
+Refer to caption
+Figure 2:Overview of our approach. Given a monocular training video, we first leverage a pre-trained 3D synthesizer 
+Ψ
+3
+⁢
+�
+ to turn each driving frame within the video into multi-view one, and then use the pseudo multi-view driving frames and a source frame sampled from the original video to perform cross-view self-reenactment for learning a feed-forward 4D head synthesizer 
+Ψ
+. After training, 
+Ψ
+ can synthesize an animatable 3D head given two arbitrary images as the source and driving, respectively.
+Characteristics of the reconstructor.
+An advantage of 
+Ψ
+ is that it is purely data-driven without being restricted by 3DMM-related inductive bias as in many previous approaches [30, 51, 48]. However, it also necessitates extensive and precise 3D data for effective training of the 4D head synthesizer. Otherwise, the network is inclined to synthesize 3D head with flattened geometries (see Fig. 7). Portrait4D addresses this challenge by training on 4D synthetic data generated by a pre-trained GAN [11], yet the synthesized expressions remain confined to the 3DMM description space which cannot fully exploit the expressive capability of the motion embedding. Besides, the synthetic identities have domain gaps with the real ones which can be detrimental to the model’s generalizability.
+
+Refer to caption
+(a)
+Refer to caption
+(b)
+Figure 3:(a) Self-reconstruction comparison between 
+Ψ
+3
+⁢
+�
+ and [11] learned with the same data. 
+Ψ
+3
+⁢
+�
+ yields better reconstruction fidelity. (b) 
+Ψ
+3
+⁢
+�
+ learned using static images is capable of maintaining geometry consistency across different frames within a video clip.
+An interesting observation is that if we remove the motion-related cross-attentions in 
+Ψ
+ and use the same synthetic data from Portrait4D to train a static 3D head synthesizer1, it can well generalize to real images with nuanced expressions hard to be described by 3DMM, as shown in Fig. 2(a). This inspires us that instead of generating 4D data directly from scratch as supervision, it is more practical to learn a 3D head synthesizer in advance and use it to create multi-view videos from existing monocular ones for training, as described below.
+
+4.23D Synthesizer for Multi-View Video Creation
+We learn a 3D head synthesizer to turn an arbitrary frame to its corresponding tri-plane for free-view rendering. Following Sec. 4.1, we adopt the reconstructor 
+Ψ
+ as backbone with all its cross-attention layers disabled, denoted as 
+Ψ
+3
+⁢
+�
+. While previous methods [5, 48, 41] have learned similar 3D head synthesizers using synthetic data from EG3D [5], we do not follow them but leverage the data generated by the 4D GAN of Portrait4D (namely GenHead [11]) as supervision. Compared to EG3D, GenHead separates foreground head with background image, and its generated data are aligned with the scale of FLAME [29], allowing further neck pose rotation via an 
+�
+⁢
+�
+⁢
+(
+3
+)
+ field derived from the FLAME mesh.
+
+Learning the 3D synthesizer.
+Specifically, GenHead requires FLAME parameters as input condition for data synthesis. Therefore, we first apply off-the-shelf 3DMM reconstructors [12, 3] with further landmark-based optimization to in-the-wild images to extract FLAME parameters 
+(
+𝜶
+,
+𝜷
+,
+𝜸
+)
+ from them, where 
+𝜶
+∈
+ℝ
+300
+ is a shape code, 
+𝜷
+∈
+ℝ
+100
+ is an expression code, and 
+𝜸
+∈
+ℝ
+9
+ is a pose code. We randomly sample 
+(
+𝜶
+,
+𝜷
+,
+𝜸
+)
+ triplet among the extracted parameter set and combine it with a random Gaussian noise 
+𝒛
+∈
+ℝ
+512
+ as input to GenHead to create arbitrary 3D heads. We then sample camera extrinsics 
+𝜽
+∈
+�
+⁢
+�
+⁢
+(
+3
+)
+ from a pre-defined uniform distribution and render each generated 3D head to its multi-view images 
+{
+�
+¯
+⁢
+(
+𝜽
+�
+)
+}
+. To learn the 3D synthesizer 
+Ψ
+3
+⁢
+�
+, we send an arbitrary synthetic image 
+�
+¯
+⁢
+(
+𝜽
+�
+)
+ of a 3D head to 
+Ψ
+3
+⁢
+�
+, and enforce it to reconstruct a tri-plane 
+𝐓
+ of the input that is consistent with another image 
+�
+¯
+⁢
+(
+𝜽
+�
+)
+ of the 3D head when rendered at an arbitrary view 
+𝜽
+�
+. Following [11], we apply multi-level supervisions to 
+Ψ
+3
+⁢
+�
+ to ensure its faithful reconstruction of the synthetic data:
+
+ℒ
+=
+ℒ
+1
++
+ℒ
+LPIPS
++
+ℒ
+�
+⁢
+�
++
+ℒ
+�
+⁢
+�
+⁢
+�
++
+ℒ
+�
+⁢
+�
+⁢
+�
+⁢
+�
+⁢
+ℎ
++
+ℒ
+�
+⁢
+�
+⁢
+�
++
+ℒ
+�
+,
+(2)
+where 
+ℒ
+1
+ is the L1 distance between reconstructed images of 
+Ψ
+3
+⁢
+�
+ and the synthetic images of GenHead, 
+ℒ
+LPIPS
+ is the perceptual difference [54] between them, 
+ℒ
+�
+⁢
+�
+ calculates negative cosine similarity between face recognition features [10] of the images, 
+ℒ
+�
+⁢
+�
+⁢
+�
+ is the adversarial loss of [11], 
+ℒ
+�
+⁢
+�
+⁢
+�
+⁢
+�
+⁢
+ℎ
+ and 
+ℒ
+�
+⁢
+�
+⁢
+�
+ calculate L1 difference of rendered depth and opacity images between 
+Ψ
+3
+⁢
+�
+’s reconstructions and the synthetic data, respectively, and 
+ℒ
+�
+ computes the L1 distance of sampled tri-plane features between the reconstructions and the ground truth.
+
+Synthesizing multi-view videos.
+We use the learned 
+Ψ
+3
+⁢
+�
+ to turn a monocular video 
+�
+^
+=
+{
+�
+^
+�
+}
+�
+=
+1
+:
+�
+ to its multi-view version 
+�
+�
+⁢
+�
+=
+{
+{
+�
+�
+⁢
+(
+𝜽
+�
+)
+}
+�
+=
+1
+:
+�
+}
+�
+=
+1
+:
+�
+ via
+
+�
+�
+⁢
+(
+𝜽
+�
+)
+=
+ℛ
+⁢
+(
+𝐓
+�
+,
+𝜽
+�
+)
+=
+ℛ
+⁢
+(
+Ψ
+3
+⁢
+�
+⁢
+(
+�
+^
+�
+)
+,
+𝜽
+�
+)
+,
+(3)
+where 
+ℛ
+ is the renderer defined in Sec. 3. Although 
+Ψ
+3
+⁢
+�
+ is learned using static multi-view images, we empirically find that it can maintain the geometry consistency between different frames in a video clip to some extent (see Fig. 2(b)). What’s more, it better preserves detailed shape and expression of a real frame compared to Portrait4D (as in Fig. 2(a)), even though they are trained with the same synthetic data generated by the 3DMM-conditioned 4D GAN. We conjecture this is due to that: (1) the static reconstruction process utilizes less 3DMM inductive bias within the data as it does not tackle expression change constrained by 3DMM deformtation; (2) the synthetic data have certain degrees of freedom beyond 3DMM thanks to the additional noise 
+𝒛
+. With the pseudo multi-view videos created via Eq. (3), we learn our final 4D head synthesizer 
+Ψ
+ as follows.
+
+4.3Cross-View Self-Reenactment Learning
+We learn the 4D synthesizer 
+Ψ
+ via cross-view self-reenactment, leveraging real videos 
+�
+^
+ and their corresponding multi-view versions 
+�
+�
+⁢
+�
+. As shown in Fig. 2, during each iteration, we randomly select a source frame 
+�
+^
+�
+ from 
+�
+^
+ and two free-view driving images 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ and 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ of the same motion from 
+�
+�
+⁢
+�
+. We let the synthesizer 
+Ψ
+ to take 
+�
+^
+�
+ and 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ as input and synthesize a reenacted image 
+�
+�
+⁢
+�
+ at 
+�
+�
+⁢
+(
+𝜽
+�
+)
+’s camera viewpoint 
+𝜽
+�
+:
+
+�
+�
+⁢
+�
+=
+ℛ
+⁢
+(
+𝐓
+,
+𝜽
+�
+)
+=
+ℛ
+⁢
+(
+Ψ
+⁢
+(
+�
+^
+�
+,
+𝒗
+�
+,
+𝒗
+�
+)
+,
+𝜽
+�
+)
+,
+(4)
+where 
+𝒗
+�
+ and 
+𝒗
+�
+ are the motion embeddings of 
+�
+^
+�
+ and 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ extracted via the motion encoder 
+�
+�
+⁢
+�
+⁢
+�
+ [43], respectively. We impose 
+�
+�
+⁢
+�
+ to match the content of 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ through a set of losses:
+
+ℒ
+=
+ℒ
+1
++
+ℒ
+LPIPS
++
+ℒ
+�
+⁢
+�
++
+ℒ
+�
+⁢
+�
+⁢
+�
+,
+(5)
+where the four terms of 
+ℒ
+ are similarly defined in Eq. (2) and calculated between 
+�
+�
+⁢
+�
+ and 
+�
+�
+⁢
+(
+𝜽
+�
+)
+. We initialize 
+Ψ
+ using the pre-trained weights of 
+Ψ
+3
+⁢
+�
+ except the motion-related components which are initialized randomly.
+
+Considering that 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ and 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ are generated by an imperfect 3D synthesizer, we replace either of them with the original driving frame 
+�
+^
+�
+ from 
+�
+ with certain possibilities to let the 4D synthesizer 
+Ψ
+ be supervised by reenacting the real videos as well. We substitute 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ with a probability of 
+10
+%
+ and 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ with a probability of 
+80
+%
+. Therefore, 
+Ψ
+ concentrates more on reconstructing the original real frame 
+�
+^
+�
+ while the pseudo free-view frame 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ serves more like a geometry regularization. We apply a lower substitution rate for 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ and a higher one for 
+�
+�
+⁢
+(
+𝜽
+�
+)
+, this is because the former is only used for extracting high-level motion embedding where the imperfect result has less influence compared to that of the latter used for supervising pixel-wise image reconstruction. Besides, we use all the four losses in Eq. (5) if 
+�
+^
+�
+ is used as the ground truth and otherwise (i.e., 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ is used) only 
+ℒ
+LPIPS
+.
+
+Effect of cross-view learning.
+Our learning process distills the geometry and appearance priors within the 3D synthesizer 
+Ψ
+3
+⁢
+�
+ into the 4D synthesizer 
+Ψ
+, as the latter is enforced to mimic the reconstruction of an arbitrary image 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ by the former at any camera pose 
+𝜽
+�
+. This yields more plausible reconstruction result for unseen regions compared to learning with only monocular supervision, as we will show in Sec. 5.3. What’s more, our strategy enables using a non-3D-aware motion embedding learned from 2D reenactment [43]. By leverage 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ at an arbitrary view 
+𝜽
+�
+ to extract the motion embedding 
+𝒗
+�
+ for reenactment, any pose-related information within 
+𝒗
+�
+ can be squeezed out. As a result, 
+Ψ
+ can well utilize the detailed expressive ability of the 2D motion embedding meanwhile ignore its pose-related information to achieve strong 3D consistency.
+
+Refer to caption
+Figure 4:One-shot head synthesis results of our method on in-the-wild images.
+5Experiment
+Implementation.
+To learn 
+Ψ
+3
+⁢
+�
+, we use GenHead [11] trained on FFHQ [24] at 
+512
+2
+ to synthesize multi-view supervisions. We adopt an Adam optimizer [27] with a learning rate of 
+1
+⁢
+�
+−
+4
+ and a batch size of 
+32
+, and train 
+Ψ
+3
+⁢
+�
+ to see 
+10
+M images in total. Then, we learn the 4D synthesizer 
+Ψ
+ using a training split of 
+10
+K video clips from VFHQ [46]. The model is trained to see 
+6
+M images, using Adam with a learning rate of 
+2.5
+⁢
+�
+−
+4
+ for the motion-related layers and 
+1
+⁢
+�
+−
+4
+ for the remaining, and a batch size of 
+32
+. See Sec. A for more details.
+
+5.1One-Shot Head Synthesis Results
+Figure 1 and 4 demonstrate our one-shot head reenactment results on in-the-wild images. Our method faithfully reconstructs the source appearance meanwhile mimics the nuanced expressions in different driving images. It can also model the dynamic wrinkles brought by exaggerated facial motions. What’s more, our method supports free view rendering of the reconstructed heads thanks to the underlying tri-plane representation. The accurately reconstructed head geometries (visualized via Marching Cubes [33]) guarantee strong 3D consistency across different views. While our method is trained on real videos, it can also handle artistic portraits as depicted by the last case in Fig. 4.
+
+Inference speed.
+Our method runs at 
+10
+ FPS with a batch size of 
+1
+ on an A100 GPU using the naive Pytorch framework without specialized acceleration. Further caching the neutralized feature map of the source image leads to 
+15
+ FPS.
+
+Table 1:Self- and cross-ID reenactment results on VFHQ at 
+512
+2
+. LPIPS
+ℎ
+ is for head region only. \tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;, \tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;, and \tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ; denote the 1st, 2nd and 3rd places, respectively.
+Method	Self reenactment	Cross-ID reenactment
+LPIPS
+ℎ
+↓
+LPIPS 
+↓
+FID 
+↓
+ID 
+↑
+AED 
+↓
+APD 
+↓
+FID 
+↓
+ID 
+↑
+AED 
+↓
+APD 
+↓
+PIRenderer [38]	0.213	0.323	56.2	0.801	0.034	1.402	78.6	0.582	0.146\tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;	2.833
+Face-vid2vid [44]	0.187	0.289\tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ;	52.0	0.826\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;	0.028\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;	1.603	79.2	0.606	0.178	5.188
+StyleHEAT [49]	0.224	0.320	66.9	0.633	0.053	1.543	81.7	0.499	0.165	5.864
+ROME [26]	0.326	0.594	99.8	0.660	0.036	1.007	108	0.532	0.148\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;	2.294
+OTAvatar [34]	0.291	0.556	110	0.436	0.080	3.650	107	0.350	0.194	5.779
+HideNeRF [30]	0.282	0.417	74.5	0.800	0.035	2.182	105	0.491	0.166	4.242
+Real3DPortrait [48]	0.190	0.283\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;	44.6\tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ;	0.802\tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ;	0.029\tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ;	1.180	61.3\tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ;	0.721\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;	0.183	3.951
+GPAvatar [6]	0.191	0.418	63.6	0.786	0.028\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;	0.747	80.6	0.570	0.154\tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ;	2.409
+GOHA [31]	0.179\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;	0.373	52.0	0.677	0.048	0.697\tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ;	68.7	0.493	0.169	1.152\tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ;
+Portrait4D [11]	0.181\tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ;	0.320	43.0\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;	0.773	0.033	0.612\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;	54.8\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;	0.620\tikz[baseline=-0.7ex]\draw[bronze,fill=bronze,radius=2pt] (0,0) circle ;	0.164	1.020\tikz[baseline=-0.7ex]\draw[silver,fill=silver,radius=2pt] (0,0) circle ;
+Ours	0.139\tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;	0.224\tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;	26.3\tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;	0.873\tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;	0.019\tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;	0.580\tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;	48.5\tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;	0.736\tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;	0.161	0.858\tikz[baseline=-0.7ex]\draw[gold,fill=gold,radius=2pt] (0,0) circle ;
+
+Table 2:(a) Evaluation on cross-ID expression similarity. (b) A user study, where the participants are asked to choose one best method among all.
+(a)Cross-ID expression accuracy
+Method	AED
+�
+ 
+↓
+SyncNet 
+↑
+PIRenderer [38]	0.209	3.11
+ROME [26]	0.212	2.99
+Real3DPortrait [48]	0.252	3.49
+GPAvatar [6]	0.200	2.95
+Portrait4D [11]	0.205	3.23
+Ours	0.185	3.66
+
+(b)User study
+Method	Image quality 
+↑
+Expression Acc. 
+↑
+PIRenderer [38]	0.47%	1.40%
+ROME [26]	0.47%	3.72%
+Real3DPortrait [48]	0.47%	2.33%
+GPAvatar [6]	6.28%	14.7%
+Portrait4D [11]	11.6%	6.28%
+Ours	80.7%	71.6%
+
+Refer to caption
+Figure 5:Qualitative comparison using in-the-wild sources and VFHQ drivings.
+5.2Comparisons
+Baselines.
+We compare with existing one-shot video-based head reenactment methods, including 2D-based approaches: PIRenderer [38], Face-vid2vid [44], and StyleHEAT [49]; and 3D-aware ones: ROME [26], OTAvatar [34], HideNeRF [30], Real3DPortrait [48], GPAvatar [6], GOHA [31], and Portrait4D [11].
+
+Quantitative results.
+We first conduct self- and cross-ID reenactment on a test split of 100 video clips in VFHQ. To measure image synthesis quality, we use LPIPS [54] and Fréchet Inception Distances (FID) [16] between the synthesized results and the ground truth. For identity similarity, we calculate cosine distance of the face recognition features [10] between the synthesis results and the source appearance. For expression, we use Average Expression Distance (AED) [32] measured by a 3DMM estimator [12]. We also compute Average Pose Distance (APD, ×1000 by default) [5] to measure the pose control accuracy. As shown in Tab. 1, our method largely outperforms previous methods in terms of reconstruction fidelity (i.e., LPIPS and FID), identity similarity (i.e., ID), and expression and pose control accuracy (i.e., AED and APD).
+
+Our cross-ID AED is slightly higher than a few approaches. We argue that this commonly used metric, reliant on a 3DMM reconstructor [12], may not adequately capture the similarity of expressions across identities with distinct shapes. To better evaluate cross-ID expression similarity, we report an AED
+�
+ metric based on the feature of an emotion classifier [9] in Tab. 2(a). Moreover, to fairly evaluate the cross-ID lip motion accuracy, we utilize driving sequences from CelebV-Text [50] and measure the SyncNet [8] score between the reenacted results and the corresponding audios of the driving frames. As shown in Tab. 2(a), our method achieves the best expression and lip motion accuracy, compared to other methods with good cross-ID performance (indicated by Tab. 1).
+
+Refer to caption
+Figure 6:Reconstructed head geometries using different 3D-aware methods.
+Qualitative results.
+Figure 5 shows visual comparisons between different methods. Compared to the alternatives, our method excels at reconstructing the appearance details of the source images while capturing subtle facial movements of mouth, eyes, eyebrows, etc., in the driving frames. Besides, our method can well maintain the identity consistency under large pose variations.
+
+Figure 6 visualizes the reconstructed head geometries (via Marching Cubes) of a given source image using different 3D-aware methods. Our method best preserves the overall head structure, which is the key for a good 3D consistency. Note that for HideNeRF [30], we failed to obtain a reasonable geometery.
+
+User study.
+For a more comprehensive evaluation, we ask 
+22
+ participants to select the best method in terms of image synthesis quality and expression similarity while inspecting 20 cross-ID reenactment results synthesized by different methods, respectively. As shown in Tab. 2(b), our method demonstrates significant advantages compared to the others. We leave the raw results in Sec. D.
+
+5.3Ablation Study
+We conduct ablation studies to validate our proposed strategies. Table 3 reports the quantitative results following the experiment setting in Sec. 5.2. We introduce an extra metric (i.e., Cons.) to evaluate identity consistency of the synthesized results given different drivings. Specifically, for each source, we use 
+50
+ drivings with different identities and poses for reenactment and compute the average cosine similarity between identity features [10] extracted from the synthesized results at frontal view. A higher Cons. indicates better disentanglement of motion with other information (e.g., pose and ID) in the drivings. In Fig. 7, we visualize the reconstructed source geometries and frontal-view reenacted results under two different drivings. All configurations are trained to see 
+5
+M images by default.
+
+Table 3:Ablation study of our method conducted on the test split of VFHQ.
+Configuration	Self reenactment	Cross-ID reenactment
+Init.	
+�
+�
+⁢
+(
+𝜽
+�
+)
+�
+�
+⁢
+(
+𝜽
+�
+)
+Mot.	3D Syn.	Data	LPIPS 
+↓
+ID 
+↑
+AED 
+↓
+APD 
+↓
+ID 
+↑
+AED 
+↓
+AED
+�
+ 
+↓
+APD 
+↓
+Cons. 
+↑
+A	Rand.			
+�
+�
+⁢
+�
+⁢
+�
+Ψ
+3
+⁢
+�
+10K	0.216	0.874	0.021	0.752	0.776	0.167	0.213	1.887	0.822
+B	
+Ψ
+3
+⁢
+�
+�
+�
+⁢
+�
+⁢
+�
+Ψ
+3
+⁢
+�
+10K	0.213	0.879	0.018	0.755	0.718	0.161	0.185	0.796	0.813
+C	
+Ψ
+3
+⁢
+�
+✓		
+�
+�
+⁢
+�
+⁢
+�
+Ψ
+3
+⁢
+�
+10K	0.223	0.873	0.020	1.251	0.757	0.165	0.190	1.436	0.913
+D	
+Ψ
+3
+⁢
+�
+✓	
+�
+�
+⁢
+�
+⁢
+�
+Ψ
+3
+⁢
+�
+10K	0.219	0.875	0.019	0.739	0.712	0.156	0.185	0.688	0.805
+E	Rand.	✓	✓	
+�
+�
+⁢
+�
+⁢
+�
+Ψ
+3
+⁢
+�
+10K	0.232	0.865	0.023	0.967	0.777	0.172	0.207	1.257	0.929
+F	
+Ψ
+3
+⁢
+�
+✓	✓	3DMM	
+Ψ
+3
+⁢
+�
+10K	0.221	0.873	0.018	1.074	0.704	0.139	0.202	0.993	0.811
+G	
+Ψ
+3
+⁢
+�
+✓	✓	
+�
+�
+⁢
+�
+⁢
+�
+[11]	10K	0.225	0.867	0.021	1.476	0.744	0.163	0.188	1.067	0.912
+H	
+Ψ
+3
+⁢
+�
+✓	✓	
+�
+�
+⁢
+�
+⁢
+�
+Ψ
+3
+⁢
+�
+1K	0.273	0.580	0.050	0.603	0.470	0.141	0.181	0.700	0.864
+I	
+Ψ
+3
+⁢
+�
+✓	✓	
+�
+�
+⁢
+�
+⁢
+�
+Ψ
+3
+⁢
+�
+2K	0.257	0.707	0.038	0.586	0.567	0.144	0.178	0.810	0.879
+J	
+Ψ
+3
+⁢
+�
+✓	✓	
+�
+�
+⁢
+�
+⁢
+�
+Ψ
+3
+⁢
+�
+5K	0.236	0.818	0.026	1.527	0.678	0.154	0.187	1.039	0.904
+K(Ours)	
+Ψ
+3
+⁢
+�
+✓	✓	
+�
+�
+⁢
+�
+⁢
+�
+Ψ
+3
+⁢
+�
+10K	0.224	0.873	0.019	0.758	0.743	0.162	0.186	0.943	0.912
+L(Ours*)	
+Ψ
+3
+⁢
+�
+✓	✓	
+�
+�
+⁢
+�
+⁢
+�
+Ψ
+3
+⁢
+�
+10K	0.224	0.873	0.019	0.580	0.736	0.161	0.185	0.858	0.908
+
+Refer to caption
+Figure 7:Ablation study on different configurations. The first row visualizes the reconstructed geometries of the source. The bottom two rows depict cross-ID reenactment results rendered at a frontal view given two different drivings.
+Initialization.
+We first validate the efficacy of weight initialization using the pre-trained 
+Ψ
+3
+⁢
+�
+ (i.e., A vs. B and E vs. Ours). As shown in Tab. 3, using 
+Ψ
+3
+⁢
+�
+ as initialization yields better self-reenactment performance as well as more accurate expression and pose control in the cross-ID setting. Moreover, Fig. 7 depicts that 
+Ψ
+3
+⁢
+�
+ helps with more reasonable geometry learning.
+
+Pseudo multi-view data.
+We evaluate the influence of the pseudo multi-view videos by removing 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ or 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ during training (B vs. C vs. D vs. Ours). Leveraging 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ for extracting the motion embedding largely improves the identity consistency (i.e. Cons.) with only a slight drop of the overall reenactment performance. This validates that 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ can help eliminate the non-expression information (e.g., pose) within the pre-trained 2D motion embedding [43], which is also in accordance with the higher ID metric in the cross-ID setting. Using 
+�
+�
+⁢
+(
+𝜽
+�
+)
+ as multi-view supervision facilitates geometry learning and reconstruction of unseen regions, as indicated by the lower APD metrics and shown in Fig. 7. Utilizing both of them yields our method with faithful 3D reconstruction ability and competitive reenactment performance.
+
+Motion representation.
+We further replace our motion embedding from [43] with motion-related 3DMM parameters (without head pose) extracted following Sec. 4.2 (i.e., F vs. Ours). As shown in Tab. 3, using 3DMM parameters for motion control is detrimental to identity preservation in the cross-ID setting, due to a known identity leakage issue of linear 3DMMs [22, 11]. While it has a lower AED metric (which is also a 3DMM-based metric without considering identity entanglement), it performs worse in terms of AED
+�
+ and cannot faithfully capture detailed facial expressions as shown in Fig. 7. Notably, while leveraging the pre-trained 2D motion embedding can yield better cross-ID reenactment result, it is non-trivial to obtain reasonable 3D head geometries without our pseudo multi-view data for training (as indicated by config. B).
+
+3D Synthesizer.
+We also compare with a baseline which adopts portrait4D [11] for synthesizing multi-view training data (G vs. Ours). Our 3D head synthesizer 
+Ψ
+3
+⁢
+�
+ facilitates expression control and geometry learning as indicated by the lower AED, AED
+�
+, and APD in Tab. 3, respectively, due to its better structure preservation ability during novel-view synthesis (see Fig. 2(a)).
+
+Number of training data.
+We evaluate our method using different numbers of training videos (H vs. I vs. J vs. Ours). Table 3 shows that increasing the number of training data largely improves the reconstruction fidelity and identity preservation ability. We believe a even higher performance is reachable by further scaling up the training data. However, we observe that the models learned with fewer data have lower AED and APD in the cross-ID setting. We speculate that this may be due to a more severe information-leakage issue of the motion embedding when trained with limited data, which misleads the corresponding metrics (as indicated by the lower Cons. metric).
+
+Hyper parameters.
+We slightly tune the hyper parameters for a better performance (Ours vs. Ours*). By default, all parameters within the model share the same learning rate of 
+1
+⁢
+�
+−
+4
+. We scale up that of the motion-related layers by a factor of 
+2.5
+, and train the model to see 
+6
+M images, which empirically lowers the APD metric with minor influence to the remaining, yielding our final model.
+
+6Conclusion
+In this paper, we presented a novel learning approach for synthesizing lifelike 4D head avatars from a single appearance image. The key intuition is to turn existing monocular videos into pseudo multi-view ones to enable learning an image-to-4D-head synthesizer in a data-driven manner instead of leveraging 3DMM-based inductive bias with limited expressiveness. Extensive experiments have demonstrated the superiority of our method over the prior arts in terms of reconstruction fidelity, geometry consistency, and reenactment accuracy. We hope our method will inspire future works towards exploring a better incorporation of 3D priors with 2D data for more realistic head avatar synthesis.
+
+Limitations and future works.
+Our model may produce fewer details for unseen regions due to its deterministic property. Besides, it cannot faithfully mimic extreme expressions restricted by the capability of the pre-trained motion embedding. We refer to Sec. E for a thorough discussion and possible improvements in the future.
+
+Ethics consideration.
+The proposed method is intended for virtual communication and entertainment. However, a misuse of it for deceptive content creation can be harmful and should be strictly prohibited. Currently, the synthesized results contain certain visual artifacts which could help with deepfake detection.
+
+References
+[1]
+Bergman, A., Kellnhofer, P., Yifan, W., Chan, E., Lindell, D., Wetzstein, G.: Generative neural articulated radiance fields. Advances in Neural Information Processing Systems 35, 19900–19916 (2022)
+[2]
+Blanz, V., Vetter, T.: A morphable model for the synthesis of 3d faces. In: 26th Annual Conference on Computer Graphics and Interactive Techniques (SIGGRAPH 1999). pp. 187–194. ACM Press (1999)
+[3]
+Bolkart, T.: Bfm to flame. https://github.com/TimoBolkart/BFM_to_FLAME (2020)
+[4]
+Burkov, E., Pasechnik, I., Grigorev, A., Lempitsky, V.: Neural head reenactment with latent pose descriptors. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. pp. 13786–13795 (2020)
+[5]
+Chan, E.R., Lin, C.Z., Chan, M.A., Nagano, K., Pan, B., De Mello, S., Gallo, O., Guibas, L., Tremblay, J., Khamis, S., et al.: Efficient geometry-aware 3d generative adversarial networks. In: IEEE/CVF Conference on Computer Vision and Pattern Recognition (2022)
+[6]
+Chu, X., Li, Y., Zeng, A., Yang, T., Lin, L., Liu, Y., Harada, T.: Gpavatar: Generalizable and precise head avatar from image (s). arXiv preprint arXiv:2401.10215 (2024)
+[7]
+Chung, J.S., Nagrani, A., Zisserman, A.: Voxceleb2: Deep speaker recognition. In: INTERSPEECH (2018)
+[8]
+Chung, J.S., Zisserman, A.: Out of time: automated lip sync in the wild. In: Computer Vision–ACCV 2016 Workshops: ACCV 2016 International Workshops, Taipei, Taiwan, November 20-24, 2016, Revised Selected Papers, Part II 13. pp. 251–263. Springer (2017)
+[9]
+Daněček, R., Black, M.J., Bolkart, T.: Emoca: Emotion driven monocular face capture and animation. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 20311–20322 (2022)
+[10]
+Deng, J., Guo, J., Xue, N., Zafeiriou, S.: Arcface: Additive angular margin loss for deep face recognition. In: IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 4690–4699 (2019)
+[11]
+Deng, Y., Wang, D., Ren, X., Chen, X., Wang, B.: Learning one-shot 4d head avatar synthesis using synthetic data. arXiv preprint arXiv:2311.18729 (2023)
+[12]
+Deng, Y., Yang, J., Xu, S., Chen, D., Jia, Y., Tong, X.: Accurate 3d face reconstruction with weakly-supervised learning: From single image to image set. In: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops. pp. 0–0 (2019)
+[13]
+Drobyshev, N., Chelishev, J., Khakhulin, T., Ivakhnenko, A., Lempitsky, V., Zakharov, E.: Megaportraits: One-shot megapixel neural head avatars. In: Proceedings of the 30th ACM International Conference on Multimedia. pp. 2663–2671 (2022)
+[14]
+Feng, Y., Feng, H., Black, M.J., Bolkart, T.: Learning an animatable detailed 3d face model from in-the-wild images. ACM Transactions on Graphics (ToG) 40(4), 1–13 (2021)
+[15]
+He, T., Guo, J., Yu, R., Wang, Y., Zhu, J., An, K., Li, L., Tan, X., Wang, C., Hu, H., et al.: Gaia: Zero-shot talking avatar generation. arXiv preprint arXiv:2311.15230 (2023)
+[16]
+Heusel, M., Ramsauer, H., Unterthiner, T., Nessler, B., Hochreiter, S.: Gans trained by a two time-scale update rule converge to a local nash equilibrium. In: Advances in Neural Information Processing Systems. pp. 6626–6637 (2017)
+[17]
+Hong, F.T., Zhang, L., Shen, L., Xu, D.: Depth-aware generative adversarial network for talking head video generation. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 3397–3406 (2022)
+[18]
+Hong, Y., Peng, B., Xiao, H., Liu, L., Zhang, J.: Headnerf: A real-time nerf-based parametric head model. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 20374–20384 (2022)
+[19]
+Hong, Y., Zhang, K., Gu, J., Bi, S., Zhou, Y., Liu, D., Liu, F., Sunkavalli, K., Bui, T., Tan, H.: Lrm: Large reconstruction model for single image to 3d. arXiv preprint arXiv:2311.04400 (2023)
+[20]
+Huang, X., Belongie, S.: Arbitrary style transfer in real-time with adaptive instance normalization. In: Proceedings of the IEEE international conference on computer vision. pp. 1501–1510 (2017)
+[21]
+Isola, P., Zhu, J.Y., Zhou, T., Efros, A.A.: Image-to-image translation with conditional adversarial networks. In: IEEE Conference on Computer Vision and Pattern Recognition. pp. 1125–1134 (2017)
+[22]
+Jiang, Z.H., Wu, Q., Chen, K., Zhang, J.: Disentangled representation learning for 3d face shape. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 11957–11966 (2019)
+[23]
+Kajiya, J.T., Von Herzen, B.P.: Ray tracing volume densities. ACM SIGGRAPH 18(3), 165–174 (1984)
+[24]
+Karras, T., Laine, S., Aila, T.: A style-based generator architecture for generative adversarial networks. In: IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 4401–4410 (2019)
+[25]
+Karras, T., Laine, S., Aittala, M., Hellsten, J., Lehtinen, J., Aila, T.: Analyzing and improving the image quality of stylegan. In: IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 8110–8119 (2020)
+[26]
+Khakhulin, T., Sklyarova, V., Lempitsky, V., Zakharov, E.: Realistic one-shot mesh-based head avatars. In: European Conference on Computer Vision. pp. 345–362. Springer (2022)
+[27]
+Kingma, D.P., Ba, J.: Adam: A method for stochastic optimization. In: International Conference on Learning Representations (2015)
+[28]
+Li, J., Tan, H., Zhang, K., Xu, Z., Luan, F., Xu, Y., Hong, Y., Sunkavalli, K., Shakhnarovich, G., Bi, S.: Instant3d: Fast text-to-3d with sparse-view generation and large reconstruction model. arXiv preprint arXiv:2311.06214 (2023)
+[29]
+Li, T., Bolkart, T., Black, M.J., Li, H., Romero, J.: Learning a model of facial shape and expression from 4d scans. ACM Trans. Graph. 36(6), 194–1 (2017)
+[30]
+Li, W., Zhang, L., Wang, D., Zhao, B., Wang, Z., Chen, M., Zhang, B., Wang, Z., Bo, L., Li, X.: One-shot high-fidelity talking-head synthesis with deformable neural radiance field. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 17969–17978 (2023)
+[31]
+Li, X., De Mello, S., Liu, S., Nagano, K., Iqbal, U., Kautz, J.: Generalizable one-shot neural head avatar. arXiv preprint arXiv:2306.08768 (2023)
+[32]
+Lin, C.Z., Lindell, D.B., Chan, E.R., Wetzstein, G.: 3d gan inversion for controllable portrait image animation. arXiv preprint arXiv:2203.13441 (2022)
+[33]
+Lorensen, W.E., Cline, H.E.: Marching cubes: A high resolution 3d surface construction algorithm. ACM SIGGRAPH 21(4), 163–169 (1987)
+[34]
+Ma, Z., Zhu, X., Qi, G.J., Lei, Z., Zhang, L.: Otavatar: One-shot talking face avatar with controllable tri-plane rendering. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 16901–16910 (2023)
+[35]
+Mildenhall, B., Srinivasan, P.P., Tancik, M., Barron, J.T., Ramamoorthi, R., Ng, R.: Nerf: Representing scenes as neural radiance fields for view synthesis. In: European Conference on Computer Vision. pp. 405–421. Springer (2020)
+[36]
+Nagrani, A., Chung, J.S., Zisserman, A.: Voxceleb: a large-scale speaker identification dataset. arXiv preprint arXiv:1706.08612 (2017)
+[37]
+Paysan, P., Knothe, R., Amberg, B., Romdhani, S., Vetter, T.: A 3D face model for pose and illumination invariant face recognition. In: IEEE International Conference on Advanced Video and Signal Based Surveillance. pp. 296–301 (2009)
+[38]
+Ren, Y., Li, G., Chen, Y., Li, T.H., Liu, S.: Pirenderer: Controllable portrait image generation via semantic neural rendering. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 13759–13768 (2021)
+[39]
+Rombach, R., Blattmann, A., Lorenz, D., Esser, P., Ommer, B.: High-resolution image synthesis with latent diffusion models. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (2022)
+[40]
+Siarohin, A., Lathuilière, S., Tulyakov, S., Ricci, E., Sebe, N.: First order motion model for image animation. Advances in Neural Information Processing Systems 32 (2019)
+[41]
+Tran, P., Zakharov, E., Ho, L.N., Tran, A.T., Hu, L., Li, H.: Voodoo 3d: Volumetric portrait disentanglement for one-shot 3d head reenactment. arXiv preprint arXiv:2312.04651 (2023)
+[42]
+Trevithick, A., Chan, M., Stengel, M., Chan, E., Liu, C., Yu, Z., Khamis, S., Chandraker, M., Ramamoorthi, R., Nagano, K.: Real-time radiance fields for single-image portrait view synthesis. ACM Transactions on Graphics (TOG) 42(4), 1–15 (2023)
+[43]
+Wang, D., Deng, Y., Yin, Z., Shum, H.Y., Wang, B.: Progressive disentangled representation learning for fine-grained controllable talking head synthesis. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 17979–17989 (2023)
+[44]
+Wang, T.C., Mallya, A., Liu, M.Y.: One-shot free-view neural talking-head synthesis for video conferencing. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. pp. 10039–10049 (2021)
+[45]
+Wang, X., Li, Y., Zhang, H., Shan, Y.: Towards real-world blind face restoration with generative facial prior. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. pp. 9168–9178 (2021)
+[46]
+Xie, L., Wang, X., Zhang, H., Dong, C., Shan, Y.: Vfhq: A high-quality dataset and benchmark for video face super-resolution. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 657–666 (2022)
+[47]
+Xu, S., Yang, J., Chen, D., Wen, F., Deng, Y., Jia, Y., Tong, X.: Deep 3d portrait from a single image. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 7710–7720 (2020)
+[48]
+Ye, Z., Zhong, T., Ren, Y., Yang, J., Li, W., Huang, J., Jiang, Z., He, J., Huang, R., Liu, J., et al.: Real3d-portrait: One-shot realistic 3d talking portrait synthesis. arXiv preprint arXiv:2401.08503 (2024)
+[49]
+Yin, F., Zhang, Y., Cun, X., Cao, M., Fan, Y., Wang, X., Bai, Q., Wu, B., Wang, J., Yang, Y.: Styleheat: One-shot high-resolution editable talking face generation via pretrained stylegan. arXiv preprint arXiv:2203.04036 (2022)
+[50]
+Yu, J., Zhu, H., Jiang, L., Loy, C.C., Cai, W., Wu, W.: Celebv-text: A large-scale facial text-video dataset. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 14805–14814 (2023)
+[51]
+Yu, W., Fan, Y., Zhang, Y., Wang, X., Yin, F., Bai, Y., Cao, Y.P., Shan, Y., Wu, Y., Sun, Z., et al.: Nofa: Nerf-based one-shot facial avatar reconstruction. In: ACM SIGGRAPH 2023 Conference Proceedings. pp. 1–12 (2023)
+[52]
+Zakharov, E., Shysheya, A., Burkov, E., Lempitsky, V.: Few-shot adversarial learning of realistic neural talking head models. In: Proceedings of the IEEE/CVF international conference on computer vision. pp. 9459–9468 (2019)
+[53]
+Zhang, B., Qi, C., Zhang, P., Zhang, B., Wu, H., Chen, D., Chen, Q., Wang, Y., Wen, F.: Metaportrait: Identity-preserving talking head generation with fast personalized adaptation. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 22096–22105 (2023)
+[54]
+Zhang, R., Isola, P., Efros, A.A., Shechtman, E., Wang, O.: The unreasonable effectiveness of deep features as a perceptual metric. In: IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 586–595 (2018)
+[55]
+Zhou, H., Sun, Y., Wu, W., Loy, C.C., Wang, X., Liu, Z.: Pose-controllable talking face generation by implicitly modularized audio-visual representation. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. pp. 4176–4186 (2021)
+[56]
+Zhu, H., Wu, W., Zhu, W., Jiang, L., Tang, S., Zhang, L., Liu, Z., Loy, C.C.: Celebv-hq: A large-scale video facial attributes dataset. In: European conference on computer vision. pp. 650–667. Springer (2022)
+[57]
+Zhuang, Y., Zhu, H., Sun, X., Cao, X.: Mofanerf: Morphable facial neural radiance field. In: European Conference on Computer Vision. pp. 268–285. Springer (2022)
+[58]
+Zou, Z.X., Yu, Z., Guo, Y.C., Li, Y., Liang, D., Cao, Y.P., Zhang, S.H.: Triplane meets gaussian splatting: Fast and generalizable single-view 3d reconstruction with transformers. arXiv preprint arXiv:2312.09147 (2023)
+Appendix AMore Implementation Details
+We provide more details of our method in this section.
+
+Learning the 3D synthesizer 
+Ψ
+3
+⁢
+�
+.
+We use GenHead [11] trained on FFHQ [24] at 
+512
+2
+ to synthesize multi-view supervisions for learning 
+Ψ
+3
+⁢
+�
+. For high-quality data synthesis, we extract FLAME parameters from real images in FFHQ and VFHQ [46] as input conditions to GenHead. For camera pose, we follow [11] to sample it from a pre-defined uniform distribution, with pitch from 
+[
+−
+0.25
+,
+0.65
+]
+ 
+�
+⁢
+�
+⁢
+�
+, yaw from 
+[
+−
+0.78
+,
+0.78
+]
+ 
+�
+⁢
+�
+⁢
+�
+, and roll from 
+[
+−
+0.25
+,
+0.25
+]
+ 
+�
+⁢
+�
+⁢
+�
+. We also sample the camera radius from 
+[
+3.65
+,
+4.45
+]
+, and the camera look-at position from 
+[
+−
+0.01
+,
+0.01
+]
+×
+[
+−
+0.01
+,
+0.01
+]
+×
+[
+0.02
+,
+0.04
+]
+. The camera intrinsics are fixed with a 
+12
+∘
+ field of view (fov).
+
+We use the balancing weights of [11] for each loss term in Eq. (2) during training. At the first 
+1
+M images, we deactivate the adversarial loss 
+ℒ
+�
+⁢
+�
+⁢
+�
+ and fix the learnable network parameters within the renderer 
+ℛ
+, where we use an MLP for radiance decoding and a StyleGAN2-based [25, 5] super-resolution module for synthesizing the final images of high resolution. After seeing 
+1
+M images, we activate 
+ℒ
+�
+⁢
+�
+⁢
+�
+ and update all parameters in 
+ℛ
+ along with 
+Ψ
+3
+⁢
+�
+. 
+ℒ
+�
+⁢
+�
+⁢
+�
+⁢
+�
+⁢
+ℎ
+ and 
+ℒ
+�
+ are removed at this stage. Besides, we use a neural rendering resolution of 
+64
+2
+ at the first 
+1
+M images, and linearly increase it to 
+128
+2
+ during the next 
+1
+M-image period, while the final image resolution is consistently set to 
+512
+2
+. We sample 
+48
+ coarse points and 
+48
+ fine points per ray following [5] for volume rendering. We adopt an Adam optimizer [27] with a learning rate of 
+1
+⁢
+�
+−
+4
+ and a batch size of 
+32
+, and train 
+Ψ
+3
+⁢
+�
+ to see 
+10
+M images in total, which takes 8 days on 8 Tesla A100 GPUs with 80GB memory.
+
+Learning the 4D synthesizer 
+Ψ
+.
+We initialize 
+Ψ
+ using the pre-trained weights of 
+Ψ
+3
+⁢
+�
+ except the motion-related cross-attention layers that are initialized at random. We then use a training split of 
+10
+K video clips from VFHQ [46] and sample 
+50
+ frames per clip to learn 
+Ψ
+. During each iteration, we randomly choose 
+2
+ frames in a video clip as the source and driving, respectively, and send the driving image to the pre-trained 
+Ψ
+3
+⁢
+�
+ to obtain its pseudo multi-view frames, where we use a similar camera distribution for rendering as described in the above section. We adopt the balancing weights used in learning 
+Ψ
+3
+⁢
+�
+ for the four loss terms in Eq. (5). We use a neural rendering resolution of 
+128
+2
+ throughout the training process. We train 
+Ψ
+ to see 
+6
+M images, using Adam with a learning rate of 
+2.5
+⁢
+�
+−
+4
+ for the motion-related layers and 
+1
+⁢
+�
+−
+4
+ for the remaining, and a batch size of 
+32
+, which also takes 8 days on 8 A100 GPUs.
+
+Neck pose rotation.
+We do not utilize the motion embedding [43] to model the neck pose. Instead, we introduce an explicit 3D rotation field to tackle it following [11]. More specifically, we pre-define a voxel grid of 
+24
+3
+ and compute the 3D rotation of each grid point via a Surface Field (SF) [1] derived from a FLAME mesh at run time. Then, for each 3D point, we obtain its rotation via interpolating those of its nearest grid points. This way, the 3D rotation for arbitrary number of points can be efficiently calculated. Besides, the control of facial expressions and neck pose can be well disentangled.
+
+Appendix BMore Synthesis Results
+Please see the project page for more head synthesis results of our method, where we use in-the-wild images collected from the Internet as the source and video sequences from CelebV-Text [50] as the driving.
+
+Appendix CMore Comparisons
+We provide more comparisons between our method and the prior art in the project page. We use images from VFHQ test set as the source and those from CelebV-Text as the driving.
+
+Appendix DUser Study
+We provide the 
+20
+ test cases used for the user study in Fig. I to VII and the original voting results in Tab. IV and V.
+
+Appendix ELimitations and Future Works
+Despite the high-quality synthesis results compared to previous approaches, our method still has several limitations.
+
+First, we observe that when rendering the synthesized results at novel views, the unseen regions in the original source image usually have fewer details compared to the visible regions. We conjecture that this is due to the deterministic property of our 4D head synthesizer, where it tends to predict an “average” expectation of all possible results. We believe integrating the current learning framework with a stochastic generative model (e.g., a Diffusion Model [39]) can alleviate this issue.
+
+Second, our current motion embedding from [43] is learned using video data from Voxceleb2 [7] which may lack extreme expressions. As a result, our method may not well capture exaggerated facial movements such as puffing out the cheeks or poking out the tongue. However, since our learning framework does not require an end-to-end training with the motion encoder, it is possible to re-train the motion embedding using more expressive data or replace it with more advanced motion embedding for better expression imitation in the future.
+
+Finally, as a learning-based approach, our method may produce inferior results for out-of-distribution data and can have slightly different performances for identities of different races. We plan to collect training data of higher diversity and coverage to alleviate this problem. Besides, extending our approach to handle upper-body or full-body avatar synthesis is also an interesting future direction to be explored.
+
+Refer to caption
+Figure I:User study cases.
+Refer to caption
+Figure II:User study cases.
+Refer to caption
+Figure III:User study cases.
+Refer to caption
+Figure IV:User study cases.
+Refer to caption
+Figure V:User study cases.
+Refer to caption
+Figure VI:User study cases.
+Refer to caption
+Figure VII:User study cases.
+Table IV:User study results on expression similarity. Each row shows the choice of one participant.
+case1	case2	case3	case4	case5	case6	case7	case8	case9	case10	case11	case12	case13	case14	case15	case16	case17	case18	case19	case20
+2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2
+2	1	2	2	1	2	2	2	1	1	2	2	1	2	2	1	2	2	2	2
+2	2	2	2	1	2	2	2	1	2	4	2	2	4	2	1	2	2	2	2
+4	6	2	1	2	2	2	2	6	1	2	2	2	4	5	3	2	2	6	2
+2	2	2	2	1	2	2	2	1	1	2	2	2	2	1	1	2	2	1	2
+2	2	2	2	2	2	2	1	1	2	2	2	2	4	2	1	2	2	2	2
+2	6	2	4	1	2	2	2	5	2	2	2	2	4	2	1	2	2	1	2
+2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	1	2	2	1	2
+2	6	2	6	6	2	4	1	1	1	6	2	2	4	1	3	1	2	1	2
+2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2
+2	2	2	2	2	2	2	2	1	2	2	2	2	2	2	1	2	2	2	2
+2	1	2	1	1	2	2	2	1	1	2	2	2	2	2	1	2	2	2	2
+2	2	2	4	1	2	2	2	2	2	2	1	2	2	1	1	2	6	2	2
+4	1	4	2	1	2	4	5	5	4										
+5	5	2	4	3	2	4	2	6	1	1	5	2	4	1	3	6	2	1	6
+2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2
+2	1	2	2	1	2	2	2	2	2	2	2	2	2	2	1	6	2	2	2
+2	2	4	2	1	2	2	5	1	2	2	2	2	5	1	2	2	2	2	2
+2	1	2	2	2	2	2	2	1	2	2	2	2	2	2	1	2	2	4	2
+2	1	2	2	3	6	2	2	5	6	2	2	2	4	6	3	2	2	2	2
+4	2	2	2	2	1	2	2	1	2	2	2	2	4	2	2	2	2	2	2
+2	2	4	2	2	2	2	2	1	1	2	2	2	4	4	4	4	2	2	2
+
+Table V:User study results on image quality. Each row shows the choice of one participant.
+case1	case2	case3	case4	case5	case6	case7	case8	case9	case10	case11	case12	case13	case14	case15	case16	case17	case18	case19	case20
+2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2
+2	2	4	2	2	2	2	2	2	2	2	1	2	1	2	4	1	2	2	2
+2	2	2	2	2	2	2	2	1	2	2	2	2	2	2	2	2	2	2	2
+2	4	4	2	2	2	2	2	5	2	2	2	4	4	2	2	2	4	4	2
+4	2	4	2	2	4	2	2	1	2	2	2	2	4	2	2	2	2	2	2
+2	2	2	2	2	2	2	1	1	2	2	2	2	4	2	1	1	2	2	2
+1	2	2	4	2	2	2	2	1	2	2	2	2	4	1	2	2	2	2	1
+4	4	4	4	4	4	2	4	4	3	2	2	2	4	4	4	2	4	2	2
+2	2	2	2	2	2	2	2	2	2	2	2	2	4	1	2	4	4	2	2
+2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2
+2	2	2	2	2	2	2	2	1	2	2	2	2	2	2	1	2	2	2	2
+2	2	2	2	2	2	2	2	2	2	2	2	2	4	2	2	2	2	2	2
+2	2	2	4	2	1	2	2	2	2	2	2	2	4	4	1	2	6	2	2
+4	4	4	4	4	2	4	4	4	1										
+2	2	2	2	2	2	2	2	5	3	2	2	2	2	2	1	2	2	1	2
+2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2
+2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	6	2	2	2
+2	2	4	2	2	2	2	2	1	1	2	2	2	2	1	2	1	2	2	2
+2	2	2	2	2	2	2	2	4	2	2	2	2	2	2	2	2	2	2	2
+2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2
+2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	2	4	2
+2	2	4	2	2	2	2	2	1	1	2	2	2	4	2	4	4	4	2	2</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Based on the abstract and key details of the paper &quot;Portrait4D-v2: Pseudo Multi-View Data Creates Better 4D Head Synthesizer,&quot; here&#39;s how we might approach creating a model in PyTorch, inspired by the described method:
+
+1. **3D Synthesizer Learning (Static Head View Synthesis):** Initially, create a 3D synthesizer model that learns to convert monocular images into multi-view images. This is the foundational step where synthetic multi-view images are used to train a model that can generalize well to real-world data. We would implement a vision transformer (ViT)-based encoder-decoder architecture for this purpose.
+
+2. **4D Synthesizer for Dynamic Reenactment:** Building upon the 3D synthesizer, the next phase involves activating motion-related components in the model to learn dynamic head synthesis. This step uses the real videos and pseudo multi-view videos generated by the 3D synthesizer to perform cross-view self-reenactment learning.
+
+For the 3D and 4D synthesizer models, we&#39;ll follow a transformer-based approach for learning the geometric and dynamic nuances of head synthesis. The model will learn to predict tri-plane representations for Neural Radiance Fields (NeRF) which can then be rendered from various viewpoints.
+
+Here&#39;s a simplified version of how we might start implementing the static 3D head view synthesis in PyTorch, aligning with the concepts discussed in the paper:
+
+```python
+import torch
+from torch import nn
+from torchvision.models import vit_b_16
+
+class Static3DHeadSynthesizer(nn.Module):
+    def __init__(self):
+        super(Static3DHeadSynthesizer, self).__init__()
+        self.encoder = vit_b_16(pretrained=True)  # Using a Vision Transformer as the encoder
+        self.decoder = nn.Sequential(
+            nn.Linear(768, 1024),  # Assuming 768 is the output feature size of the encoder
+            nn.ReLU(),
+            nn.Linear(1024, 768),  # Output to match tri-plane size for NeRF
+        )
+
+    def forward(self, x):
+        encoded_features = self.encoder(x)
+        tri_planes = self.decoder(encoded_features)
+        return tri_planes
+
+# Assuming usage
+model = Static3DHeadSynthesizer()
+# Input image tensor shape should be compatible with the model&#39;s requirements
+input_tensor = torch.rand((1, 3, 224, 224))  # Example input tensor
+output = model(input_tensor)
+assert output.shape == (1, 768), &quot;Output shape should match the expected tri-plane size&quot;
+```
+
+In this code:
+
+- We use a pre-trained Vision Transformer (ViT) as the backbone of the encoder to extract global features from the input image.
+- The decoder part of the model is a simple neural network that maps the encoded features to the size required for the tri-plane representation.
+- This setup forms the basis for the static 3D head synthesizer, which will be further developed to handle dynamic motion and synthesize 4D outputs.
+
+To expand this into a complete solution, we&#39;d integrate cross-attention mechanisms for motion awareness and extend the network to handle the dynamic aspects for the full 4D synthesis.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">expand</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Expanding on the initial 3D synthesizer, the full implementation for a 4D head synthesizer involves incorporating motion-aware components and cross-view learning. This step extends the static 3D model to handle dynamic expressions and movements, reflecting the pseudo multi-view data approach.
+
+Here&#39;s how we can expand the model:
+
+1. **Incorporate Motion Embeddings:** We need to integrate motion-aware components in the architecture, which would typically involve using cross-attention mechanisms that take motion embeddings as input. These embeddings represent the dynamics and can be extracted from a separate motion encoder.
+
+2. **Cross-View Self-Reenactment Learning:** This is a crucial step where the model learns to synthesize dynamic views by leveraging the pseudo multi-view data generated by the 3D synthesizer. The model should learn to predict consistent 4D representations across different views and motions.
+
+Here’s a conceptual outline for the expanded 4D synthesizer model in PyTorch:
+
+```python
+import torch
+from torch import nn
+from torchvision.models import vit_b_16
+
+class CrossAttention(nn.Module):
+    def __init__(self, embed_dim):
+        super(CrossAttention, self).__init__()
+        self.attention = nn.MultiheadAttention(embed_dim=embed_dim, num_heads=12)
+
+    def forward(self, query, key, value):
+        return self.attention(query, key, value)[0]
+
+class MotionAware4DHeadSynthesizer(nn.Module):
+    def __init__(self):
+        super(MotionAware4DHeadSynthesizer, self).__init__()
+        self.encoder = vit_b_16(pretrained=True)  # Vision Transformer as the backbone
+        self.cross_attention = CrossAttention(embed_dim=768)  # Embedding dimension matching ViT
+        self.decoder = nn.Sequential(
+            nn.Linear(768, 1024),
+            nn.ReLU(),
+            nn.Linear(1024, 768),  # Tri-plane size
+        )
+
+    def forward(self, x, motion_embedding):
+        encoded_features = self.encoder(x)
+        
+        # Motion embedding reshaped to match the cross-attention query format
+        motion_query = motion_embedding.unsqueeze(1)
+        attended_features = self.cross_attention(motion_query, encoded_features, encoded_features)
+        
+        tri_planes = self.decoder(attended_features.squeeze(1))
+        return tri_planes
+
+# Assuming usage
+model = MotionAware4DHeadSynthesizer()
+input_tensor = torch.rand((1, 3, 224, 224))  # Example input tensor
+motion_embedding = torch.rand((1, 768))  # Example motion embedding
+output = model(input_tensor, motion_embedding)
+
+# Ensure the output dimensions are correct
+assert output.shape == (1, 768), &quot;Output shape should match the expected tri-plane size&quot;
+```
+
+In this expanded code:
+
+- A `CrossAttention` module is added to integrate the motion embeddings with the encoded features. This module uses the multi-head attention mechanism to fuse motion information into the spatial features extracted by the ViT encoder.
+- The `MotionAware4DHeadSynthesizer` class is designed to process both the image and its corresponding motion embedding. The motion embedding influences the encoding process through the cross-attention mechanism, enabling the model to generate dynamic and expressive 4D outputs.
+- The final output should ideally represent the tri-plane information needed for 4D rendering, which can then be used to synthesize the head geometry and appearance across different views and motions.
+
+This model forms the core of the 4D synthesizer, capable of learning from pseudo multi-view data and performing dynamic head synthesis. Fine-tuning and training this model would require a dataset of images with associated motion data, and a training loop that optimizes for consistency across multiple views and expressions.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">expand</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To further expand on the concept of a 4D head synthesizer, we need to detail the components for training and operation. This involves handling multi-view synthesis, cross-view self-reenactment, and integrating the motion-aware components for dynamic synthesis. Let&#39;s break down these components and how they might be implemented in PyTorch.
+
+### Multi-View Synthesis
+Firstly, the static 3D head synthesizer is used to generate multi-view images from monocular video frames. This process can be considered a pre-training step that enables the model to understand different perspectives of the head from a single view.
+
+```python
+class MultiViewSynthesizer(nn.Module):
+    def __init__(self, base_synthesizer):
+        super(MultiViewSynthesizer, self).__init__()
+        self.base_synthesizer = base_synthesizer
+
+    def forward(self, x, viewpoints):
+        # Generate multi-view images by synthesizing the head from different viewpoints
+        synthesized_views = []
+        for viewpoint in viewpoints:
+            synthesized_view = self.base_synthesizer(x, viewpoint)
+            synthesized_views.append(synthesized_view)
+        return torch.stack(synthesized_views)
+```
+
+### Cross-View Self-Reenactment Learning
+The 4D synthesizer learns to reconstruct and animate the head from a source frame using motion embeddings extracted from a driving frame. This is achieved through a cross-view learning process, where the model is trained to synthesize the head from various perspectives, enhancing its ability to maintain geometric and appearance consistency.
+
+```python
+class CrossViewReenactment(nn.Module):
+    def __init__(self, synthesizer):
+        super(CrossViewReenactment, self).__init__()
+        self.synthesizer = synthesizer
+
+    def forward(self, source_image, driving_motion, viewpoints):
+        # Generate synthesized views based on the driving motion and viewpoints
+        synthesized_views = []
+        for viewpoint in viewpoints:
+            motion_embedding = driving_motion  # This would be extracted from a driving frame in practice
+            synthesized_view = self.synthesizer(source_image, motion_embedding, viewpoint)
+            synthesized_views.append(synthesized_view)
+        return torch.stack(synthesized_views)
+```
+
+### Training Loop
+The training loop would iteratively improve the model&#39;s ability to generate accurate and consistent 4D head representations. This involves minimizing a loss function that could include terms for fidelity to the source image, motion accuracy, and cross-view consistency.
+
+```python
+def train(model, data_loader, optimizer, num_epochs):
+    model.train()
+    for epoch in range(num_epochs):
+        for batch in data_loader:
+            source_images, driving_images, viewpoints = batch
+            
+            # Forward pass
+            synthesized_views = model(source_images, driving_images, viewpoints)
+            
+            # Compute loss
+            loss = compute_loss(synthesized_views, driving_images, viewpoints)
+            
+            # Backward pass and optimize
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
+
+def compute_loss(synthesized_views, driving_images, viewpoints):
+    # Loss computation would involve comparing synthesized views with target views,
+    # enforcing geometric and appearance consistency, and ensuring motion accuracy.
+    # Placeholder for actual loss computation logic
+    return torch.randn(1)
+```
+
+### Integration with Motion Embeddings
+The model&#39;s ability to synthesize dynamic expressions and motions hinges on effective motion embeddings. These embeddings are typically extracted from a pre-trained network or learned in tandem with the main model.
+
+```python
+class MotionEmbeddingExtractor(nn.Module):
+    def __init__(self):
+        super(MotionEmbeddingExtractor, self).__init__()
+        # Placeholder for motion embedding network architecture
+        self.extractor = nn.Sequential(
+            nn.Linear(1024, 512),
+            nn.ReLU(),
+            nn.Linear(512, 256),
+        )
+
+    def forward(self, image):
+        return self.extractor(image)
+```
+
+In this expanded framework:
+
+- **Multi-View Synthesis** is used for generating training data and refining the model&#39;s understanding of 3D head geometry.
+- **Cross-View Self-Reenactment Learning** enables the model to learn dynamic reenactment by synthesizing heads with motions derived from different views.
+- The **training loop** iteratively improves the model by minimizing a comprehensive loss function that accounts for fidelity, motion accuracy, and consistency across views.
+- **Motion Embedding Extractor** is crucial for animating the synthesized head, where the embeddings capture the dynamic aspects like facial expressions and head movements.
+
+By combining these components, the system can learn to create high-fidelity, dynamic 4D head models that can be driven by new source images and motion data, potentially achieving results similar to those described in the original paper.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">expand</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To further elaborate on the 4D head synthesizer, we need to delve into advanced aspects of the system, including detailed architecture, training process, and how it integrates with pseudo multi-view data for effective learning. Here’s how we can conceptualize and implement these advanced aspects in a PyTorch framework.
+
+### Detailed Architecture
+
+1. **Vision Transformer (ViT) as Backbone:**
+   The model utilizes a ViT backbone to process the input image, extracting a rich feature representation that captures both global and local information of the facial structure.
+
+   ```python
+   from torchvision.models import vit_b_16
+
+   class VisionTransformerBackbone(nn.Module):
+       def __init__(self):
+           super().__init__()
+           self.vit = vit_b_16(pretrained=True)
+
+       def forward(self, x):
+           return self.vit(x)
+```
+
+2. **Triplane Generation for NeRF Representation:**
+   The extracted features are used to generate a triplane representation, which serves as a compact 3D representation for the subsequent Neural Radiance Field (NeRF) synthesis.
+
+   ```python
+   class TriplaneGenerator(nn.Module):
+       def __init__(self, feature_dim, triplane_dim):
+           super().__init__()
+           self.fc_layers = nn.Sequential(
+               nn.Linear(feature_dim, 1024),
+               nn.ReLU(),
+               nn.Linear(1024, triplane_dim)
+           )
+
+       def forward(self, features):
+           return self.fc_layers(features)
+```
+
+### Training with Pseudo Multi-View Data
+
+1. **Generating Pseudo Multi-View Data:**
+   Utilize the 3D synthesizer to transform monocular video frames into pseudo multi-view frames, enhancing the dataset for 4D learning.
+
+   ```python
+   def generate_pseudo_multi_view(synthesizer, video_frames, camera_poses):
+       multi_view_frames = []
+       for frame in video_frames:
+           for pose in camera_poses:
+               pseudo_view = synthesizer(frame, pose)
+               multi_view_frames.append(pseudo_view)
+       return multi_view_frames
+```
+
+2. **Cross-View Self-Reenactment for 4D Learning:**
+   The 4D model learns from both real and pseudo multi-view videos, improving its understanding of dynamic and 3D consistent head movement.
+
+   ```python
+   def cross_view_self_reenactment(model, source_frame, driving_frames, camera_poses):
+       synthesized_frames = []
+       for pose in camera_poses:
+           for driving_frame in driving_frames:
+               synthesized_frame = model(source_frame, driving_frame, pose)
+               synthesized_frames.append(synthesized_frame)
+       return synthesized_frames
+```
+
+### Integration and Learning Process
+
+1. **Motion-Aware Synthesis:**
+   Integrate motion embeddings into the synthesis process, allowing the model to generate dynamic expressions and head movements based on the driving video.
+
+   ```python
+   class MotionAwareSynthesizer(nn.Module):
+       def __init__(self, feature_extractor, triplane_generator, motion_encoder):
+           super().__init__()
+           self.feature_extractor = feature_extractor
+           self.triplane_generator = triplane_generator
+           self.motion_encoder = motion_encoder
+
+       def forward(self, source_image, driving_image):
+           source_features = self.feature_extractor(source_image)
+           driving_features = self.motion_encoder(driving_image)
+           combined_features = source_features + driving_features  # Example combination logic
+           triplanes = self.triplane_generator(combined_features)
+           return triplanes
+```
+
+2. **Optimizing the Model:**
+   Train the model using a loss function that encourages fidelity to the source image, accurate motion reproduction, and consistency across different views.
+
+   ```python
+   def train_model(model, optimizer, data_loader, epochs):
+       for epoch in range(epochs):
+           for batch in data_loader:
+               source_images, driving_images, camera_poses = batch
+               optimizer.zero_grad()
+               loss = 0
+               for source, driving in zip(source_images, driving_images):
+                   synthesized_views = cross_view_self_reenactment(model, source, driving, camera_poses)
+                   loss += compute_loss(synthesized_views, driving, camera_poses)
+               loss.backward()
+               optimizer.step()
+```
+
+In this expanded scenario, the system leverages a sophisticated pipeline that combines deep feature extraction, advanced 3D representation techniques, and motion-aware synthesis to learn from pseudo multi-view data effectively. The training process iteratively refines the model&#39;s ability to reconstruct and animate 3D heads with high fidelity and consistency.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">expand</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Expanding further on the concept of a 4D head synthesizer involves integrating the components into a cohesive system that can handle end-to-end training and inference for creating dynamic 3D head models. This advanced setup requires a well-structured pipeline that efficiently manages data flow, model training, and synthesis processes.
+
+### System Overview
+
+1. **End-to-End Architecture:**
+   The system should be designed to process input images through a series of stages, including feature extraction, motion analysis, 3D and 4D synthesis, and final rendering. Each component should be optimized for its role in the pipeline to ensure efficient and accurate synthesis of 4D head avatars.
+
+2. **Data Management:**
+   Efficient handling of pseudo multi-view and real video data is crucial. The system must manage a large dataset of videos and images, ensuring that the right data is fed into the model at the right time during training and inference.
+
+### Advanced Model Components
+
+1. **Enhanced Feature Extraction:**
+   The feature extraction module should not only capture spatial details but also temporal dynamics when available. This could involve integrating sequential processing layers like RNNs or LSTMs with the Vision Transformer to handle video data effectively.
+
+2. **Dynamic Motion Embedding:**
+   The motion embedding module must accurately capture the nuances of facial expressions and head movements. This may involve a combination of pre-trained models for facial landmark detection, expression analysis, and head pose estimation, fine-tuned together to ensure cohesive motion representation.
+
+### Training and Optimization
+
+1. **Robust Loss Functions:**
+   The training process should incorporate loss functions that address several aspects: fidelity to the source image, motion accuracy, cross-view consistency, and temporal stability for video sequences. This could involve a combination of L1/L2 losses, perceptual losses, and adversarial losses.
+
+2. **Regularization and Data Augmentation:**
+   To prevent overfitting and improve generalization, the model should be trained with regularization techniques such as dropout, batch normalization, and data augmentation methods like random cropping, flipping, and color jittering.
+
+### Inference and Application
+
+1. **Real-time Synthesis Capability:**
+   For practical applications, the model should be optimized for real-time performance. This may require simplifying the architecture, reducing the model size, or leveraging specialized hardware accelerators.
+
+2. **User Interaction and Control:**
+   The system should allow users to interactively control the synthesis process, adjusting parameters like viewpoint, expression, and lighting. This requires a user-friendly interface that integrates with the underlying model to manipulate the 4D head synthesis in real-time.
+
+### Implementation Sketch in PyTorch
+
+```python
+import torch
+import torch.nn as nn
+import torch.optim as optim
+
+class Full4DHeadSynthesizer(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.feature_extractor = VisionTransformerBackbone()
+        self.triplane_generator = TriplaneGenerator(768, 2048)  # Example dimensions
+        self.motion_encoder = MotionEmbeddingExtractor()
+        self.renderer = NeRFRenderer()  # Placeholder for a Neural Radiance Field renderer
+
+    def forward(self, source_image, driving_image):
+        source_features = self.feature_extractor(source_image)
+        motion_features = self.motion_encoder(driving_image)
+        combined_features = torch.cat((source_features, motion_features), dim=1)
+        triplanes = self.triplane_generator(combined_features)
+        rendered_output = self.renderer(triplanes)  # Render the final image from triplanes
+        return rendered_output
+
+# Example training loop
+def train_model(model, optimizer, data_loader, epochs):
+    for epoch in range(epochs):
+        for batch in data_loader:
+            source_images, driving_images = batch
+            optimizer.zero_grad()
+            loss = 0
+            for source, driving in zip(source_images, driving_images):
+                output = model(source, driving)
+                loss += compute_loss(output, source, driving)  # Placeholder for loss computation
+            loss.backward()
+            optimizer.step()
+
+# Instantiate model and optimizer
+model = Full4DHeadSynthesizer()
+optimizer = optim.Adam(model.parameters(), lr=1e-4)
+
+# Placeholder for data loader
+data_loader = DataLoader(...)  # Assume a DataLoader is defined
+
+# Train the model
+train_model(model, optimizer, data_loader, epochs=10)
+```
+
+This expanded setup provides a comprehensive framework for developing a 4D head synthesizer capable of producing high-quality, dynamic 3D models from single images or video streams, with potential applications in various fields such as virtual reality, gaming, and telepresence.</div></article><p class="thread-meta">Source: <a href="https://zenodo.org/records/16392320">NAIST-SE/DevGPT v10</a> · <a href="https://chat.openai.com/share/9cdf6225-ca86-4945-9886-ec87bf5176b0">Original shared conversation</a> · NAIST-SE/DevGPT v10</p><script type="application/json" id="artifact-data">[{"filename":"import-torch-1.py","language":"python","content":"import torch\nfrom torch import nn\nfrom torchvision.models import vit_b_16\n\nclass Static3DHeadSynthesizer(nn.Module):\n    def __init__(self):\n        super(Static3DHeadSynthesizer, self).__init__()\n        self.encoder = vit_b_16(pretrained=True)  # Using a Vision Transformer as the encoder\n        self.decoder = nn.Sequential(\n            nn.Linear(768, 1024),  # Assuming 768 is the output feature size of the encoder\n            nn.ReLU(),\n            nn.Linear(1024, 768),  # Output to match tri-plane size for NeRF\n        )\n\n    def forward(self, x):\n        encoded_features = self.encoder(x)\n        tri_planes = self.decoder(encoded_features)\n        return tri_planes\n\n# Assuming usage\nmodel = Static3DHeadSynthesizer()\n# Input image tensor shape should be compatible with the model's requirements\ninput_tensor = torch.rand((1, 3, 224, 224))  # Example input tensor\noutput = model(input_tensor)\nassert output.shape == (1, 768), \"Output shape should match the expected tri-plane size\""},{"filename":"import-torch-2.py","language":"python","content":"import torch\nfrom torch import nn\nfrom torchvision.models import vit_b_16\n\nclass CrossAttention(nn.Module):\n    def __init__(self, embed_dim):\n        super(CrossAttention, self).__init__()\n        self.attention = nn.MultiheadAttention(embed_dim=embed_dim, num_heads=12)\n\n    def forward(self, query, key, value):\n        return self.attention(query, key, value)[0]\n\nclass MotionAware4DHeadSynthesizer(nn.Module):\n    def __init__(self):\n        super(MotionAware4DHeadSynthesizer, self).__init__()\n        self.encoder = vit_b_16(pretrained=True)  # Vision Transformer as the backbone\n        self.cross_attention = CrossAttention(embed_dim=768)  # Embedding dimension matching ViT\n        self.decoder = nn.Sequential(\n            nn.Linear(768, 1024),\n            nn.ReLU(),\n            nn.Linear(1024, 768),  # Tri-plane size\n        )\n\n    def forward(self, x, motion_embedding):\n        encoded_features = self.encoder(x)\n        \n        # Motion embedding reshaped to match the cross-attention query format\n        motion_query = motion_embedding.unsqueeze(1)\n        attended_features = self.cross_attention(motion_query, encoded_features, encoded_features)\n        \n        tri_planes = self.decoder(attended_features.squeeze(1))\n        return tri_planes\n\n# Assuming usage\nmodel = MotionAware4DHeadSynthesizer()\ninput_tensor = torch.rand((1, 3, 224, 224))  # Example input tensor\nmotion_embedding = torch.rand((1, 768))  # Example motion embedding\noutput = model(input_tensor, motion_embedding)\n\n# Ensure the output dimensions are correct\nassert output.shape == (1, 768), \"Output shape should match the expected tri-plane size\""},{"filename":"class-multiviewsynthesizer-n-3.py","language":"python","content":"class MultiViewSynthesizer(nn.Module):\n    def __init__(self, base_synthesizer):\n        super(MultiViewSynthesizer, self).__init__()\n        self.base_synthesizer = base_synthesizer\n\n    def forward(self, x, viewpoints):\n        # Generate multi-view images by synthesizing the head from different viewpoints\n        synthesized_views = []\n        for viewpoint in viewpoints:\n            synthesized_view = self.base_synthesizer(x, viewpoint)\n            synthesized_views.append(synthesized_view)\n        return torch.stack(synthesized_views)"},{"filename":"class-crossviewreenactment-n-4.py","language":"python","content":"class CrossViewReenactment(nn.Module):\n    def __init__(self, synthesizer):\n        super(CrossViewReenactment, self).__init__()\n        self.synthesizer = synthesizer\n\n    def forward(self, source_image, driving_motion, viewpoints):\n        # Generate synthesized views based on the driving motion and viewpoints\n        synthesized_views = []\n        for viewpoint in viewpoints:\n            motion_embedding = driving_motion  # This would be extracted from a driving frame in practice\n            synthesized_view = self.synthesizer(source_image, motion_embedding, viewpoint)\n            synthesized_views.append(synthesized_view)\n        return torch.stack(synthesized_views)"},{"filename":"def-train-model-data-loader--5.py","language":"python","content":"def train(model, data_loader, optimizer, num_epochs):\n    model.train()\n    for epoch in range(num_epochs):\n        for batch in data_loader:\n            source_images, driving_images, viewpoints = batch\n            \n            # Forward pass\n            synthesized_views = model(source_images, driving_images, viewpoints)\n            \n            # Compute loss\n            loss = compute_loss(synthesized_views, driving_images, viewpoints)\n            \n            # Backward pass and optimize\n            optimizer.zero_grad()\n            loss.backward()\n            optimizer.step()\n\ndef compute_loss(synthesized_views, driving_images, viewpoints):\n    # Loss computation would involve comparing synthesized views with target views,\n    # enforcing geometric and appearance consistency, and ensuring motion accuracy.\n    # Placeholder for actual loss computation logic\n    return torch.randn(1)"},{"filename":"class-motionembeddingextract-6.py","language":"python","content":"class MotionEmbeddingExtractor(nn.Module):\n    def __init__(self):\n        super(MotionEmbeddingExtractor, self).__init__()\n        # Placeholder for motion embedding network architecture\n        self.extractor = nn.Sequential(\n            nn.Linear(1024, 512),\n            nn.ReLU(),\n            nn.Linear(512, 256),\n        )\n\n    def forward(self, image):\n        return self.extractor(image)"},{"filename":"from-torchvision-models-impo-7.py","language":"python","content":"from torchvision.models import vit_b_16\n\n   class VisionTransformerBackbone(nn.Module):\n       def __init__(self):\n           super().__init__()\n           self.vit = vit_b_16(pretrained=True)\n\n       def forward(self, x):\n           return self.vit(x)"},{"filename":"class-triplanegenerator-nn-m-8.py","language":"python","content":"class TriplaneGenerator(nn.Module):\n       def __init__(self, feature_dim, triplane_dim):\n           super().__init__()\n           self.fc_layers = nn.Sequential(\n               nn.Linear(feature_dim, 1024),\n               nn.ReLU(),\n               nn.Linear(1024, triplane_dim)\n           )\n\n       def forward(self, features):\n           return self.fc_layers(features)"},{"filename":"def-generate-pseudo-multi-vi-9.py","language":"python","content":"def generate_pseudo_multi_view(synthesizer, video_frames, camera_poses):\n       multi_view_frames = []\n       for frame in video_frames:\n           for pose in camera_poses:\n               pseudo_view = synthesizer(frame, pose)\n               multi_view_frames.append(pseudo_view)\n       return multi_view_frames"},{"filename":"def-cross-view-self-reenactm-10.py","language":"python","content":"def cross_view_self_reenactment(model, source_frame, driving_frames, camera_poses):\n       synthesized_frames = []\n       for pose in camera_poses:\n           for driving_frame in driving_frames:\n               synthesized_frame = model(source_frame, driving_frame, pose)\n               synthesized_frames.append(synthesized_frame)\n       return synthesized_frames"},{"filename":"class-motionawaresynthesizer-11.py","language":"python","content":"class MotionAwareSynthesizer(nn.Module):\n       def __init__(self, feature_extractor, triplane_generator, motion_encoder):\n           super().__init__()\n           self.feature_extractor = feature_extractor\n           self.triplane_generator = triplane_generator\n           self.motion_encoder = motion_encoder\n\n       def forward(self, source_image, driving_image):\n           source_features = self.feature_extractor(source_image)\n           driving_features = self.motion_encoder(driving_image)\n           combined_features = source_features + driving_features  # Example combination logic\n           triplanes = self.triplane_generator(combined_features)\n           return triplanes"},{"filename":"def-train-model-model-optimi-12.py","language":"python","content":"def train_model(model, optimizer, data_loader, epochs):\n       for epoch in range(epochs):\n           for batch in data_loader:\n               source_images, driving_images, camera_poses = batch\n               optimizer.zero_grad()\n               loss = 0\n               for source, driving in zip(source_images, driving_images):\n                   synthesized_views = cross_view_self_reenactment(model, source, driving, camera_poses)\n                   loss += compute_loss(synthesized_views, driving, camera_poses)\n               loss.backward()\n               optimizer.step()"},{"filename":"import-torch-13.py","language":"python","content":"import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nclass Full4DHeadSynthesizer(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.feature_extractor = VisionTransformerBackbone()\n        self.triplane_generator = TriplaneGenerator(768, 2048)  # Example dimensions\n        self.motion_encoder = MotionEmbeddingExtractor()\n        self.renderer = NeRFRenderer()  # Placeholder for a Neural Radiance Field renderer\n\n    def forward(self, source_image, driving_image):\n        source_features = self.feature_extractor(source_image)\n        motion_features = self.motion_encoder(driving_image)\n        combined_features = torch.cat((source_features, motion_features), dim=1)\n        triplanes = self.triplane_generator(combined_features)\n        rendered_output = self.renderer(triplanes)  # Render the final image from triplanes\n        return rendered_output\n\n# Example training loop\ndef train_model(model, optimizer, data_loader, epochs):\n    for epoch in range(epochs):\n        for batch in data_loader:\n            source_images, driving_images = batch\n            optimizer.zero_grad()\n            loss = 0\n            for source, driving in zip(source_images, driving_images):\n                output = model(source, driving)\n                loss += compute_loss(output, source, driving)  # Placeholder for loss computation\n            loss.backward()\n            optimizer.step()\n\n# Instantiate model and optimizer\nmodel = Full4DHeadSynthesizer()\noptimizer = optim.Adam(model.parameters(), lr=1e-4)\n\n# Placeholder for data loader\ndata_loader = DataLoader(...)  # Assume a DataLoader is defined\n\n# Train the model\ntrain_model(model, optimizer, data_loader, epochs=10)"}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>

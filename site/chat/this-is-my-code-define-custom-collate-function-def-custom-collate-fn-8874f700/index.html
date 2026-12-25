@@ -1,0 +1,273 @@
+<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>This is my code # -- Define custom collate function def custom_collate_fn(data: list[dict[str, str]], tokenize — ChatGPT | Open Archive</title><meta name="description" content="This is my code # -- Define custom collate function def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -&gt; dict[str, torch.Tensor]"><meta name="robots" content="index,follow"><link rel="canonical" href="https://ai-chats-archive.vercel.app/chat/this-is-my-code-define-custom-collate-function-def-custom-collate-fn-8874f700/"><meta name="theme-color" content="#0b0d12"><meta property="og:type" content="article"><meta property="og:site_name" content="Open Archive"><meta property="og:title" content="This is my code # -- Define custom collate function def custom_collate_fn(data: list[dict[str, str]], tokenize — ChatGPT | Open Archive"><meta property="og:description" content="This is my code # -- Define custom collate function def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -&gt; dict[str, torch.Tensor]"><meta property="og:url" content="https://ai-chats-archive.vercel.app/chat/this-is-my-code-define-custom-collate-function-def-custom-collate-fn-8874f700/"><meta property="og:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="This is my code # -- Define custom collate function def custom_collate_fn(data: list[dict[str, str]], tokenize — ChatGPT | Open Archive"><meta name="twitter:description" content="This is my code # -- Define custom collate function def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -&gt; dict[str, torch.Tensor]"><meta name="twitter:image" content="https://ai-chats-archive.vercel.app/favicon.svg"><link rel="icon" href="/favicon.svg"><style>:root{color-scheme:dark;--bg:#0b0d12;--surface:rgba(21,25,34,.78);--text:#eceef2;--muted:#a4adba;--line:rgba(255,255,255,.1);--accent:#8ea7ff;--gutter:clamp(16px,3vw,28px)}:root[data-theme=light]{color-scheme:light;--bg:#f8f9fb;--surface:rgba(255,255,255,.9);--text:#171b25;--muted:#566173;--line:#e5e7eb;--accent:#4257a6}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter);border-bottom:1px solid var(--line);background:var(--surface);backdrop-filter:blur(14px)}.brand{font-weight:800}.nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav{font-size:13px;color:var(--muted)}.glass-btn{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}main{width:min(1100px,100%);margin:auto;padding:34px var(--gutter) 72px}.hero{max-width:760px;margin:0 auto 24px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:20px;line-height:1.3}h3{font-size:15px;margin:0}.lead{color:var(--muted);max-width:72ch}.panel,.project-card,.message,.artifact{border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(14px)}.panel{padding:18px}.search-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(120px,160px));gap:9px;margin:18px 0}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:10px 12px}.filters-extra{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.results-meta{color:var(--muted);font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-card{padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.score{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:3px 7px;border-radius:99px;color:var(--muted);font-size:10px}.card-meta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted)}.prose{max-width:780px;margin:auto}.prose p,.prose li{color:var(--muted)}.prose a{color:var(--accent);text-decoration:underline}.table-wrap{overflow-x:auto}.source-table{border-collapse:collapse;width:100%;font-size:13px}.source-table th,.source-table td{padding:11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.thread{max-width:820px;margin:auto}.thread-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.message{padding:16px;margin:12px 0}.message-role{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere}.message pre,.artifact pre{overflow:auto;max-width:100%;background:#0e1117;color:#e6eaf0;padding:13px;border-radius:10px;font:12px/1.6 ui-monospace,monospace;direction:ltr;text-align:left}.artifact{padding:14px;margin:12px 0}.artifact-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.preview-frame{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:white;margin-top:10px}footer{border-top:1px solid var(--line);padding:22px var(--gutter);color:var(--muted);font-size:12px;text-align:center}@media(max-width:760px){.search-controls,.cards{grid-template-columns:1fr}.site-head{align-items:flex-start}.nav{gap:8px}}@media(max-width:390px){.search-controls{grid-template-columns:1fr}.site-head{gap:6px;padding-inline:12px}.nav{font-size:11px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"This is my code # -- Define custom collate function def custom_collate_fn(data: list[dict[str, str]], tokenize","description":"This is my code # -- Define custom collate function def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -\\u003e dict[str, torch.Tensor]","url":"https://ai-chats-archive.vercel.app/chat/this-is-my-code-define-custom-collate-function-def-custom-collate-fn-8874f700/","author":{"@type":"Organization","name":"Open Archive"},"publisher":{"@type":"Organization","name":"Open Archive"},"keywords":"completed-project, design-frontend, programming","dateModified":"August 25, 2023","about":"ChatGPT","isAccessibleForFree":true}</script></head><body><header class="site-head"><a class="brand" href="/">Open Archive</a><nav class="nav"><a href="/projects/" data-i18n-en="Projects" data-i18n-ar="المشاريع المكتملة">Projects</a><a href="/about/" data-i18n-en="About" data-i18n-ar="عن المنصة">About</a><a href="/sources/" data-i18n-en="Sources" data-i18n-ar="المصادر">Sources</a><a href="/removal/" data-i18n-en="Removal" data-i18n-ar="طلب إزالة">Removal</a></nav><div class="actions"><button id="themeBtn" class="glass-btn" type="button">◐</button><button id="langBtn" class="glass-btn" type="button">AR</button></div></header><main><article class="thread"><div class="eyebrow">COMPLETED PROJECT / ChatGPT</div><h1>This is my code # -- Define custom collate function def custom_collate_fn(data: list[dict[str, str]], tokenize</h1><p class="lead">This is my code # -- Define custom collate function def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -&gt; dict[str, torch.Tensor]</p><div class="thread-meta"><span>Quality 100/100</span><span>14 messages</span><span>7 code blocks</span><span>CC-BY-4.0</span></div><h2>Outputs</h2><section class="artifact"><h3>def-custom-collate-fn-data-l-1.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="0">Download file</button></div><pre><code>def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -&gt; dict[str, torch.Tensor]:
+    # Ensure tokenizer has a padding token
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = [REDACTED_SECRET]
+
+    # Extract sequences
+    sequences: list[str] = [example.get(&quot;text&quot;, &quot;&quot;) or &quot;&quot; for example in data]
+
+    # Tokenize the sequences
+    tokenized_data = tokenizer(sequences, padding=&quot;max_length&quot;, max_length=context_length, truncation=True, return_tensors=&quot;pt&quot;)
+    
+    # Clone input_ids to labels
+    tokenized_data[&quot;labels&quot;] = tokenized_data[&quot;input_ids&quot;].clone()
+
+    # Mask the first eos_token in each sequence
+    eos_token_id = tokenizer.eos_token_id
+    for idx, input_ids in enumerate(tokenized_data[&quot;input_ids&quot;]):
+        # Find the first occurrence of eos_token
+        eos_position = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]
+        if eos_position.nelement() &gt; 0:  # Check if eos_token is present
+            first_eos_position = eos_position[0]
+            tokenized_data[&quot;labels&quot;][idx, first_eos_position] = -100  # Mask the label
+
+    return tokenized_data</code></pre><div id="preview-0"></div></section><section class="artifact"><h3>def-custom-collate-fn-data-l-6.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="1">Download file</button></div><pre><code>def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -&gt; dict[str, torch.Tensor]:
+    # Ensure tokenizer has a padding token
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = [REDACTED_SECRET]
+
+    # Extract sequences
+    sequences: list[str] = [example.get(&quot;text&quot;, &quot;&quot;) or &quot;&quot; for example in data]
+
+    # Tokenize the sequences
+    tokenized_data = tokenizer(sequences, padding=&quot;max_length&quot;, max_length=context_length, truncation=True, return_tensors=&quot;pt&quot;)
+    
+    # Clone input_ids to labels
+    tokenized_data[&quot;labels&quot;] = tokenized_data[&quot;input_ids&quot;].clone()
+
+    # Set the mask value for the first eos_token in each sequence to 1
+    eos_token_id = tokenizer.eos_token_id
+    for idx, input_ids in enumerate(tokenized_data[&quot;input_ids&quot;]):
+        # Find the first occurrence of eos_token
+        eos_position = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]
+        if eos_position.nelement() &gt; 0:  # Check if eos_token is present
+            first_eos_position = eos_position[0]
+            tokenized_data[&quot;attention_mask&quot;][idx, first_eos_position] = 1  # Set the mask value to 1
+
+    return tokenized_data</code></pre><div id="preview-1"></div></section><section class="artifact"><h3>set-the-mask-value-for-the-f-7.py</h3><div class="artifact-actions"><button class="glass-btn" type="button" data-download="2">Download file</button></div><pre><code># Set the mask value for the first eos_token in each sequence to 1
+# and the rest to 0
+eos_token_id = tokenizer.eos_token_id
+for idx, input_ids in enumerate(tokenized_data[&quot;input_ids&quot;]):
+    # Find all occurrences of eos_token
+    eos_positions = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]
+    if eos_positions.nelement() &gt; 0:  # Check if eos_token is present
+        first_eos_position = eos_positions[0]
+        tokenized_data[&quot;attention_mask&quot;][idx, first_eos_position] = 1  # Set the mask value to 1 for the first occurrence
+        
+        # Set the mask value to 0 for all subsequent occurrences
+        for subsequent_eos_position in eos_positions[1:]:
+            tokenized_data[&quot;attention_mask&quot;][idx, subsequent_eos_position] = 0</code></pre><div id="preview-2"></div></section><h2>Conversation</h2><article class="message"><div class="message-role">user</div><div class="message-content">This is my code
+
+    # -- Define custom collate function
+    def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -&gt; dict[str, torch.Tensor]:
+        # ref: https://stackoverflow.com/questions/76879872/how-to-use-huggingface-hf-trainer-train-with-custom-collate-function/76929999#76929999
+        # - Ensure tokenizer has a padding token
+        if tokenizer.pad_token is None:
+            tokenizer.pad_token = [REDACTED_SECRET]
+
+        # - Extract and concatenate informal and formal statements
+        # Demos how to handle data form HF that has different columns
+        sequences: list[str] = []
+        for idx, example in enumerate(data):
+            # # Handle null values
+            # informal = example.get(&quot;generated informal statement&quot;, &quot;&quot;) or &quot;&quot;
+            # formal = example.get(&quot;formal statement&quot;, &quot;&quot;) or &quot;&quot;
+
+            # # Skip if both are empty
+            # if not informal and not formal:
+            #     continue
+
+            # sequences.append(f&#39;informal statement {informal} formal statement {formal}&#39;)
+
+            # Retrieve the value for &quot;text&quot; from the dictionary or default to an empty string if not present or falsy. ref: https://chat.openai.com/share/bead51fe-2acf-4f05-b8f7-b849134bbfd4
+            text = example.get(&quot;text&quot;, &quot;&quot;) or &quot;&quot;
+            sequences.append(text)
+        #     sequences.append(text) if text != &quot;&quot; else None
+        # assert len(sequences) &gt;= 1, f&#39;No sequences found in {data}&#39;  # perhaps we do want to train on empty strings?
+
+        # - Tokenize the sequences
+        # tokenized_data = tokenizer(sequences, padding=&#39;longest&#39;, truncation=True, return_tensors=&#39;pt&#39;)  # TODO: we should probably set the max_length see discussion: https://stackoverflow.com/questions/76879872/how-to-use-huggingface-hf-trainer-train-with-custom-collate-function/76929999#76929999       # TODO: curious, how does the context length of model interact with this, will it be truncated by the HF model later if it&#39;s too long?
+        # tokenized_data = tokenizer(sequences[&quot;text&quot;], padding=&quot;max_length&quot;, max_length=128, truncation=True, return_tensors=&quot;pt&quot;)  
+        tokenized_data = tokenizer(sequences, padding=&quot;max_length&quot;, max_length=context_length, truncation=True, return_tensors=&quot;pt&quot;)  
+        tokenized_data[&quot;labels&quot;] = tokenized_data[&quot;input_ids&quot;].clone()  # labels is hardcoded in HF so put it!
+        return tokenized_data
+
+
+help me modify it to follow this specification:
+
+However, depending on your fine-tuning task, you may not want the model to learn to predict eos_token at the end of a sequence - if this is the case, simply change the label at that position to the token you do want, or set the label to -100 to mask the label at that position.
+
+Does that answer the questions you had? Feel free to let me know if I missed anything here!
+
+Yes this is what I was going to do because I’m doing fine-tuning for code where syntax matters.
+
+But I need the code. I’ve not had time to write it down. When I do I will share here. To clarify this is what I plan to do:
+
+In the collate function for all seqs in the batch switch the final mask to 1 where the first EOS token is at.
+
+Basically once it finds the first eos token for each seq, change that mask to 1.</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">To modify your `custom_collate_fn` to mask the first `eos_token` in each sequence, you can follow these steps:
+
+1. Identify the position of the first `eos_token` in the `input_ids` of each sequence.
+2. Set the corresponding label at that position to `-100` to mask it.
+
+Here&#39;s how you can modify your function to achieve this:
+
+```python
+def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -&gt; dict[str, torch.Tensor]:
+    # Ensure tokenizer has a padding token
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = [REDACTED_SECRET]
+
+    # Extract sequences
+    sequences: list[str] = [example.get(&quot;text&quot;, &quot;&quot;) or &quot;&quot; for example in data]
+
+    # Tokenize the sequences
+    tokenized_data = tokenizer(sequences, padding=&quot;max_length&quot;, max_length=context_length, truncation=True, return_tensors=&quot;pt&quot;)
+    
+    # Clone input_ids to labels
+    tokenized_data[&quot;labels&quot;] = tokenized_data[&quot;input_ids&quot;].clone()
+
+    # Mask the first eos_token in each sequence
+    eos_token_id = tokenizer.eos_token_id
+    for idx, input_ids in enumerate(tokenized_data[&quot;input_ids&quot;]):
+        # Find the first occurrence of eos_token
+        eos_position = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]
+        if eos_position.nelement() &gt; 0:  # Check if eos_token is present
+            first_eos_position = eos_position[0]
+            tokenized_data[&quot;labels&quot;][idx, first_eos_position] = -100  # Mask the label
+
+    return tokenized_data
+```
+
+This function will now mask the first `eos_token` in each sequence in the batch.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">why -100? seems random to me explain it</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">The value `-100` is a special token ID used by HuggingFace&#39;s Transformers library to indicate that a particular token should be ignored when computing the loss. 
+
+When you&#39;re training a model using a masked language modeling objective (like BERT&#39;s pre-training), you typically provide two pieces of information for each token in your input:
+
+1. The token ID (from your tokenizer).
+2. A label (also a token ID) that the model should predict for that position.
+
+However, not every token in your input needs to have a prediction associated with it. For instance, in BERT&#39;s pre-training, only a small fraction of the tokens are masked and need predictions. The rest should be ignored when computing the loss.
+
+To indicate which tokens should be ignored during the loss computation, the Transformers library uses the special value `-100`. Any position in the labels tensor that has a value of `-100` will not contribute to the loss.
+
+This mechanism is very useful because it allows you to have tensors (arrays) of a fixed size (the size of your input) where only some positions are relevant for training, and the rest can be safely ignored.
+
+In the context of your code, by setting the label for the first `eos_token` to `-100`, you&#39;re telling the model to ignore that token when computing the loss, effectively masking it out.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">explain:
+
+        eos_position = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Certainly! Let&#39;s break down the line:
+
+```python
+eos_position = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]
+```
+
+1. **Comparison**: 
+    ```python
+    input_ids == eos_token_id
+```
+    This part of the code compares each element of the `input_ids` tensor with the `eos_token_id`. The result is a Boolean tensor of the same shape as `input_ids`, where each position will be `True` if the corresponding token in `input_ids` is an `eos_token` and `False` otherwise.
+
+2. **Finding Non-Zero (True) Positions**:
+    ```python
+    .nonzero(as_tuple=True)
+```
+    This method is called on the Boolean tensor from the previous step. It returns the indices of the `True` values. The `as_tuple=True` argument ensures that the result is returned as a tuple of tensors. Each tensor in the tuple corresponds to a dimension of the original tensor. 
+
+    For a 1D tensor like `input_ids`, the tuple will contain a single tensor with the indices of the `True` values. For a 2D tensor, the tuple would contain two tensors: one for the row indices and one for the column indices, and so on for higher dimensions.
+
+3. **Extracting the First Dimension**:
+    ```python
+    [0]
+```
+    Since `input_ids` is a 1D tensor, the tuple resulting from `nonzero(as_tuple=True)` will contain just one tensor. By indexing with `[0]`, we extract this tensor from the tuple. This tensor contains the positions in `input_ids` where the value is `eos_token_id`.
+
+In summary, `eos_position` will be a tensor containing the indices of all occurrences of `eos_token` in `input_ids`. If `eos_token` appears multiple times in `input_ids`, `eos_position` will have multiple values. If `eos_token` doesn&#39;t appear at all, `eos_position` will be an empty tensor.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">I think you have a bug. We do NOT want to mask the first eos position. We want the mask for it to be 1. 
+
+Why are you not modifying mask field in the HF dict?</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">I apologize for the oversight. You&#39;re right; if you want to ensure that the first `eos_token` position has a mask value of `1`, you should modify the `attention_mask` field in the tokenized data.
+
+Here&#39;s how you can modify the function to set the mask value for the first `eos_token` to `1`:
+
+```python
+def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -&gt; dict[str, torch.Tensor]:
+    # Ensure tokenizer has a padding token
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = [REDACTED_SECRET]
+
+    # Extract sequences
+    sequences: list[str] = [example.get(&quot;text&quot;, &quot;&quot;) or &quot;&quot; for example in data]
+
+    # Tokenize the sequences
+    tokenized_data = tokenizer(sequences, padding=&quot;max_length&quot;, max_length=context_length, truncation=True, return_tensors=&quot;pt&quot;)
+    
+    # Clone input_ids to labels
+    tokenized_data[&quot;labels&quot;] = tokenized_data[&quot;input_ids&quot;].clone()
+
+    # Set the mask value for the first eos_token in each sequence to 1
+    eos_token_id = tokenizer.eos_token_id
+    for idx, input_ids in enumerate(tokenized_data[&quot;input_ids&quot;]):
+        # Find the first occurrence of eos_token
+        eos_position = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]
+        if eos_position.nelement() &gt; 0:  # Check if eos_token is present
+            first_eos_position = eos_position[0]
+            tokenized_data[&quot;attention_mask&quot;][idx, first_eos_position] = 1  # Set the mask value to 1
+
+    return tokenized_data
+```
+
+This function will now set the `attention_mask` value for the first `eos_token` in each sequence to `1`.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">add code to make sure that the remaining mask is 0 (because we only want to train on the first occurance of eos, the remaining the mask is zero). If there is no more 0&#39;s then do nothing.</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">Got it. To ensure that the mask value for all subsequent occurrences of `eos_token` after the first one is set to `0`, you can modify the loop as follows:
+
+```python
+# Set the mask value for the first eos_token in each sequence to 1
+# and the rest to 0
+eos_token_id = tokenizer.eos_token_id
+for idx, input_ids in enumerate(tokenized_data[&quot;input_ids&quot;]):
+    # Find all occurrences of eos_token
+    eos_positions = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]
+    if eos_positions.nelement() &gt; 0:  # Check if eos_token is present
+        first_eos_position = eos_positions[0]
+        tokenized_data[&quot;attention_mask&quot;][idx, first_eos_position] = 1  # Set the mask value to 1 for the first occurrence
+        
+        # Set the mask value to 0 for all subsequent occurrences
+        for subsequent_eos_position in eos_positions[1:]:
+            tokenized_data[&quot;attention_mask&quot;][idx, subsequent_eos_position] = 0
+```
+
+This modification ensures that the mask value for the first occurrence of `eos_token` is `1`, and for all subsequent occurrences, it&#39;s `0`. If there are no subsequent occurrences, the loop will simply not execute any iterations, and the mask will remain unchanged.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">What if the seq 1: returns a index bug?</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">If by &quot;seq 1:&quot; you&#39;re referring to the slicing operation in Python, then the potential issue you&#39;re highlighting is that if there&#39;s only one `eos_token` in the sequence, the slicing operation `eos_positions[1:]` will return an empty tensor. However, this won&#39;t cause an error in the loop; the loop will simply not execute any iterations for an empty tensor.
+
+To clarify, let&#39;s break down the behavior:
+
+1. If there&#39;s only one `eos_token` in the sequence:
+    - `eos_positions` will be a tensor with a single value, the index of that `eos_token`.
+    - `eos_positions[1:]` will return an empty tensor.
+    - The loop `for subsequent_eos_position in eos_positions[1:]:` will not execute any iterations, and the code inside the loop won&#39;t run.
+
+2. If there are multiple `eos_token`s in the sequence:
+    - `eos_positions` will contain all their indices.
+    - `eos_positions[1:]` will return all indices except the first one.
+    - The loop will iterate over these subsequent indices and set their mask values to `0`.
+
+3. If there&#39;s no `eos_token` in the sequence:
+    - The condition `if eos_positions.nelement() &gt; 0:` will evaluate to `False`, and the code inside the `if` block won&#39;t run.
+
+So, the slicing operation `eos_positions[1:]` is safe in this context and won&#39;t cause an index error, even if there&#39;s only one `eos_token` or none at all.</div></article><article class="message"><div class="message-role">user</div><div class="message-content">why -100? what does this achieve? 
+
+&gt; The value `-100` is a special token ID used by HuggingFace&#39;s Transformers library to indicate that a particular token should be ignored when computing the loss.
+
+why not mask = 0 for the indices you want to not train on?</div></article><article class="message"><div class="message-role">assistant</div><div class="message-content">The distinction between `-100` in the `labels` tensor and `0` in the `attention_mask` tensor in HuggingFace&#39;s Transformers library is a matter of design choice and functionality:
+
+1. **`-100` in the `labels` tensor**:
+    - When you&#39;re training a model, you often provide two tensors: the input tensor (`input_ids`) and the labels tensor (often also `input_ids` for tasks like masked language modeling).
+    - The labels tensor tells the model what the expected output should be for each token in the input tensor.
+    - By setting a value in the labels tensor to `-100`, you&#39;re telling the model to ignore that token when computing the loss. This means that even if the model&#39;s prediction for that token is completely wrong, it won&#39;t affect the loss and, consequently, the gradients and the model&#39;s weights.
+    - This is useful for tasks like masked language modeling where only a subset of tokens are masked and you only care about the model&#39;s predictions for those masked tokens. The rest of the tokens have their labels set to `-100` so they don&#39;t contribute to the loss.
+
+2. **`0` in the `attention_mask` tensor**:
+    - The `attention_mask` tensor tells the model which tokens in the input tensor should be attended to and which should be ignored.
+    - If a token in the `attention_mask` tensor has a value of `0`, the model will ignore that token when making predictions. This means that the token won&#39;t have any influence on the model&#39;s output.
+    - This is useful for tasks where you have variable-length sequences that are padded to a fixed length. The padding tokens have no meaning, so you set their values in the `attention_mask` tensor to `0` to tell the model to ignore them.
+
+In summary, while both `-100` in the `labels` tensor and `0` in the `attention_mask` tensor are used to tell the model to ignore certain tokens, they serve different purposes:
+
+- `-100` in the `labels` tensor affects the loss computation.
+- `0` in the `attention_mask` tensor affects the model&#39;s predictions.
+
+For your specific use case, if you only want the model to make predictions for the first occurrence of the `eos_token` and ignore all subsequent occurrences, you can set the `attention_mask` value for the subsequent occurrences to `0`. This will ensure that the model doesn&#39;t attend to those tokens when making predictions. If you also want to ensure that those tokens don&#39;t contribute to the loss, you can set their values in the `labels` tensor to `-100`.</div></article><p class="thread-meta">Source: <a href="https://zenodo.org/records/16392320">NAIST-SE/DevGPT v10</a> · <a href="https://chat.openai.com/share/02d16770-a1f3-4bf4-8fc2-464286daa8a1">Original shared conversation</a> · NAIST-SE/DevGPT v10</p><script type="application/json" id="artifact-data">[{"filename":"def-custom-collate-fn-data-l-1.py","language":"python","content":"def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -\\u003e dict[str, torch.Tensor]:\n    # Ensure tokenizer has a padding token\n    if tokenizer.pad_token is None:\n        tokenizer.pad_token = [REDACTED_SECRET]\n\n    # Extract sequences\n    sequences: list[str] = [example.get(\"text\", \"\") or \"\" for example in data]\n\n    # Tokenize the sequences\n    tokenized_data = tokenizer(sequences, padding=\"max_length\", max_length=context_length, truncation=True, return_tensors=\"pt\")\n    \n    # Clone input_ids to labels\n    tokenized_data[\"labels\"] = tokenized_data[\"input_ids\"].clone()\n\n    # Mask the first eos_token in each sequence\n    eos_token_id = tokenizer.eos_token_id\n    for idx, input_ids in enumerate(tokenized_data[\"input_ids\"]):\n        # Find the first occurrence of eos_token\n        eos_position = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]\n        if eos_position.nelement() \\u003e 0:  # Check if eos_token is present\n            first_eos_position = eos_position[0]\n            tokenized_data[\"labels\"][idx, first_eos_position] = -100  # Mask the label\n\n    return tokenized_data"},{"filename":"def-custom-collate-fn-data-l-6.py","language":"python","content":"def custom_collate_fn(data: list[dict[str, str]], tokenizer: PreTrainedTokenizer) -\\u003e dict[str, torch.Tensor]:\n    # Ensure tokenizer has a padding token\n    if tokenizer.pad_token is None:\n        tokenizer.pad_token = [REDACTED_SECRET]\n\n    # Extract sequences\n    sequences: list[str] = [example.get(\"text\", \"\") or \"\" for example in data]\n\n    # Tokenize the sequences\n    tokenized_data = tokenizer(sequences, padding=\"max_length\", max_length=context_length, truncation=True, return_tensors=\"pt\")\n    \n    # Clone input_ids to labels\n    tokenized_data[\"labels\"] = tokenized_data[\"input_ids\"].clone()\n\n    # Set the mask value for the first eos_token in each sequence to 1\n    eos_token_id = tokenizer.eos_token_id\n    for idx, input_ids in enumerate(tokenized_data[\"input_ids\"]):\n        # Find the first occurrence of eos_token\n        eos_position = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]\n        if eos_position.nelement() \\u003e 0:  # Check if eos_token is present\n            first_eos_position = eos_position[0]\n            tokenized_data[\"attention_mask\"][idx, first_eos_position] = 1  # Set the mask value to 1\n\n    return tokenized_data"},{"filename":"set-the-mask-value-for-the-f-7.py","language":"python","content":"# Set the mask value for the first eos_token in each sequence to 1\n# and the rest to 0\neos_token_id = tokenizer.eos_token_id\nfor idx, input_ids in enumerate(tokenized_data[\"input_ids\"]):\n    # Find all occurrences of eos_token\n    eos_positions = (input_ids == eos_token_id).nonzero(as_tuple=True)[0]\n    if eos_positions.nelement() \\u003e 0:  # Check if eos_token is present\n        first_eos_position = eos_positions[0]\n        tokenized_data[\"attention_mask\"][idx, first_eos_position] = 1  # Set the mask value to 1 for the first occurrence\n        \n        # Set the mask value to 0 for all subsequent occurrences\n        for subsequent_eos_position in eos_positions[1:]:\n            tokenized_data[\"attention_mask\"][idx, subsequent_eos_position] = 0"}]</script></article></main><footer>Open Archive · Read-only, source-backed conversations.</footer><script src="/archive-ui.js" defer></script><script src="/project-artifacts.js" defer></script></body></html>
