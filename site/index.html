@@ -741,8 +741,8 @@
   <div class="setting-row">
     <label for="translationLang">لغة الترجمة</label>
     <select id="translationLang" class="fp-select">
-      <option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option>
-      <option value="es">Español</option><option value="ru">Русский</option><option value="de">Deutsch</option>
+      <option value="ar">Arabic</option><option value="en">English</option><option value="fr">French</option>
+      <option value="es">Spanish</option><option value="ru">Russian</option><option value="de">German</option>
     </select>
   </div>
 </div>
@@ -973,7 +973,13 @@
     "اختر نموذجاً للبدء بالقراءة":"Choose a model to read","ابحث في جميع النماذج…":"Search models, topics or prompts…","بحث":"Search",
     "مسح البحث":"Clear search","خيارات الفلترة":"Search filters","فلترة":"Filter","خيارات البحث":"Search filters",
     "نطاق البحث (النموذج)":"Search scope (model)","كل النماذج":"All models","اللغة":"Language","كل اللغات":"All languages",
-    "العربية":"Arabic","الإنجليزية":"English","بدون القصيرة":"Hide short chats","كود فقط":"Code only","تابع القراءة":"Continue reading",
+    "العربية":"Arabic","الإنجليزية":"English","الفرنسية":"French","الإسبانية":"Spanish","الروسية":"Russian","الألمانية":"German",
+    "بدون القصيرة":"Hide short chats","كود فقط":"Code only","تابع القراءة":"Continue reading",
+    "رسالة":"Message","محادثة":"Conversation","كود":"Code","ملف":"File","ملفات":"Files",
+    "إلغاء تثبيت المحادثة":"Unpin conversation","تثبيت المحادثة في الأعلى":"Pin conversation to the top",
+    "نسخ المحادثة (Markdown)":"Copy conversation (Markdown)","نسخ رابط المحادثة":"Copy conversation link",
+    "تنزيل كملف .md":"Download as .md","تنزيل كملف .txt":"Download as .txt","تنزيل كملف .json":"Download as .json",
+    "تعذّر تحميل بقية رسائل المحادثة؛ عُرضت الرسائل المتاحة من المصدر.":"Could not load all conversation messages; the available source messages are shown.",
     "نتائج البحث":"Search results","المفضلة":"Favorites","المحادثات المحفوظة":"Saved conversations",
     "لا توجد محادثات في المفضلة بعد.":"No saved conversations yet.","لا توجد نتائج تطابق البحث والفلاتر الحالية.":"No results match the current search and filters.",
     "المظهر":"Appearance","تبديل المظهر":"Toggle appearance","لغة الواجهة":"Interface language","الإعدادات":"Settings","القائمة":"Conversation list",
@@ -1034,6 +1040,10 @@
       if (match) return "Conversations · " + match[1];
       match = /^الترخيص: (.*)$/.exec(valueTrimmed);
       if (match) return "License: " + match[1];
+      match = /^تم تنزيل (.*)$/.exec(valueTrimmed);
+      if (match) return "Downloaded " + match[1];
+      match = /^تم تجهيز ملف ZIP يضم (\\d+) ملفات?$/.exec(valueTrimmed);
+      if (match) return "ZIP archive prepared with " + match[1] + " files";
     } else {
       if (Object.prototype.hasOwnProperty.call(UI_REVERSE_TRANSLATIONS, valueTrimmed)) return raw.replace(valueTrimmed, UI_REVERSE_TRANSLATIONS[valueTrimmed]);
       let match = /^(\d+) messages(?:\s*[·•]\s*code)?$/.exec(valueTrimmed);
@@ -1046,6 +1056,10 @@
       if (match) return "محادثات " + match[1];
       match = /^License: (.*)$/.exec(valueTrimmed);
       if (match) return "الترخيص: " + match[1];
+      match = /^Downloaded (.*)$/.exec(valueTrimmed);
+      if (match) return "تم تنزيل " + match[1];
+      match = /^ZIP archive prepared with (\\d+) files?$/.exec(valueTrimmed);
+      if (match) return "تم تجهيز ملف ZIP يضم " + match[1] + " ملفات";
     }
     return raw;
   }
