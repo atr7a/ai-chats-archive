@@ -23,13 +23,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      HF_TOKEN: \${{ secrets.HF_TOKEN }}
-      ALLOW_NONCOMMERCIAL_REPUBLISH: \${{ vars.ALLOW_NONCOMMERCIAL_REPUBLISH || 'false' }}
-      MAX_SCAN_ROWS_PER_CONFIG: \${{ vars.MAX_SCAN_ROWS_PER_CONFIG || '50000' }}
-      MAX_OUTPUT_PER_MODEL: \${{ vars.MAX_OUTPUT_PER_MODEL || '1500' }}
-      MAX_ARCHIVE_RECORDS: \${{ vars.MAX_ARCHIVE_RECORDS || '20000' }}
-      MAX_PROJECT_PAGES: \${{ vars.MAX_PROJECT_PAGES || '1000' }}
-      MIN_QUALITY_SCORE: \${{ vars.MIN_QUALITY_SCORE || '45' }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      ALLOW_NONCOMMERCIAL_REPUBLISH: ${{ vars.ALLOW_NONCOMMERCIAL_REPUBLISH || 'false' }}
+      MAX_SCAN_ROWS_PER_CONFIG: ${{ vars.MAX_SCAN_ROWS_PER_CONFIG || '50000' }}
+      MAX_OUTPUT_PER_MODEL: ${{ vars.MAX_OUTPUT_PER_MODEL || '1500' }}
+      MAX_ARCHIVE_RECORDS: ${{ vars.MAX_ARCHIVE_RECORDS || '20000' }}
+      MAX_PROJECT_PAGES: ${{ vars.MAX_PROJECT_PAGES || '1000' }}
+      MIN_QUALITY_SCORE: ${{ vars.MIN_QUALITY_SCORE || '45' }}
     steps:
       - uses: actions/checkout@v4
         with:
