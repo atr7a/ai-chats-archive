@@ -14,7 +14,7 @@
   <div id="artifact-list" class="stack"></div>
 </section>
 <script>
-  import { loadManifest, loadIndex, type ArchiveConversation } from "../lib/archive";
+  import { loadManifest, loadIndex, loadConversation, type ArchiveConversation, type ArchiveManifest } from "../lib/archive";
   import { marked } from "marked";
   import DOMPurify from "dompurify";
   import katex from "katex";
@@ -25,11 +25,12 @@
   let current: ArchiveConversation | null = null;
   let highlighter: Awaited<ReturnType<typeof createHighlighter>> | null = null;
   let index: ArchiveConversation[] = [];
+  let manifest: ArchiveManifest | null = null;
   const status = $("reader-status")!;
   const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
 
   async function initIndex() {
-    const manifest = await loadManifest();
+    manifest = await loadManifest();
     if (!manifest.assets?.index) throw new Error("Release manifest has no index asset.");
     index = await loadIndex(manifest.assets.index);
   }
@@ -150,8 +151,9 @@
       if (!index.length) await initIndex();
       const query = ($("conversation-id") as HTMLInputElement).value.trim();
       const found = index.find(x => x.id === query || x.slug === query);
-      if (!found) throw new Error("Conversation not found in the release index.");
-      renderConversation(found);
+      if (!found || !manifest) throw new Error("Conversation not found in the release index.");
+      const full = await loadConversation(manifest, found);
+      renderConversation(full);
     } catch (error) { status.textContent = error instanceof Error ? error.message : "Unable to load archive."; }
   }
   const requestedId = new URLSearchParams(location.search).get("id");
