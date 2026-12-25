@@ -23,6 +23,8 @@ jobs:
         run: node --check /tmp/archive-app.js
       - name: Test model identity and conversation grouping
         run: node scripts/test_model_normalization.cjs
+      - name: Test v7 bilingual UI and navigation
+        run: node scripts/test_ui_v7.cjs
       - name: Check Vercel API syntax
         run: node --check api/hf.js
       - name: Smoke-test live Hugging Face dataset APIs
