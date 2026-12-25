@@ -25,6 +25,8 @@ jobs:
         run: node scripts/test_model_normalization.cjs
       - name: Test v8 toolbar, official logos and RTL/LTR
         run: node scripts/test_ui_v7.cjs
+      - name: Test ShareChat v2 routing and upstream 501 handling
+        run: node scripts/test_sharechat_routing.cjs
       - name: Check Vercel API syntax
         run: node --check api/hf.js
       - name: Smoke-test live Hugging Face dataset APIs

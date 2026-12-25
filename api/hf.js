@@ -7,9 +7,10 @@ const DATASETS = {
   sharechat: "sharechat-corpus/ShareChat",
   sharechat_open: "anoynsharechat/sharechat"
 };
-const OPEN_SHARECHAT_CONFIGS = new Set(["chatgpt","claude","gemini","grok","perplexity"]);
-const SHARECHAT_CONFIGS = new Set(["chatgpt","grok_in_x","manus","deepseek","vercel_v0","kimi","qwen","copilot","doubao","zai","devv"]);
+const OPEN_SHARECHAT_CONFIGS = new Set(["chatgpt","claude","gemini","perplexity"]);
+const SHARECHAT_CONFIGS = new Set(["grok_in_x","deepseek","kimi","qwen","copilot","manus","devv","doubao","vercel_v0","zai"]);
 const SHARECHAT_UNAVAILABLE_CONFIGS = new Set(["chatgpt","claude","gemini","perplexity"]);
+// Future Parquet path: if the Viewer remains blocked, resolve the dataset files via /parquet or the Hub tree API, stream only the required byte ranges, and decode rows with a separately tested Parquet reader. Never replace unavailable rows with synthetic data.
 const BASE = "https://datasets-server.huggingface.co";
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");

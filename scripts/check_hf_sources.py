@@ -7,6 +7,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 API = "https://datasets-server.huggingface.co"
+EXPECTED_SHARECHAT_V2_501 = {"chatgpt", "claude", "gemini", "perplexity"}
 HUB_API = "https://huggingface.co/api/datasets"
 TOKEN = os.environ.get("HF_TOKEN", "").strip()
 
@@ -15,8 +16,8 @@ SOURCES = [
     ("TheChatArchive/TCA-004", {"default"}, False),
     ("anoynsharechat/sharechat", {"chatgpt", "claude", "gemini", "perplexity"}, False),
     ("sharechat-corpus/ShareChat", {
-        "chatgpt", "deepseek", "grok_in_x", "kimi", "qwen",
-        "copilot", "manus", "devv", "vercel_v0", "doubao", "zai"
+        "grok_in_x", "deepseek", "kimi", "qwen", "copilot",
+        "manus", "devv", "doubao", "vercel_v0", "zai"
     }, True),
 ]
 
@@ -162,9 +163,9 @@ def validate_source(dataset, required_configs, gated):
                     print(f"CONVERSATION_OK dataset={dataset} config={config} field={filter_field} rows={len(conversation_rows)}")
             print(f"ROWS_OK dataset={dataset} config={config} rows={len(rows)} fields={len(row)}")
         except HttpFailure as error:
-            if error.status == 501 and dataset == "sharechat-corpus/ShareChat":
+            if error.status == 501 and dataset == "sharechat-corpus/ShareChat" and config in EXPECTED_SHARECHAT_V2_501:
                 unavailable.append((dataset, config, str(error)))
-                print(f"UNAVAILABLE_HTTP_501 dataset={dataset} config={config}: Dataset Viewer could not generate rows", flush=True)
+                print(f"UPSTREAM_DISABLED_HTTP_501 dataset={dataset} config={config} covered_by=anoynsharechat/sharechat/{config}: treated_as_upstream_limit_not_app_failure", flush=True)
             else:
                 failures.append((dataset, config, str(error)))
                 print(f"FAILED dataset={dataset} config={config}: {error}", flush=True)
@@ -202,8 +203,12 @@ def main():
             print(f"ERROR {dataset}/{config}: {error}", file=sys.stderr)
         raise SystemExit(1)
     if unavailable:
-        print(f"PARTIAL: {len(unavailable)} ShareChat v2 configs are listed but their Dataset Viewer rows endpoint returns HTTP 501.")
-        print("These configs must remain unavailable in the UI until an alternate parser/export is validated.")
+        covered = {config for dataset, config, _ in unavailable if dataset == "sharechat-corpus/ShareChat"}
+        unexpected = covered - EXPECTED_SHARECHAT_V2_501
+        if unexpected:
+            raise SystemExit("Unexpected ShareChat v2 HTTP 501 configs: " + ", ".join(sorted(unexpected)))
+        print(f"EXPECTED_UPSTREAM_LIMIT: {len(unavailable)} ShareChat v2 configs return HTTP 501 and are routed to anoynsharechat/sharechat: {sorted(covered)}")
+        print("These four HTTP 501 responses are upstream Dataset Viewer limitations, covered by the live URL-keyed mirror; they are not application failures.")
     if pending:
         print(f"PARTIAL: {len(pending)} conversation filters are temporarily pending because Dataset Viewer indexes are still loading.")
     if not unavailable and not pending:
