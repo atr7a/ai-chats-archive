@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>Discover public AI archives</title>
+<defs><linearGradient id="d-bg" x1="0" y1="0" x2="1200" y2="500"><stop stop-color="#0B1019"/><stop offset="1" stop-color="#171B2A"/></linearGradient><linearGradient id="d-glass" x1="210" y1="70" x2="920" y2="430"><stop stop-color="#FFF" stop-opacity=".12"/><stop offset="1" stop-color="#FFF" stop-opacity=".025"/></linearGradient><linearGradient id="d-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5CE1D2"/><stop offset="1" stop-color="#8A7BFF"/></linearGradient></defs>
+<rect width="1200" height="500" rx="30" fill="url(#d-bg)"/>
+<circle cx="1020" cy="80" r="230" fill="#6556D9" fill-opacity=".11"/><circle cx="120" cy="430" r="250" fill="#13B8A6" fill-opacity=".09"/>
+<g stroke="#AAB8D0" stroke-opacity=".23" stroke-width="1.5"><path d="M235 170 415 250 600 130 790 250 980 150"/><path d="M235 340 415 250 600 370 790 250 980 350"/></g>
+<g fill="url(#d-glass)" stroke="#FFF" stroke-opacity=".16" stroke-width="1.5">
+ <rect x="100" y="100" width="270" height="300" rx="28"/><rect x="465" y="70" width="270" height="360" rx="28"/><rect x="830" y="100" width="270" height="300" rx="28"/>
+</g>
+<g>
+ <rect x="135" y="140" width="200" height="72" rx="18" fill="#10A37F" fill-opacity=".14" stroke="#10A37F" stroke-opacity=".5"/><path d="M169 176c0-15 12-27 27-27s27 12 27 27-12 27-27 27-27-12-27-27Z" stroke="#69E1C5" stroke-width="2.5"/><path d="M186 160h20m-20 32h20m-25-16h30" stroke="#69E1C5" stroke-width="2" stroke-linecap="round"/>
+ <rect x="135" y="235" width="200" height="18" rx="9" fill="#A4B2C8" fill-opacity=".25"/><rect x="135" y="273" width="166" height="18" rx="9" fill="#A4B2C8" fill-opacity=".18"/><rect x="135" y="311" width="182" height="18" rx="9" fill="#A4B2C8" fill-opacity=".18"/>
+</g>
+<g>
+ <circle cx="600" cy="165" r="51" fill="#7B74F7" fill-opacity=".15" stroke="#9C9AFF" stroke-opacity=".8" stroke-width="1.8"/><path d="M600 123 610 155 642 165 610 175 600 207 590 175 558 165 590 155 600 123Z" fill="url(#d-blue)"/>
+ <rect x="515" y="250" width="170" height="18" rx="9" fill="#A4B2C8" fill-opacity=".3"/><rect x="515" y="290" width="140" height="18" rx="9" fill="#A4B2C8" fill-opacity=".2"/><rect x="515" y="330" width="166" height="18" rx="9" fill="#A4B2C8" fill-opacity=".2"/>
+ <rect x="535" y="375" width="130" height="24" rx="12" fill="#7C7AFF" fill-opacity=".2"/>
+</g>
+<g>
+ <rect x="865" y="140" width="200" height="72" rx="18" fill="#6579F5" fill-opacity=".14" stroke="#9CA8FF" stroke-opacity=".5"/><path d="M905 159h42v38h-42z" stroke="#A6B4FF" stroke-width="2"/><path d="m905 170 21 13 21-13M926 183v14" stroke="#A6B4FF" stroke-width="2"/>
+ <rect x="865" y="235" width="200" height="18" rx="9" fill="#A4B2C8" fill-opacity=".25"/><rect x="865" y="273" width="166" height="18" rx="9" fill="#A4B2C8" fill-opacity=".18"/><rect x="865" y="311" width="182" height="18" rx="9" fill="#A4B2C8" fill-opacity=".18"/>
+</g>
+<g fill="#DDE6F5" font-family="Inter,Arial,sans-serif" text-anchor="middle"><text x="235" y="455" font-size="19" font-weight="600">Discover</text><text x="600" y="455" font-size="19" font-weight="600">Explore</text><text x="965" y="455" font-size="19" font-weight="600">Read</text></g>
+</svg>
