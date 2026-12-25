@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Astro build and generated release payloads
+web/node_modules/
+web/dist/
+web/.astro/
+release-data/
