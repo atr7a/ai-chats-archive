@@ -65,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in site/data/archive/manifest.json site/projects site/models site/chat site/about site/sources site/removal site/sitemap.xml site/robots.txt site/archive-search.js site/archive-ui.js site/project-artifacts.js; do
+          for path in site/data/archive/manifest.json; do
             if [ -e "$path" ]; then git add -f "$path"; fi
           done
           if git diff --cached --quiet; then
