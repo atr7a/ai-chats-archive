@@ -37,7 +37,7 @@ assert.ok(css.includes('html[dir="ltr"] .model-drawer')&&css.includes("transform
 assert.ok(css.includes("inset-inline-end:6px; min-width:215px;"));
 assert.ok(css.includes("--page-gutter:14px") && css.includes("--page-gutter:12px"));
 assert.ok(css.includes("@media (max-width:380px)"));
-assert.equal((css.match(/@media \\(max-width:559px\\)/g)||[]).length,3,"mobile styles must stop at 559px");
+assert.equal(css.split("@media (max-width:559px)").length-1,3,"mobile styles must stop at 559px");
 assert.ok(css.includes("@media (min-width: 560px)"));
 assert.ok(html.includes("#0B0D12")&&html.includes("#13151B")&&html.includes("#1E222B")&&html.includes("#0E1117")&&html.includes("#ECEEF2"));
 assert.ok(js.includes('document.documentElement.dir = uiLanguage === "ar" ? "rtl" : "ltr"'));
