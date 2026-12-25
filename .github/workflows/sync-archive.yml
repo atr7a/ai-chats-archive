@@ -9,6 +9,7 @@ on:
       - "scripts/etl/**"
       - "scripts/build_site.mjs"
       - "scripts/validate_archive.py"
+      - "site/index.html"
       - ".github/workflows/sync-archive.yml"
 
 permissions:
