@@ -3,7 +3,7 @@ export interface ArchiveMessage { role: Role | string; content: string; }
 export interface ArchiveConversation {
   id: string; slug: string; model: string; title: string; summary: string; shard?: string;
   source: string; source_url?: string; language?: string; tags: string[];
-  updated_at?: string; message_count: number; quality_score: number;
+  updated_at?: string; message_count: number; quality_score: number; has_artifacts?: boolean;
   messages: ArchiveMessage[]; artifacts?: { filename: string; language: string; content: string }[];
 }
 export interface ArchiveManifest {
