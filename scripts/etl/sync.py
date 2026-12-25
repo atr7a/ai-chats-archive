@@ -420,23 +420,6 @@ def redact_text(value: Any) -> str:
         text = pattern.sub("[REDACTED_SECRET]", text)
     return text
 
-etl.SECRET_PATTERNS.extend(p for p in VALUE_PATTERNS if p.pattern not in {x.pattern for x in etl.SECRET_PATTERNS})
-_original_message_from = etl.message_from
-def message_from_with_redaction(item: Any):
-    message = _original_message_from(item)
-    if message:
-        message["content"] = redact_text(message.get("content", ""))
-    return message
-# Messages are sanitized before record creation, so keep the conversation rather than dropping it.
-
-_original_source_url_for = etl.source_url_for
-def safe_source_url_for(row: dict, dataset: str):
-    url = _original_source_url_for(row, dataset)
-    if not url:
-        return None
-    clean = redact_text(url)
-    return clean if clean.startswith("https://") else None
-
 def _first_level_array_prefix(archive: zipfile.ZipFile, member: str) -> str | None:
     with archive.open(member) as raw:
         for prefix, event, _ in ijson.parse(raw):
