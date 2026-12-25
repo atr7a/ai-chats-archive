@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="الأرشيف المفتوح — محادثات الذكاء الاصطناعي" locale="ar" active="home">
+  <section class="stack" style="max-width:760px">
+    <p class="eyebrow" dir="auto">معرفة عامة · للقراءة فقط</p>
+    <h1 dir="auto">اكتشف المحادثات الحقيقية. تتبّع العمل.</h1>
+    <p class="muted" dir="auto">أرشيف موثّق المصدر لمحادثات الذكاء الاصطناعي العامة، ومسارات التنفيذ، والملفات البرمجية القابلة لإعادة الاستخدام. لا وصول إلى الحسابات ولا سجلات مختلقة.</p>
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <a class="surface card" href="/ai-chats-archive/ar/projects/"><strong dir="auto">المشاريع</strong><p class="muted" dir="auto">تصفّح الأعمال المكتملة</p></a>
+      <a class="surface card" href="/ai-chats-archive/ar/search/"><strong dir="auto">البحث</strong><p class="muted" dir="auto">ابحث عن المواضيع والشفرة</p></a>
+    </div>
+    <div class="status" id="archive-status" dir="auto">تُحمّل البيانات من إصدار GitHub موثّق. لن تظهر محادثات تجريبية أو وهمية.</div>
+  </section>
+</BaseLayout>
