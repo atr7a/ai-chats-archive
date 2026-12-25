@@ -296,7 +296,10 @@
     border-inline-end:1px solid var(--border); border-inline-start:0;
     transform:translateX(-100%);
   }
-  .model-drawer.open { transform:translateX(0); visibility:visible; pointer-events:auto; }
+  html[dir="rtl"] .model-drawer.open,
+  html[dir="ltr"] .model-drawer.open {
+    transform:translateX(0); visibility:visible; pointer-events:auto;
+  }
   .drawer-head { padding:12px 12px 10px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .drawer-home-btn {
     display:flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px;
