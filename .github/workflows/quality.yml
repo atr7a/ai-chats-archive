@@ -59,22 +59,14 @@ jobs:
         run: python -m pip install --disable-pip-version-check fsspec pyarrow requests Unidecode ijson
       - name: Run canonical ETL security and policy regressions
         run: python -m unittest scripts.etl.test_etl -v
-      - name: Validate frontend structure and extract script
-        run: python scripts/check_frontend.py
-      - name: Check browser JavaScript syntax
-        run: node --check /tmp/archive-app.js
-      - name: Test model identity and conversation grouping
-        run: node scripts/test_model_normalization.cjs
-      - name: Test v8 toolbar, official logos and RTL/LTR
-        run: node scripts/test_ui_v7.cjs
-      - name: Test ShareChat v2 routing and upstream 501 handling
-        run: node scripts/test_sharechat_routing.cjs
       - name: Check archive builder and ETL syntax
         run: |
           node --check scripts/build_site.mjs
           python -m py_compile scripts/etl/sync.py scripts/etl/run_sync.py scripts/package_release_data.py scripts/validate_archive.py
       - name: Test Arabic and English search normalization
         run: node scripts/test_arabic_search.cjs
+      - name: Test Astro reader, locale routes and security boundaries
+        run: node web/scripts/test_app_structure.mjs
       - name: Smoke-test live Hugging Face dataset APIs
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
