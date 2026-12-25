@@ -8,7 +8,7 @@ export interface ArchiveConversation {
 }
 export interface ArchiveManifest {
   schema_version: string; generated_at: string; assets: { index: string; shards: Record<string, string> };
-  checksums_file?: string; conversation_count?: number; shard_count?: number;
+  checksums_file?: string; checksums: Record<string, string>; conversation_count?: number; shard_count?: number;
 }
 const base = import.meta.env.BASE_URL;
 export async function loadManifest(): Promise<ArchiveManifest> {
@@ -18,10 +18,20 @@ export async function loadManifest(): Promise<ArchiveManifest> {
   if (!response.ok) throw new Error(`Archive manifest unavailable (HTTP ${response.status}).`);
   return response.json() as Promise<ArchiveManifest>;
 }
-export async function loadIndex(url: string): Promise<ArchiveConversation[]> {
+async function verifyReleaseAsset(url: string, blob: Blob, manifest: ArchiveManifest): Promise<void> {
+  const assetName = decodeURIComponent(new URL(url).pathname.split("/").pop() || "");
+  const expected = manifest.checksums?.[assetName];
+  if (!expected) throw new Error("Release manifest has no checksum for " + assetName);
+  const digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
+  const actual = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2,"0")).join("");
+  if (actual !== expected.toLowerCase()) throw new Error("SHA-256 verification failed for " + assetName);
+}
+export async function loadIndex(url: string, manifest: ArchiveManifest): Promise<ArchiveConversation[]> {
   const response = await fetch(url);
-  if (!response.ok) throw new Error(`Archive index unavailable (HTTP ${response.status}).`);
-  const payload = await response.json();
+  if (!response.ok) throw new Error("Archive index unavailable (HTTP " + response.status + ").");
+  const blob = await response.blob();
+  await verifyReleaseAsset(url, blob, manifest);
+  const payload = JSON.parse(await blob.text());
   return Array.isArray(payload) ? payload : payload.documents ?? [];
 }
 export { base };
@@ -32,6 +42,7 @@ export async function loadConversation(manifest: ArchiveManifest, entry: Archive
   const response = await fetch(asset);
   if (!response.ok) throw new Error(`Conversation shard unavailable (HTTP ${response.status}).`);
   let payload: Blob = await response.blob();
+  await verifyReleaseAsset(asset, payload, manifest);
   if (asset.endsWith(".gz")) {
     if (!("DecompressionStream" in globalThis)) throw new Error("This browser cannot decompress the archive shard.");
     const stream = payload.stream().pipeThrough(new DecompressionStream("gzip"));
