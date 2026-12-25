@@ -63,7 +63,10 @@ SECRET_PATTERNS = [
     re.compile(r"\bGOCSPX-[A-Za-z0-9_-]{20,}\b"),
     re.compile(r"(?i)\b(?:access_token|client_secret|refresh_token)\s*[:=]\s*['\"]?[A-Za-z0-9._~+/-]{20,}"),
     re.compile(r"(?i)\bauthorization\s*:\s*bearer\s+[A-Za-z0-9._~+/-]{24,}"),
-    re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b")
+    re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b"),
+    re.compile(r"\bIG[A-Za-z0-9_-]{28,}\b"),
+    re.compile(r"\bEA[A-Z]{1,3}[A-Za-z0-9_-]{28,}\b"),
+    re.compile(r"(?<![A-Za-z0-9])(?=[A-Za-z0-9_-]{40,}(?![A-Za-z0-9]))(?=[A-Za-z0-9_-]*[a-z])(?=[A-Za-z0-9_-]*[A-Z])(?=[A-Za-z0-9_-]*\d)[A-Za-z0-9_-]{40,}\b")
 ]
 FENCE = chr(96) * 3
 FENCE_RE = re.compile(re.escape(FENCE) + r"([A-Za-z0-9_+.-]*)\s*\n([\s\S]*?)" + re.escape(FENCE))
@@ -212,7 +215,11 @@ def all_text(messages: list[dict]) -> str:
 
 def contains_credentials(messages: list[dict]) -> bool:
     combined = all_text(messages)
-    return any(pattern.search(combined) for pattern in SECRET_PATTERNS)
+    if any(pattern.search(combined) for pattern in SECRET_PATTERNS):
+        return True
+    has_secret_context = bool(re.search(r"(?i)\b(?:access[\s_-]?token|api[\s_-]?key|app[\s_-]?secret|client[\s_-]?secret|refresh[\s_-]?token|bearer|authorization|password)\b", combined))
+    has_opaque_value = bool(re.search(r"(?<![A-Za-z0-9])(?=[A-Za-z0-9_-]{24,}(?![A-Za-z0-9]))(?=[A-Za-z0-9_-]*[A-Z])(?=[A-Za-z0-9_-]*[a-z])(?=[A-Za-z0-9_-]*\d)[A-Za-z0-9_-]{24,}", combined))
+    return has_secret_context and has_opaque_value
 
 
 def extract_artifacts(messages: list[dict]) -> tuple[list[dict],int]:

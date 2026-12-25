@@ -33,7 +33,10 @@ cases = [
     "GOCSPX-" + "x" * 30,
     "access_token=" + "t" * 30,
     "Authorization: Bearer " + "b" * 32,
-    "eyJ" + "a" * 12 + "." + "b" * 12 + "." + "c" * 12
+    "eyJ" + "a" * 12 + "." + "b" * 12 + "." + "c" * 12,
+    "IG" + "Q" + "v" * 40,
+    "EAAG" + "B" * 42,
+    "Instagram access token: " + "aB9_" * 12
 ]
 for sample in cases:
     assert detected(sample), "Credential-like string not detected: " + sample[:12]
