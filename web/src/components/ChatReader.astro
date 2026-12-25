@@ -18,10 +18,17 @@
   import { marked } from "marked";
   import DOMPurify from "dompurify";
   import katex from "katex";
+  import "katex/dist/katex.min.css";
   import { createHighlighter } from "shiki";
   import JSZip from "jszip";
 
   const $ = (id: string) => document.getElementById(id);
+  const isArabic = document.documentElement.lang === "ar";
+  ($("conversation-id") as HTMLInputElement).placeholder = isArabic ? "معرّف المحادثة أو الرابط المختصر" : "Conversation ID or slug";
+  ($("conversation-id") as HTMLInputElement).setAttribute("aria-label", isArabic ? "معرّف المحادثة" : "Conversation ID");
+  $("load-conversation")!.textContent = isArabic ? "فتح" : "Open";
+  $("save-conversation")!.textContent = isArabic ? "حفظ" : "Save";
+  $("export-conversation")!.textContent = isArabic ? "تصدير ZIP" : "Export ZIP";
   let current: ArchiveConversation | null = null;
   let highlighter: Awaited<ReturnType<typeof createHighlighter>> | null = null;
   let index: ArchiveConversation[] = [];
@@ -82,7 +89,7 @@
       if (["analysis","thinking","reasoning","tool","function"].includes(role)) {
         const details = document.createElement("details");
         const summary = document.createElement("summary");
-        summary.textContent = role === "tool" || role === "function" ? "Tool output" : "Thinking";
+        summary.textContent = role === "tool" || role === "function" ? (isArabic ? "مخرجات الأداة" : "Tool output") : (isArabic ? "التفكير" : "Thinking");
         const body = document.createElement("div");
         body.className = "markdown-body";
         body.innerHTML = content;
@@ -91,7 +98,7 @@
       } else {
         const header = document.createElement("div");
         header.className = "eyebrow";
-        header.textContent = role === "user" ? "USER" : "ASSISTANT";
+        header.textContent = role === "user" ? (isArabic ? "المستخدم" : "USER") : (isArabic ? "المساعد" : "ASSISTANT");
         const body = document.createElement("div");
         body.className = "markdown-body";
         body.setAttribute("dir","auto");
@@ -102,7 +109,7 @@
       void highlight(card);
     });
     renderArtifacts(item);
-    status.textContent = "Conversation loaded from the configured release index.";
+    status.textContent = isArabic ? "تم تحميل المحادثة من فهرس الإصدار الموثّق." : "Conversation loaded from the configured release index.";
   }
   function renderArtifacts(item: ArchiveConversation) {
     const host = $("artifact-list")!;
@@ -116,7 +123,7 @@
       actions.className = "reader-tools";
       const download = document.createElement("button");
       download.className = "btn";
-      download.textContent = "Download file";
+      download.textContent = isArabic ? "تنزيل الملف" : "Download file";
       download.onclick = () => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([artifact.content], { type: "text/plain;charset=utf-8" }));
@@ -128,7 +135,7 @@
       if (/^(html|htm|svg)$/i.test(artifact.language)) {
         const preview = document.createElement("button");
         preview.className = "btn";
-        preview.textContent = "Safe preview";
+        preview.textContent = isArabic ? "معاينة آمنة" : "Safe preview";
         preview.onclick = () => {
           const frame = document.createElement("iframe");
           frame.className = "safe-preview";
@@ -166,7 +173,7 @@
     const saved = JSON.parse(localStorage.getItem(key) || "[]") as string[];
     if (!saved.includes(current.id)) saved.push(current.id);
     localStorage.setItem(key, JSON.stringify(saved));
-    status.textContent = "Saved on this device.";
+    status.textContent = isArabic ? "تم الحفظ على هذا الجهاز." : "Saved on this device.";
   });
   $("export-conversation")?.addEventListener("click", async () => {
     if (!current) return;
