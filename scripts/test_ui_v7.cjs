@@ -31,8 +31,8 @@ for (const modelId of ["vercel_v0", "devv", "zai", "doubao"]) {
   assert.ok(js.includes('id === "' + modelId + '"'), "missing custom SVG mark: " + modelId);
 }
 assert.ok(js.includes("#6366F1"), "Devv mark must use its indigo identity");
-assert.ok(js.includes("#0B0D12") && js.includes("#13151B"), "dark home and reader surfaces must be defined");
-assert.ok(js.includes("#1E222B") && js.includes("#0E1117") && js.includes("#ECEEF2"), "dark conversation and code contrast must be defined");
+assert.ok(html.includes("#0B0D12") && html.includes("#13151B"), "dark home and reader surfaces must be defined");
+assert.ok(html.includes("#1E222B") && html.includes("#0E1117") && html.includes("#ECEEF2"), "dark conversation and code contrast must be defined");
 assert.ok(js.includes("direction:auto"), "conversation text direction must remain automatic");
 assert.ok(js.includes('const API = "/api/hf"'), "live archive API must remain the only frontend data endpoint");
 
