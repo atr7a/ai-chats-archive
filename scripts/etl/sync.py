@@ -465,7 +465,7 @@ def _share_to_row(parent: dict, share: dict) -> dict | None:
                     answer = answer.replace(str(replacement), fence)
                     code_items += 1
                 elif block.get("Content") or block.get("content"):
-                    answer += "\\n\\n" + fence
+                    answer += "\n\n" + fence
                     code_items += 1
             messages.append({"role": "assistant", "content": answer})
     if len(messages) < 2 or code_items < 1:
