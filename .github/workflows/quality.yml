@@ -19,12 +19,26 @@ jobs:
           node-version: "24"
       - name: Install Chromium for mobile viewport regression
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright lighthouse
           npx playwright install --with-deps chromium
       - name: Check production mobile overflow in RTL and LTR
         env:
           MOBILE_TEST_URL: https://ai-chats-archive.vercel.app/
         run: node scripts/check_mobile_overflow.cjs
+      - name: Lighthouse mobile audit for root and projects
+        continue-on-error: true
+        run: |
+          CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -n 1)"
+          if [ -z "$CHROME_PATH" ]; then
+            echo "LIGHTHOUSE_SKIPPED reason=Chromium binary not found"
+            exit 0
+          fi
+          export CHROME_PATH
+          for route in / /projects/; do
+            slug="$(echo "$route" | tr -cd '[:alnum:]' | sed 's/^$/home/')"
+            npx lighthouse "https://ai-chats-archive.vercel.app$route" --form-factor=mobile --screenEmulation.mobile --only-categories=performance,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="/tmp/lighthouse-$slug.json"
+            node -e 'const r=require(process.argv[1]); const a=r.audits; console.log(JSON.stringify({route:process.argv[2],performance:Math.round(r.categories.performance.score*100),seo:Math.round(r.categories.seo.score*100),lcp_ms:a["largest-contentful-paint"].numericValue,cls:a["cumulative-layout-shift"].numericValue,tbt_ms:a["total-blocking-time"].numericValue},null,2))' "/tmp/lighthouse-$slug.json" "$route"
+          done
       - name: Validate frontend structure and extract script
         run: python scripts/check_frontend.py
       - name: Check browser JavaScript syntax
