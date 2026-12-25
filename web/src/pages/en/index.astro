@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Open Archive — Public AI conversations" locale="en" active="home">
+  <section class="stack" style="max-width:760px">
+    <p class="eyebrow" dir="auto">PUBLIC KNOWLEDGE · READ ONLY</p>
+    <h1 dir="auto">Explore real conversations. Follow the work.</h1>
+    <p class="muted" dir="auto">A source-aware archive of public AI conversations, implementation traces and reusable code artifacts. No account access, no fabricated records.</p>
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <a class="surface card" href="/ai-chats-archive/en/projects/"><strong dir="auto">Projects</strong><p class="muted" dir="auto">Browse completed work</p></a>
+      <a class="surface card" href="/ai-chats-archive/en/search/"><strong dir="auto">Search</strong><p class="muted" dir="auto">Find topics and code</p></a>
+    </div>
+    <div class="status" id="archive-status" dir="auto">Archive data is loaded from a verified GitHub Release. No sample conversations are displayed.</div>
+  </section>
+</BaseLayout>
