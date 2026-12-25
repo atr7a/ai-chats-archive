@@ -1,0 +1,175 @@
+---
+---
+<section class="stack" id="archive-reader" aria-live="polite">
+  <div class="reader-tools">
+    <input id="conversation-id" class="field" style="flex:1;min-width:180px" placeholder="Conversation ID or slug" aria-label="Conversation ID" />
+    <button class="btn btn-primary" id="load-conversation" type="button">Open</button>
+    <button class="btn" id="save-conversation" type="button">Save</button>
+    <button class="btn" id="export-conversation" type="button">Export ZIP</button>
+  </div>
+  <div id="reader-status" class="status" dir="auto">Enter a conversation ID after the GitHub Release manifest is configured. No demo transcript is shown.</div>
+  <div id="reader-title"></div>
+  <nav id="question-index" class="question-index" aria-label="Question index"></nav>
+  <div id="reader-messages" class="stack"></div>
+  <div id="artifact-list" class="stack"></div>
+</section>
+<script>
+  import { loadManifest, loadIndex, type ArchiveConversation } from "../lib/archive";
+  import { marked } from "marked";
+  import DOMPurify from "dompurify";
+  import katex from "katex";
+  import { createHighlighter } from "shiki";
+  import JSZip from "jszip";
+
+  const $ = (id: string) => document.getElementById(id);
+  let current: ArchiveConversation | null = null;
+  let highlighter: Awaited<ReturnType<typeof createHighlighter>> | null = null;
+  let index: ArchiveConversation[] = [];
+  const status = $("reader-status")!;
+  const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
+
+  async function initIndex() {
+    const manifest = await loadManifest();
+    if (!manifest.assets?.index) throw new Error("Release manifest has no index asset.");
+    index = await loadIndex(manifest.assets.index);
+  }
+  function renderMarkdown(source: string) {
+    let html = marked.parse(source, { gfm: true, breaks: false }) as string;
+    html = html.replace(/\$\$([\s\S]+?)\$\$/g, (_m, tex: string) => {
+      try { return katex.renderToString(tex, { displayMode: true, throwOnError: false }); } catch { return escapeHtml(tex); }
+    });
+    html = html.replace(/\$([^\n$]+)\$/g, (_m, tex: string) => {
+      try { return katex.renderToString(tex, { throwOnError: false }); } catch { return escapeHtml(tex); }
+    });
+    return DOMPurify.sanitize(html, { USE_PROFILES: { html: true } });
+  }
+  async function highlight(root: HTMLElement) {
+    const blocks = [...root.querySelectorAll("pre code")];
+    if (!blocks.length) return;
+    highlighter ??= await createHighlighter({ themes: ["github-dark","github-light"], langs: ["javascript","typescript","python","json","bash","html","css","sql","markdown","yaml","text"] });
+    for (const node of blocks) {
+      const code = node.textContent || "";
+      const lang = [...node.classList].find(x => x.startsWith("language-"))?.slice(9) || "text";
+      const language = highlighter.getLoadedLanguages().includes(lang) ? lang : "text";
+      const html = highlighter.codeToHtml(code, { lang: language, themes: { light: "github-light", dark: "github-dark" }, defaultColor: false });
+      const wrapper = document.createElement("div");
+      wrapper.innerHTML = DOMPurify.sanitize(html);
+      node.parentElement?.replaceWith(wrapper);
+    }
+  }
+  function renderConversation(item: ArchiveConversation) {
+    current = item;
+    $("reader-title")!.innerHTML = `<h1 dir="auto">${escapeHtml(item.title)}</h1><p class="muted" dir="auto">${escapeHtml(item.model)} · ${item.message_count} messages · ${item.quality_score}/100</p>`;
+    const messages = $("reader-messages")!;
+    messages.replaceChildren();
+    const questions = item.messages.filter(m => m.role === "user");
+    const qnav = $("question-index")!;
+    qnav.replaceChildren();
+    questions.forEach((m, i) => {
+      const a = document.createElement("a");
+      a.href = `#message-${item.id}-${item.messages.indexOf(m)}`;
+      a.textContent = `Q${i + 1}`;
+      qnav.append(a);
+    });
+    item.messages.forEach((m, i) => {
+      const role = String(m.role || "assistant").toLowerCase();
+      const card = document.createElement("article");
+      card.className = "message";
+      card.id = `message-${item.id}-${i}`;
+      const content = renderMarkdown(m.content || "");
+      if (["analysis","thinking","reasoning","tool","function"].includes(role)) {
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = role === "tool" || role === "function" ? "Tool output" : "Thinking";
+        const body = document.createElement("div");
+        body.className = "markdown-body";
+        body.innerHTML = content;
+        details.append(summary, body);
+        card.append(details);
+      } else {
+        const header = document.createElement("div");
+        header.className = "eyebrow";
+        header.textContent = role === "user" ? "USER" : "ASSISTANT";
+        const body = document.createElement("div");
+        body.className = "markdown-body";
+        body.setAttribute("dir","auto");
+        body.innerHTML = content;
+        card.append(header, body);
+      }
+      messages.append(card);
+      void highlight(card);
+    });
+    renderArtifacts(item);
+    status.textContent = "Conversation loaded from the configured release index.";
+  }
+  function renderArtifacts(item: ArchiveConversation) {
+    const host = $("artifact-list")!;
+    host.replaceChildren();
+    for (const [i, artifact] of (item.artifacts || []).entries()) {
+      const card = document.createElement("section");
+      card.className = "surface card stack";
+      const title = document.createElement("strong");
+      title.textContent = artifact.filename;
+      const actions = document.createElement("div");
+      actions.className = "reader-tools";
+      const download = document.createElement("button");
+      download.className = "btn";
+      download.textContent = "Download file";
+      download.onclick = () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([artifact.content], { type: "text/plain;charset=utf-8" }));
+        a.download = artifact.filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+      actions.append(download);
+      if (/^(html|htm|svg)$/i.test(artifact.language)) {
+        const preview = document.createElement("button");
+        preview.className = "btn";
+        preview.textContent = "Safe preview";
+        preview.onclick = () => {
+          const frame = document.createElement("iframe");
+          frame.className = "safe-preview";
+          frame.setAttribute("sandbox","allow-scripts");
+          frame.setAttribute("referrerpolicy","no-referrer");
+          const csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; connect-src \'none\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'">';
+          frame.srcdoc = csp + artifact.content;
+          card.querySelector("iframe")?.remove();
+          card.append(frame);
+        };
+        actions.append(preview);
+      }
+      card.append(title, actions);
+      host.append(card);
+    }
+  }
+  async function openConversation() {
+    try {
+      status.textContent = "Loading verified release index…";
+      if (!index.length) await initIndex();
+      const query = ($("conversation-id") as HTMLInputElement).value.trim();
+      const found = index.find(x => x.id === query || x.slug === query);
+      if (!found) throw new Error("Conversation not found in the release index.");
+      renderConversation(found);
+    } catch (error) { status.textContent = error instanceof Error ? error.message : "Unable to load archive."; }
+  }
+  $("load-conversation")?.addEventListener("click", () => void openConversation());
+  $("conversation-id")?.addEventListener("keydown", e => { if ((e as KeyboardEvent).key === "Enter") void openConversation(); });
+  $("save-conversation")?.addEventListener("click", () => {
+    if (!current) return;
+    const key = "oa-saved-conversations";
+    const saved = JSON.parse(localStorage.getItem(key) || "[]") as string[];
+    if (!saved.includes(current.id)) saved.push(current.id);
+    localStorage.setItem(key, JSON.stringify(saved));
+    status.textContent = "Saved on this device.";
+  });
+  $("export-conversation")?.addEventListener("click", async () => {
+    if (!current) return;
+    const zip = new JSZip();
+    zip.file("conversation.json", JSON.stringify(current, null, 2));
+    for (const artifact of current.artifacts || []) zip.file(`artifacts/${artifact.filename}`, artifact.content);
+    const blob = await zip.generateAsync({ type: "blob" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = `${current.slug || current.id}.zip`; a.click(); URL.revokeObjectURL(url);
+  });
+</script>
