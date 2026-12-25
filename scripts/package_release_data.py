@@ -13,8 +13,6 @@ ARCHIVE = ROOT / "site" / "data" / "archive"
 OUT = ROOT / "release-data"
 REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "atr7a/ai-chats-archive")
 TAG = os.environ.get("ARCHIVE_RELEASE_TAG")
-if not TAG:
-    raise SystemExit("ARCHIVE_RELEASE_TAG is required.")
 
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -24,6 +22,8 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 def main() -> None:
+    if not TAG:
+        raise SystemExit("ARCHIVE_RELEASE_TAG is required.")
     chunks = sorted((ARCHIVE / "chunks").rglob("*.json"))
     index_path = ARCHIVE / "search-index.json"
     source_manifest_path = ARCHIVE / "manifest.json"
