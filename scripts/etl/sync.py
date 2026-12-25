@@ -37,6 +37,7 @@ CONFIG_TO_MODEL = {
     "copilot":"copilot", "manus":"manus", "devv":"devv", "doubao":"doubao",
     "vercel_v0":"vercel_v0", "zai":"zai"
 }
+EXCLUDED_SOURCES = {"sharechat-corpus/ShareChat", "anoynsharechat/sharechat", "TheChatArchive/TCA-004"}
 SOURCES = [
     {"dataset":"allenai/WildChat-4.8M","configs":["default"],"gated":False,"kind":"record","license":"ODC-BY-1.0"},
     {"dataset":"NAIST-SE/DevGPT v10","configs":["default"],"gated":False,"kind":"record","license":"CC-BY-4.0"},
@@ -340,6 +341,8 @@ def updated_at(row: dict) -> str|None:
 
 
 def to_record(row: dict,dataset: str,config: str,source_meta: dict) -> tuple[dict|None,str]:
+    if dataset in EXCLUDED_SOURCES:
+        return None,"source_excluded_pending_license"
     model = CONFIG_TO_MODEL.get(config) if config!="default" else resolve_model(row,config,dataset)
     if not model: return None,"unmapped_model"
     license_value,license_url,attribution = source_license(row,dataset,source_meta["license"])
