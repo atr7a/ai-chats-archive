@@ -30,14 +30,14 @@ MODELS = {
     "doubao": ["doubao", "豆包"], "zai": ["z.ai", "zai", "glm", "zhipu"]
 }
 CONFIG_TO_MODEL = {
-    "chatgpt":"chatgpt", "claude":"claude", "gemini":"gemini", "perplexity":"perplexity",
+    "chatgpt":"chatgpt", "claude":"claude", "gemini":"gemini", "grok":"grok", "perplexity":"perplexity",
     "grok_in_x":"grok", "deepseek":"deepseek", "kimi":"kimi", "qwen":"qwen",
     "copilot":"copilot", "manus":"manus", "devv":"devv", "doubao":"doubao",
     "vercel_v0":"vercel_v0", "zai":"zai"
 }
 SOURCES = [
     {"dataset":"sharechat-corpus/ShareChat","configs":["grok_in_x","deepseek","kimi","qwen","copilot","manus","devv","doubao","vercel_v0","zai"],"gated":True,"kind":"flat","license":"CC-BY-NC-4.0"},
-    {"dataset":"anoynsharechat/sharechat","configs":["chatgpt","claude","gemini","perplexity"],"gated":False,"kind":"url-group","license":"CC-BY-NC-4.0"},
+    {"dataset":"anoynsharechat/sharechat","configs":["chatgpt","claude","gemini","grok","perplexity"],"gated":False,"kind":"url-group","license":"CC-BY-NC-4.0"},
     {"dataset":"allenai/WildChat-4.8M","configs":["default"],"gated":False,"kind":"record","license":"ODC-BY-1.0"},
     {"dataset":"TheChatArchive/TCA-004","configs":["default"],"gated":False,"kind":"record","license":"unknown"}
 ]

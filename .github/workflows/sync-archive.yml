@@ -26,12 +26,12 @@ jobs:
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       ALLOW_NONCOMMERCIAL_REPUBLISH: ${{ vars.ALLOW_NONCOMMERCIAL_REPUBLISH || 'true' }}
-      MAX_SCAN_ROWS_PER_CONFIG: ${{ vars.MAX_SCAN_ROWS_PER_CONFIG || '25000' }}
-      MAX_OUTPUT_PER_MODEL: ${{ vars.MAX_OUTPUT_PER_MODEL || '2500' }}
-      MAX_ARCHIVE_RECORDS: ${{ vars.MAX_ARCHIVE_RECORDS || '12000' }}
+      MAX_SCAN_ROWS_PER_CONFIG: ${{ vars.MAX_SCAN_ROWS_PER_CONFIG || '5000' }}
+      MAX_OUTPUT_PER_MODEL: ${{ vars.MAX_OUTPUT_PER_MODEL || '1500' }}
+      MAX_ARCHIVE_RECORDS: ${{ vars.MAX_ARCHIVE_RECORDS || '8000' }}
       MAX_PROJECT_PAGES: ${{ vars.MAX_PROJECT_PAGES || '1000' }}
       MIN_QUALITY_SCORE: ${{ vars.MIN_QUALITY_SCORE || '45' }}
-      MAX_DEVGPT_ROWS: ${{ vars.MAX_DEVGPT_ROWS || '5000' }}
+      MAX_DEVGPT_ROWS: ${{ vars.MAX_DEVGPT_ROWS || '2500' }}
     steps:
       - uses: actions/checkout@v4
         with:
