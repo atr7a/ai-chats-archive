@@ -1,16 +1,12 @@
 name: Sync curated archive
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 5 */3 * *"
-  push:
-    branches: [main]
-    paths:
-      - "scripts/etl/**"
-      - "scripts/build_site.mjs"
-      - "scripts/validate_archive.py"
-      - "site/index.html"
-      - ".github/workflows/sync-archive.yml"
+    inputs:
+      confirm_manual_sync:
+        description: "Confirm a reviewed manual sync"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +21,7 @@ jobs:
     timeout-minutes: 360
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      ALLOW_NONCOMMERCIAL_REPUBLISH: ${{ vars.ALLOW_NONCOMMERCIAL_REPUBLISH || 'true' }}
+      ALLOW_NONCOMMERCIAL_REPUBLISH: 'false'
       MAX_SCAN_ROWS_PER_CONFIG: ${{ vars.MAX_SCAN_ROWS_PER_CONFIG || '5000' }}
       MAX_OUTPUT_PER_MODEL: ${{ vars.MAX_OUTPUT_PER_MODEL || '1500' }}
       MAX_ARCHIVE_RECORDS: ${{ vars.MAX_ARCHIVE_RECORDS || '8000' }}
@@ -33,6 +29,11 @@ jobs:
       MIN_QUALITY_SCORE: ${{ vars.MIN_QUALITY_SCORE || '45' }}
       MAX_DEVGPT_ROWS: ${{ vars.MAX_DEVGPT_ROWS || '2500' }}
     steps:
+      - name: Require explicit manual confirmation
+        if: ${{ inputs.confirm_manual_sync != true }}
+        run: |
+          echo "Manual sync is paused until the source and license audit is complete."
+          exit 1
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
