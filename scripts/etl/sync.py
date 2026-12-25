@@ -49,7 +49,7 @@ REDACTION_RE = re.compile(r"<\s*(?:REDACTED|PII|PERSON|EMAIL|PHONE|IP_ADDRESS)\s
 # Never mask a secret and republish the remaining transcript.
 SECRET_PATTERNS = [
     re.compile(r"(?<![A-Za-z0-9])sk-(?:(?:proj|svcacct)-)?[A-Za-z0-9_-]{24,}"),
-    re.compile(r"(?i)(?<![A-Za-z0-9])(?:mfa\\.)?[A-Za-z0-9_-]{20,}\\.[A-Za-z0-9_-]{6,}\\.[A-Za-z0-9_-]{20,}(?![A-Za-z0-9])"),
+    re.compile(r"(?i)(?<![A-Za-z0-9])(?:mfa\.)?[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{20,}(?![A-Za-z0-9])"),
     re.compile(r"(?<![A-Za-z0-9])gh[pousr]_[A-Za-z0-9_]{30,}"),
     re.compile(r"(?<![A-Za-z0-9])github_pat_[A-Za-z0-9_]{35,}"),
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
