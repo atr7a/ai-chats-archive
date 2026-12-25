@@ -1,81 +1,89 @@
 # Open Archive
 
-**A read-only archive for discovering public AI conversations, completed builds and practical solutions.**
+**An open, read-only archive of public AI conversations and implementation work.**
 
-[Open the live archive](https://ai-chats-archive.vercel.app/) · [Completed projects](https://ai-chats-archive.vercel.app/projects/) · [Sources & licenses](https://ai-chats-archive.vercel.app/sources/)
-
-Open Archive preserves source provenance and highlights conversations with a verifiable implementation sequence and real code artifacts. It does not generate example conversations, access private accounts, or replace unavailable source rows with fabricated records.
+Open Archive is being rebuilt as a static, source-aware library. It does not connect to private accounts, recover deleted conversations, or fabricate example records. The interface is bilingual (Arabic/English), mobile-first, and designed to run from GitHub Pages.
 
 ## Architecture
 
-The project deliberately keeps the current Vercel static site and `api/hf.js` proxy. A Python + PyArrow ETL reads actual Hugging Face Parquet exports; a dependency-free Node build step creates static SEO pages and a compact search index. The architecture decision is documented in [docs/architecture.md](docs/architecture.md).
+- **Application:** Astro + TypeScript in `web/`.
+- **Hosting target:** GitHub Pages only. No Vercel, Cloudflare Pages, Supabase, or external application database.
+- **Data delivery:** versioned GitHub Releases. Compressed JSON conversation shards, a search index, a manifest, and SHA-256 checksums are published as release assets.
+- **Repository:** source code, tests, schema, small provenance manifest, and documentation. Generated conversation shards are not committed to `main`.
+- **ETL:** one canonical implementation in `scripts/etl/sync.py`. `run_sync.py` is only a compatibility entry point and contains no runtime monkey-patching.
 
-- `site/index.html` — existing glassmorphic reader and model landing UI.
-- `api/hf.js` — live Hugging Face Dataset Viewer proxy; retains strict model/config checks and URL-keyed ShareChat Open queries.
-- `scripts/etl/sync.py` — real Parquet extraction, normalization, license gating, SHA-256 deduplication, scoring and JSON chunks.
-- `scripts/build_site.mjs` — `/projects`, `/models/<slug>`, `/chat/<slug>`, docs pages, search index, sitemap and robots generation.
-- `scripts/validate_archive.py` — schema, unique hash, counts, links, SEO and sitemap validation.
-- `site/data/archive/manifest.json` — generated counts and source statuses from the latest ETL run; never inferred from dataset-card totals.
+## Source policy
 
-## Sources and license handling
-
-| Source | Role | Access / license |
+| Source | Current status | License / handling |
 |---|---|---|
-| ShareChat v2 | 10 working model configs | Gated; CC BY-NC 4.0 |
-| anoynsharechat/sharechat | ChatGPT, Claude, Gemini, Perplexity | URL-keyed public mirror; CC BY-NC 4.0 |
-| allenai/WildChat-4.8M | Additional ChatGPT source | ODC-BY-1.0 |
-| TheChatArchive/TCA-004 | Multi-source human conversations | Collection-level non-commercial restriction; per-record source/license retained |
+| `allenai/WildChat-4.8M` | Allowlisted | ODC-BY-1.0; curated subset only |
+| `NAIST-SE/DevGPT v10` | Allowlisted | CC-BY-4.0; metadata is checked before streaming |
+| `sharechat-corpus/ShareChat` | Paused | CC-BY-NC-4.0; excluded pending separate license review |
+| `anoynsharechat/sharechat` | Paused | CC-BY-NC-4.0; excluded pending separate license review |
+| `TheChatArchive/TCA-004` | Paused | Mixed/non-commercial collection; excluded pending review |
 
-The four ShareChat v2 Viewer configs returning 501 are routed through the matching public ShareChat mirror. The 10 remaining v2 configs are `grok_in_x, deepseek, kimi, qwen, copilot, manus, devv, doubao, vercel_v0, zai`. Unknown/incompatible licenses are excluded. Non-commercial datasets are excluded unless `ALLOW_NONCOMMERCIAL_REPUBLISH=true` is explicitly configured for a non-commercial deployment.
+The paused sources are hard-excluded by the canonical ETL and regression-tested. Their former generated output is retained in the `backup-v1` branch, not in the new `main` site tree. See [DATA-LICENSES.md](DATA-LICENSES.md).
 
-See [docs/sources.md](docs/sources.md) for details.
+## Data and releases
 
-## Run locally
+The previous generated snapshot was removed from the `main` Git tree: 60 JSON chunks and one generated search index (53,780,376 bytes). The small `site/data/archive/manifest.json` and `data/archive/conversation.schema.json` remain.
 
-Requires Python 3.11+, Node 24+, and a Hugging Face token for gated ShareChat v2 configs.
+The previous data is still present in Git history and the backup branch; no history rewrite has been performed. Historical Gitleaks detections are documented in [SECURITY-AUDIT.md](SECURITY-AUDIT.md). The report records five `generic-api-key` detections without publishing any matched values.
 
-```bash
-python -m pip install pyarrow fsspec requests Unidecode
-HF_TOKEN=your_token ALLOW_NONCOMMERCIAL_REPUBLISH=false python scripts/etl/sync.py
-node scripts/build_site.mjs
-python scripts/validate_archive.py
-```
+To generate a new allowlisted snapshot and publish it as a GitHub Release, use **Actions → Publish curated archive data release → Run workflow** and explicitly confirm the release. The workflow refuses partial ETL output or any source outside the allowlist. It produces compressed shards, a search index, a manifest, and SHA-256 checksums.
 
-To publish NC-licensed datasets, first confirm that the archive is operated for non-commercial use, then set `ALLOW_NONCOMMERCIAL_REPUBLISH=true`. Do not set it merely to increase the corpus size.
+## Astro application
 
-## GitHub Actions sync
+The current Astro application includes:
 
-Open **Actions → Sync curated archive → Run workflow**. The workflow also runs weekly (Monday, 05:17 UTC). Configure `HF_TOKEN` as a repository secret. Optional repository variables:
+- Arabic and English routes under `/ar/` and `/en/`.
+- Neutral light/dark design tokens and a mobile-first bottom navigation.
+- Release-backed search and local-only saved conversations.
+- A read-only conversation reader with Markdown, KaTeX math, Shiki code highlighting, collapsible thinking/tool sections, question index, safe HTML/SVG preview, individual artifact downloads, and ZIP export.
+- Logical CSS layout properties, automatic text direction for prose, and isolated LTR code rendering.
 
-- `ALLOW_NONCOMMERCIAL_REPUBLISH` (default `false`)
-- `MAX_SCAN_ROWS_PER_CONFIG` (default 50,000)
-- `MAX_OUTPUT_PER_MODEL` (default 1,500)
-- `MAX_ARCHIVE_RECORDS` (default 20,000)
-- `MAX_PROJECT_PAGES` (default 1,000)
-- `MIN_QUALITY_SCORE` (default 45)
+The interface intentionally displays no sample transcript. Until a data Release exists, archive-backed search and reading report that the release index is unavailable.
 
-The manifest reports actual rows scanned, records accepted, rejected reasons, deduplicated counts, source/model counts and the sync status. Target limits are caps, not promised totals.
+## GitHub Pages setup
 
-## Quality and indexing
+The Pages workflow builds `web/` and uploads a Pages artifact. The repository's GitHub Pages setting must be enabled by an owner:
 
-A deterministic 0–100 score evaluates code/artifact richness, useful conversation length, request-to-result sequence, title/summary clarity and redaction ratio. Projects need a score of at least 70, a verified completion flow and a real code artifact. Only the best eligible project pages (up to 1,000) are included in the sitemap. Empty or thin model/project pages are marked `noindex,follow`.
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. Set repository variable `PAGES_ENABLED` to `true` after enabling Pages.
+4. Optionally set `PUBLIC_ARCHIVE_MANIFEST_URL`; otherwise the app reads `https://github.com/atr7a/ai-chats-archive/releases/latest/download/manifest.json`.
 
-The browser search uses an inverted token index and IndexedDB caching. Search timing is measured in the client; no unbenchmarked latency target is claimed.
+The connected GitHub integration cannot change repository Pages administration settings. The deployment job remains gated until `PAGES_ENABLED=true`.
 
-## Safety and removal
+## Local development
 
-Previews use a sandboxed iframe with no `allow-same-origin` or `allow-scripts`. Conversation text is rendered as escaped text. Removal requests can be submitted through the [GitHub removal template](https://github.com/atr7a/ai-chats-archive/issues/new?template=removal-request.yml); GitHub issues are public, so never include sensitive data.
-
-## Development checks
+Requires Node.js 22+.
 
 ```bash
-python scripts/check_frontend.py
-node --check /tmp/archive-app.js
-node --check api/hf.js
-node --check scripts/build_site.mjs
-python -m py_compile scripts/etl/sync.py scripts/validate_archive.py
-node scripts/test_model_normalization.cjs
-node scripts/test_ui_v7.cjs
-node scripts/test_sharechat_routing.cjs
-python scripts/validate_archive.py
+cd web
+npm install
+npm run check
+npm run build
+npm run preview
 ```
+
+For the ETL and release packager, use Python 3.11+:
+
+```bash
+python -m pip install pyarrow "fsspec[http]" requests Unidecode aiohttp ijson
+python -m unittest scripts.etl.test_etl -v
+python scripts/etl/test_security.py
+python scripts/etl/test_streaming_redaction.py
+```
+
+## Workflows
+
+- `quality.yml`: Astro type/build checks, local mobile RTL/LTR viewport checks, ETL security/policy regressions, frontend checks, Arabic/English search tests, and source API smoke tests.
+- `secret-audit.yml`: Gitleaks across reachable Git history with redacted report output.
+- `sync-archive.yml`: manual only, requires explicit confirmation; generated chunks are not committed to Git.
+- `release-archive.yml`: manual only, requires explicit confirmation; creates a versioned GitHub Release containing the allowlisted data assets.
+- `pages.yml`: builds the Astro static site and deploys only after Pages is enabled and `PAGES_ENABLED=true`.
+
+## License
+
+The application source code is MIT-licensed. Dataset rights remain governed by each upstream source's license and terms; the MIT license does not relicense archive data. See [DATA-LICENSES.md](DATA-LICENSES.md).
