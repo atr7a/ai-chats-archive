@@ -60,8 +60,8 @@ for(const name of ['about','sources','removal']){const dir=path.join(SITE,name);
 fs.mkdirSync(ARCH,{recursive:true});const idx=searchIndex(selected);fs.writeFileSync(path.join(ARCH,'search-index.json'),JSON.stringify(idx));fs.writeFileSync(path.join(SITE,'archive-ui.js'),uiScript());fs.writeFileSync(path.join(SITE,'archive-search.js'),searchScript());fs.writeFileSync(path.join(SITE,'project-artifacts.js'),artifactScript());
 const urls=['/','/about/','/sources/','/removal/'];if(selected.length)urls.push('/projects/');for(const id of Object.keys(MODELS))if(selected.filter(r=>r.model===id).length>=10)urls.push('/models/'+id+'/');urls.push(...chatUrls);
 const entries=urls.map(u=>'<url><loc>'+BASE+u+'</loc><changefreq>'+(u.startsWith('/chat/')?'yearly':'weekly')+'</changefreq><priority>'+(u==='/'?'1.0':u==='/projects/'?'0.9':u.startsWith('/chat/')?'0.7':'0.5')+'</priority></url>').join('');
-fs.writeFileSync(path.join(SITE,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries+'</urlset>\\n');
-fs.writeFileSync(path.join(SITE,'robots.txt'),'User-agent: *\\nAllow: /\\nDisallow: /api/\\nSitemap: '+BASE+'/sitemap.xml\\n');
+fs.writeFileSync(path.join(SITE,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries+'</urlset>\n');
+fs.writeFileSync(path.join(SITE,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: '+BASE+'/sitemap.xml\n');
 console.log('BUILD_SITE '+JSON.stringify({generated_chat_pages:chatUrls.length,completed_projects:selected.length,search_documents:idx.document_count,sync:manifest?.sync_status||'not-run',counts:manifest?.counts||null}));
 }
 main();
