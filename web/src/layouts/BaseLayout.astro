@@ -5,10 +5,15 @@ const rtl = locale === "ar";
 const base = import.meta.env.BASE_URL;
 const labels = locale === "ar" ? ["الرئيسية","المشاريع","البحث","مجموعتي"] : ["Home","Projects","Search","My collection"];
 const paths = locale === "ar" ? [`${base}ar/`,`${base}ar/projects/`,`${base}ar/search/`,`${base}ar/collection/`] : [`${base}en/`,`${base}en/projects/`,`${base}en/search/`,`${base}en/collection/`];
+// One canonical host, so the GitHub Pages mirror does not compete with Vercel.
+const origin = "https://ai-chats-archive.vercel.app";
+const path = "/" + Astro.url.pathname.replace(base, "").replace(/^\//, "");
+const localized = /^\/(ar|en)\//.test(path);
+const alternate = (lang: string) => origin + path.replace(/^\/(ar|en)\//, `/${lang}/`);
 const icons = ["⌂","▦","⌕","♡"];
 ---
 <html lang={locale} dir={rtl ? "rtl" : "ltr"} data-theme="light">
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" /><meta name="description" content={description} /><meta name="color-scheme" content="light dark" /><title>{title}</title></head>
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" /><meta name="description" content={description} /><meta name="color-scheme" content="light dark" /><title>{title}</title><link rel="canonical" href={origin + path} />{localized && <><link rel="alternate" hreflang="ar" href={alternate("ar")} /><link rel="alternate" hreflang="en" href={alternate("en")} /></>}</head>
   <body>
     <header class="topbar"><div class="shell topbar-inner"><a class="brand" href={paths[0]}>Open Archive</a><div style="display:flex;gap:8px;align-items:center"><a class="btn" href={rtl ? `${base}en/` : `${base}ar/`}>{rtl ? "EN" : "عربي"}</a><button class="btn" id="theme-toggle" type="button" aria-label="Toggle theme">◐</button></div></div></header>
     <main class="shell page"><slot /></main>

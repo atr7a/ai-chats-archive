@@ -227,3 +227,4 @@ web/node_modules/
 web/dist/
 web/.astro/
 release-data/
+web/public/archive/

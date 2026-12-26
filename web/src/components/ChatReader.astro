@@ -9,6 +9,7 @@
   </div>
   <div id="reader-status" class="status" dir="auto">Enter a conversation ID after the GitHub Release manifest is configured. No demo transcript is shown.</div>
   <div id="reader-title"></div>
+  <button class="btn" id="journey-toggle" type="button" aria-pressed="false" hidden></button>
   <nav id="question-index" class="question-index" aria-label="Question index"></nav>
   <div id="reader-messages" class="stack"></div>
   <div id="artifact-list" class="stack"></div>
@@ -44,12 +45,10 @@
   function renderMarkdown(source: string) {
     let html = marked.parse(source, { gfm: true, breaks: false }) as string;
     html = html.replace(/<pre><code/g, '<pre><bdi dir="ltr"><code').split("</code></pre>").join("</code></bdi></pre>");
-    html = html.replace(/\$\$([\s\S]+?)\$\$/g, (_m, tex: string) => {
-      try { return katex.renderToString(tex, { displayMode: true, throwOnError: false }); } catch { return escapeHtml(tex); }
-    });
-    html = html.replace(/\$([^\n$]+)\$/g, (_m, tex: string) => {
-      try { return katex.renderToString(tex, { throwOnError: false }); } catch { return escapeHtml(tex); }
-    });
+    // Math only outside code: "$" is ordinary syntax in shell, JS and prices.
+    html = html.split(/(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>)/).map((part, i) => i % 2 ? part :
+      part.replace(/\$\$([\s\S]+?)\$\$/g, (_m, tex: string) => katex.renderToString(tex, { displayMode: true, throwOnError: false }))
+    ).join("");
     return DOMPurify.sanitize(html, { USE_PROFILES: { html: true } });
   }
   async function highlight(root: HTMLElement) {
@@ -63,12 +62,25 @@
       const html = highlighter.codeToHtml(code, { lang: language, themes: { light: "github-light", dark: "github-dark" }, defaultColor: false });
       const wrapper = document.createElement("div");
       wrapper.innerHTML = DOMPurify.sanitize(html);
-      node.parentElement?.replaceWith(wrapper);
+      const copy = document.createElement("button");
+      copy.type = "button"; copy.className = "btn copy";
+      copy.textContent = isArabic ? "نسخ" : "Copy";
+      copy.onclick = () => { void navigator.clipboard.writeText(code).then(() => { copy.textContent = "✓"; }); };
+      wrapper.prepend(copy);
+      (node.closest("pre") || node).replaceWith(wrapper);
     }
   }
   function renderConversation(item: ArchiveConversation) {
     current = item;
-    $("reader-title")!.innerHTML = `<h1 dir="auto">${escapeHtml(item.title)}</h1><p class="muted" dir="auto">${escapeHtml(item.model)} · ${item.message_count} messages · ${item.quality_score}/100</p>`;
+    $("reader-title")!.innerHTML = `<h1 dir="auto">${escapeHtml(item.title)}</h1><p class="muted" dir="auto">${escapeHtml(item.model)} · ${item.message_count} ${isArabic ? "رسالة" : "messages"}</p><p class="muted" id="provenance" dir="auto"></p>`;
+    const provenance = $("provenance")!;
+    provenance.textContent = [isArabic ? "المصدر:" : "Source:", item.source, item.license].filter(Boolean).join(" ") + " ";
+    if (item.source_url?.startsWith("https://")) {
+      const link = document.createElement("a");
+      link.href = item.source_url; link.rel = "noopener nofollow"; link.target = "_blank";
+      link.textContent = isArabic ? "(الأصل ↗)" : "(original ↗)";
+      provenance.append(link);
+    }
     const messages = $("reader-messages")!;
     messages.replaceChildren();
     const questions = item.messages.filter(m => m.role === "user");
@@ -77,7 +89,8 @@
     questions.forEach((m, i) => {
       const a = document.createElement("a");
       a.href = `#message-${item.id}-${item.messages.indexOf(m)}`;
-      a.textContent = `Q${i + 1}`;
+      a.textContent = `${i + 1}. ${m.content.replace(/\s+/g, " ").slice(0, 28)}`;
+      a.dir = "auto";
       qnav.append(a);
     });
     item.messages.forEach((m, i) => {
@@ -85,6 +98,7 @@
       const card = document.createElement("article");
       card.className = "message";
       card.id = `message-${item.id}-${i}`;
+      card.dataset.role = role;
       const content = renderMarkdown(m.content || "");
       if (["analysis","thinking","reasoning","tool","function"].includes(role)) {
         const details = document.createElement("details");
@@ -106,10 +120,35 @@
         body.innerHTML = content;
         card.append(header, body);
       }
+      const actions = document.createElement("div");
+      actions.className = "reader-tools";
+      const button = (label: string, run: (el: HTMLButtonElement) => void) => {
+        const el = document.createElement("button");
+        el.type = "button"; el.className = "btn copy"; el.textContent = label;
+        el.onclick = () => run(el);
+        actions.append(el);
+      };
+      button(isArabic ? "رابط الرسالة" : "Copy link", el => {
+        void navigator.clipboard.writeText(`${location.origin}${location.pathname}?id=${encodeURIComponent(item.id)}#${card.id}`).then(() => { el.textContent = "✓"; });
+      });
+      if (role === "user") button(isArabic ? "الرد" : "Reply", () => {
+        for (let next = card.nextElementSibling as HTMLElement | null; next && next.dataset.role !== "user"; next = next.nextElementSibling as HTMLElement | null) next.classList.toggle("open");
+      });
+      const body = card.querySelector<HTMLElement>(".markdown-body");
+      if (body && (m.content || "").length > 2500) {
+        body.classList.add("folded");
+        button(isArabic ? "عرض الرسالة كاملة" : "Show full message", el => { body.classList.remove("folded"); el.remove(); });
+      }
+      card.append(actions);
       messages.append(card);
       void highlight(card);
     });
     renderArtifacts(item);
+    const journey = $("journey-toggle") as HTMLButtonElement;
+    journey.hidden = false;
+    journey.textContent = isArabic ? "رحلة الأوامر: أوامر المستخدم فقط" : "Prompt journey: user messages only";
+    journey.onclick = () => journey.setAttribute("aria-pressed", String(messages.classList.toggle("journey")));
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     status.textContent = isArabic ? "تم تحميل المحادثة من فهرس الإصدار الموثّق." : "Conversation loaded from the configured release index.";
   }
   function renderArtifacts(item: ArchiveConversation) {
@@ -155,7 +194,7 @@
   }
   async function openConversation() {
     try {
-      status.textContent = "Loading verified release index…";
+      status.textContent = isArabic ? "جارٍ التحميل…" : "Loading…";
       if (!index.length) await initIndex();
       const query = ($("conversation-id") as HTMLInputElement).value.trim();
       const found = index.find(x => x.id === query || x.slug === query);
@@ -165,7 +204,11 @@
     } catch (error) { status.textContent = error instanceof Error ? error.message : "Unable to load archive."; }
   }
   const requestedId = new URLSearchParams(location.search).get("id");
-  if (requestedId) { ($("conversation-id") as HTMLInputElement).value = requestedId; void openConversation(); }
+  if (requestedId) {
+    ($("conversation-id") as HTMLInputElement).value = requestedId;
+    $("conversation-id")!.hidden = true; $("load-conversation")!.hidden = true;
+    void openConversation();
+  }
   $("load-conversation")?.addEventListener("click", () => void openConversation());
   $("conversation-id")?.addEventListener("keydown", e => { if ((e as KeyboardEvent).key === "Enter") void openConversation(); });
   $("save-conversation")?.addEventListener("click", () => {

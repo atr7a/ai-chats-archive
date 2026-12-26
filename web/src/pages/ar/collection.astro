@@ -2,10 +2,11 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="مجموعتي — الأرشيف المفتوح" locale="ar" active="collection">
-<h1 dir="auto">مجموعتي</h1><p class="muted" dir="auto">تُحفظ العناصر محلياً على هذا الجهاز. لا تُرفع إلى أي خادم.</p><div id="saved-items" class="stack"><div class="status" dir="auto">لا توجد محادثات محفوظة بعد.</div></div>
+<h1>مجموعتي</h1><p class="muted">محفوظة على هذا الجهاز فقط.</p><div id="saved-items" class="stack"></div>
 <script>
-import { loadManifest, loadIndex } from "../../lib/archive";
-const base=import.meta.env.BASE_URL;const host=document.getElementById("saved-items")!;
-try{const ids=JSON.parse(localStorage.getItem("oa-saved-conversations")||"[]") as string[];if(ids.length){const m=await loadManifest();const docs=await loadIndex(m.assets.index, m);host.replaceChildren();for(const d of docs.filter(x=>ids.includes(x.id))){const a=document.createElement("a");a.className="surface card";a.href=base+"ar/read/?id="+encodeURIComponent(d.id);a.textContent=d.title;host.append(a)}}}catch(e){host.textContent=e instanceof Error?e.message:"تعذر تحميل العناصر المحفوظة."}
+import { mountList } from "../../lib/list";
+let ids: string[] = [];
+try { ids = JSON.parse(localStorage.getItem("oa-saved-conversations") || "[]"); } catch {}
+void mountList(document.getElementById("saved-items")!, { only: ids });
 </script>
 </BaseLayout>

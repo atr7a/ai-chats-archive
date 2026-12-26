@@ -2,12 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="البحث — الأرشيف المفتوح" locale="ar" active="search">
-<h1 dir="auto">ابحث في الأرشيف</h1><input id="search-query" class="field" type="search" placeholder="ابحث في المحادثات والشفرة والمواضيع" /><div id="search-results" class="stack" style="margin-block-start:16px"><div class="status" dir="auto">يلزم ربط فهرس إصدار موثّق.</div></div>
+<h1>ابحث في الأرشيف</h1><input id="search-query" class="field" type="search" dir="auto" placeholder="مشكلة، تقنية، اسم ملف" />
+<div id="search-results" class="stack" style="margin-block-start:16px"><div class="status">جارٍ التحميل…</div></div>
 <script>
-import { loadManifest, loadIndex } from "../../lib/archive";
-const base=import.meta.env.BASE_URL;const input=document.getElementById("search-query") as HTMLInputElement;const host=document.getElementById("search-results")!;
-const normalize=(s:string)=>s.normalize("NFKC").replace(/[\u064B-\u065F\u0670\u0640]/gu,"").replace(/[أإآ]/gu,"ا").replace(/ى/gu,"ي").replace(/ة/gu,"ه").toLowerCase();
-async function init(){try{const m=await loadManifest();const docs=await loadIndex(m.assets.index, m);const run=()=>{const q=normalize(input.value.trim());const rows=docs.filter(d=>!q||normalize([d.title,d.summary,d.model,...(d.tags||[])].join(" ")).includes(q)).slice(0,80);host.replaceChildren();for(const d of rows){const a=document.createElement("a");a.className="surface card";a.href=base+"ar/read/?id="+encodeURIComponent(d.id);const h=document.createElement("strong");h.textContent=d.title;const p=document.createElement("p");p.className="muted";p.setAttribute("dir","auto");p.textContent=d.summary;a.append(h,p);host.append(a)}if(!rows.length){const p=document.createElement("p");p.className="status";p.textContent="لا توجد محادثات مطابقة.";host.append(p)}};input.addEventListener("input",run);run()}catch(e){host.textContent=e instanceof Error?e.message:"تعذر تحميل فهرس الأرشيف."}}
-void init();
+import { mountList } from "../../lib/list";
+const input = document.getElementById("search-query") as HTMLInputElement;
+input.value = new URLSearchParams(location.search).get("q") || "";
+void mountList(document.getElementById("search-results")!, { input });
 </script>
 </BaseLayout>

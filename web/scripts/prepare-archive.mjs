@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gunzipSync, gzipSync } from "node:zlib";
+import { cleanRecord, indexEntry } from "./archive-transform.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.resolve(here, "..");
@@ -10,17 +12,6 @@ const archiveRoot = path.join(publicRoot, "archive");
 const assetsRoot = path.join(archiveRoot, "assets");
 const repository = process.env.ARCHIVE_REPOSITORY || "atr7a/ai-chats-archive";
 const base = process.env.VERCEL === "1" ? "/" : "/ai-chats-archive/";
-const apiHeaders = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
-
-async function fetchJson(url) {
-  const response = await fetch(url, { headers: apiHeaders });
-  if (!response.ok) {
-    const error = new Error(`GitHub API request failed: HTTP ${response.status} (${url})`);
-    error.status = response.status;
-    throw error;
-  }
-  return response.json();
-}
 function sha256(buffer) {
   return createHash("sha256").update(buffer).digest("hex");
 }
@@ -43,54 +34,76 @@ async function writeNoRelease() {
   console.log("ARCHIVE_RELEASE: none published; generated an empty, valid local manifest.");
 }
 
+async function download(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    const error = new Error(`Download failed: HTTP ${response.status} (${url})`);
+    error.status = response.status;
+    throw error;
+  }
+  return Buffer.from(await response.arrayBuffer());
+}
+
 async function main() {
-  let release;
+  // Plain download URLs: the GitHub REST API is rate limited on shared build machines.
+  let manifest;
   try {
-    release = await fetchJson(`https://api.github.com/repos/${repository}/releases/latest`);
+    manifest = JSON.parse(await download(`https://github.com/${repository}/releases/latest/download/manifest.json`));
   } catch (error) {
     if (error.status === 404) return writeNoRelease();
     throw error;
   }
-
-  const manifestAsset = (release.assets || []).find(asset => asset.name === "manifest.json");
-  if (!manifestAsset) throw new Error("Latest GitHub Release has no manifest.json; refusing to build an incomplete archive.");
-  const manifestResponse = await fetch(manifestAsset.browser_download_url);
-  if (!manifestResponse.ok) throw new Error(`Could not download release manifest: HTTP ${manifestResponse.status}`);
-  const manifest = await manifestResponse.json();
-  if (!manifest.assets?.index || !manifest.assets?.shards || !manifest.checksums) {
+  if (!manifest.assets?.shards || !manifest.checksums) {
     throw new Error("Release manifest is missing required assets or checksums.");
   }
 
-  const requiredNames = new Set([
-    path.basename(new URL(manifest.assets.index).pathname),
-    ...Object.values(manifest.assets.shards).map(url => path.basename(new URL(url).pathname))
-  ]);
-  const releaseAssets = new Map((release.assets || []).map(asset => [asset.name, asset]));
   await rm(archiveRoot, { recursive: true, force: true });
   await mkdir(assetsRoot, { recursive: true });
 
-  for (const name of requiredNames) {
-    const asset = releaseAssets.get(name);
-    if (!asset) throw new Error(`Release asset missing: ${name}`);
-    const response = await fetch(asset.browser_download_url);
-    if (!response.ok) throw new Error(`Could not download ${name}: HTTP ${response.status}`);
-    const buffer = Buffer.from(await response.arrayBuffer());
-    const expected = manifest.checksums[name];
-    if (!expected || sha256(buffer) !== expected.toLowerCase()) {
+  const documents = [];
+  const seen = new Set();
+  const checksums = {};
+  const shards = {};
+  for (const [key, url] of Object.entries(manifest.assets.shards)) {
+    const name = path.basename(new URL(url).pathname);
+    const buffer = await download(url);
+    if (sha256(buffer) !== manifest.checksums[name]?.toLowerCase()) {
       throw new Error(`SHA-256 verification failed for release asset ${name}`);
     }
-    await writeFile(path.join(assetsRoot, name), buffer);
-    console.log(`ARCHIVE_ASSET: ${name} ${buffer.length} bytes verified`);
+    const rows = [];
+    for (const record of JSON.parse(gunzipSync(buffer))) {
+      const clean = cleanRecord(record);
+      const fingerprint = sha256(clean.messages.map(m => m.content).join("\n"));
+      if (seen.has(fingerprint)) continue;
+      seen.add(fingerprint);
+      rows.push(clean);
+      documents.push(indexEntry(clean, key));
+    }
+    const output = gzipSync(JSON.stringify(rows), { level: 9 });
+    await writeFile(path.join(assetsRoot, name), output);
+    checksums[name] = sha256(output);
+    shards[key] = localAsset(name);
   }
 
-  manifest.status = "available";
-  manifest.assets.index = localAsset(path.basename(new URL(manifest.assets.index).pathname));
-  for (const [key, url] of Object.entries(manifest.assets.shards)) {
-    manifest.assets.shards[key] = localAsset(path.basename(new URL(url).pathname));
-  }
-  if (manifest.checksums_file) manifest.checksums_file = "";
-  await writeFile(path.join(archiveRoot, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
-  console.log(`ARCHIVE_RELEASE: ${release.tag_name}; conversations=${manifest.conversation_count ?? "unknown"}; shards=${requiredNames.size - 1}`);
+  documents.sort((a, b) => b.quality_score - a.quality_score);
+  const index = Buffer.from(JSON.stringify({ documents }));
+  await writeFile(path.join(assetsRoot, "search-index.json"), index);
+  checksums["search-index.json"] = sha256(index);
+
+  const tally = field => documents.reduce((all, d) => ({ ...all, [d[field]]: (all[d[field]] || 0) + 1 }), {});
+  const published = {
+    ...manifest,
+    status: "available",
+    assets: { index: localAsset("search-index.json"), shards },
+    checksums,
+    checksums_file: "",
+    conversation_count: documents.length,
+    shard_count: Object.keys(shards).length,
+    project_count: documents.filter(d => d.has_artifacts).length,
+    languages: tally("language")
+  };
+  await writeFile(path.join(archiveRoot, "manifest.json"), JSON.stringify(published, null, 2) + "\n");
+  console.log(`ARCHIVE_RELEASE: ${manifest.release_tag}; conversations=${documents.length}; languages=${JSON.stringify(published.languages)}`);
 }
 
 await main();

@@ -3,6 +3,7 @@ export interface ArchiveMessage { role: Role | string; content: string; }
 export interface ArchiveConversation {
   id: string; slug: string; model: string; title: string; summary: string; shard?: string;
   source: string; source_url?: string; language?: string; tags: string[];
+  license?: string; license_url?: string; attribution?: string; code_block_count?: number;
   updated_at?: string; message_count: number; quality_score: number; has_artifacts?: boolean;
   messages: ArchiveMessage[]; artifacts?: { filename: string; language: string; content: string }[];
 }
@@ -42,8 +43,11 @@ export async function loadConversation(manifest: ArchiveManifest, entry: Archive
   const response = await fetch(asset);
   if (!response.ok) throw new Error(`Conversation shard unavailable (HTTP ${response.status}).`);
   let payload: Blob = await response.blob();
-  await verifyReleaseAsset(asset, payload, manifest);
-  if (asset.endsWith(".gz")) {
+  // Some hosts decompress .gz in transit; only the stored bytes can be checksummed.
+  const magic = new Uint8Array(await payload.slice(0, 2).arrayBuffer());
+  const compressed = magic[0] === 0x1f && magic[1] === 0x8b;
+  if (compressed) {
+    await verifyReleaseAsset(asset, payload, manifest);
     if (!("DecompressionStream" in globalThis)) throw new Error("This browser cannot decompress the archive shard.");
     const stream = payload.stream().pipeThrough(new DecompressionStream("gzip"));
     payload = await new Response(stream).blob();

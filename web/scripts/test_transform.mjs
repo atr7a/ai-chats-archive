@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { redact, detectLanguage, describe } from "./archive-transform.mjs";
+const fake = ["hun", "ter2pass"].join("");
+assert.ok(!redact(`postgres://admin:${fake}@db.local/x`).includes(fake));
+assert.ok(!redact(`password = "${fake}"`).includes(fake));
+assert.ok(!redact(`mail someone${"@"}company.io now`).includes("company.io"));
+assert.ok(redact("a@example.com").includes("a@example.com"));
+assert.equal(redact("getKey(x)"), "getKey(x)");
+assert.equal(detectLanguage("كيف أبني موقعا بسيطا للمتجر"), "ar");
+assert.equal(detectLanguage("how do I build a website for the shop"), "en");
+assert.equal(describe("You are a bot.\n# Task\nAdd dark mode to the list\n", "x").title, "Add dark mode to the list");
+console.log("Archive transform checks passed.");
