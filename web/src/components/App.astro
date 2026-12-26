@@ -1,0 +1,9 @@
+---
+const { view = "home" } = Astro.props;
+---
+<div id="app" data-view={view}><div class="skeleton"><i></i><i></i><i></i></div></div>
+<dialog id="reader" class="reader"></dialog>
+<script>
+  import { startApp } from "../lib/app";
+  void startApp(document.getElementById("app")!);
+</script>

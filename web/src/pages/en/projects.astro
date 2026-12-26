@@ -1,11 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import App from "../../components/App.astro";
 ---
 <BaseLayout title="Projects — Open Archive" locale="en" active="projects">
-<h1>Projects</h1><p class="muted">Conversations with extracted files. The code has not been verified to run.</p>
-<div id="project-list" class="stack"><div class="status">Loading…</div></div>
-<script>
-import { mountList } from "../../lib/list";
-void mountList(document.getElementById("project-list")!, { projects: true });
-</script>
+<App view="projects" />
 </BaseLayout>

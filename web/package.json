@@ -11,13 +11,16 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
+    "@lobehub/icons-static-svg": "^1.107.0",
     "astro": "^5.7.13",
     "dompurify": "^3.2.6",
     "jszip": "^3.10.1",
     "katex": "^0.16.22",
+    "lucide-static": "^1.96.0",
     "marked": "^15.0.12",
     "shiki": "^3.3.0",
     "typescript": "^5.8.3"
-  },
-  "devDependencies": {}
+  }
 }

@@ -1,13 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import App from "../../components/App.astro";
 ---
-<BaseLayout title="البحث — الأرشيف المفتوح" locale="ar" active="search">
-<h1>ابحث في الأرشيف</h1><input id="search-query" class="field" type="search" dir="auto" placeholder="مشكلة، تقنية، اسم ملف" />
-<div id="search-results" class="stack" style="margin-block-start:16px"><div class="status">جارٍ التحميل…</div></div>
-<script>
-import { mountList } from "../../lib/list";
-const input = document.getElementById("search-query") as HTMLInputElement;
-input.value = new URLSearchParams(location.search).get("q") || "";
-void mountList(document.getElementById("search-results")!, { input });
-</script>
+<BaseLayout title="استكشف — الأرشيف المفتوح" locale="ar" active="search">
+<App view="search" />
 </BaseLayout>
