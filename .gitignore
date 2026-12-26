@@ -228,3 +228,4 @@ web/dist/
 web/.astro/
 release-data/
 web/public/archive/
+!web/src/lib/
